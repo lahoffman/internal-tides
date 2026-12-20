@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+*.log
+# Personal backups exported from the app: keep them out of the repo
+internal-tides-backup*.json

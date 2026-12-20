@@ -1,0 +1,32 @@
+{
+  "year": 2026,
+  "about": "Curated entries for the first days of Internal Tides (from December 20, 2026). Any day not listed here is woven from the recurring almanac in content/library. Each 'expect' block is checked by tools/validate.mjs against the calculated sky.",
+  "days": {
+    "2026-12-20": {
+      "title": "Open the almanac.",
+      "paragraph": "The first page of a new practice, written in the last days of autumn. The Moon is waxing toward full in Taurus, the sign of the body, the senses and enoughness, and the longest night of the year arrives tomorrow. There is nothing to catch up on and nothing to keep up with here. This almanac will simply be open each morning, the way the sky is.",
+      "prompt": {
+        "q": "What would I like this practice of noticing to feel like, if it never became one more thing to do well?",
+        "f": "What would make it easy to come back to, even after a gap?"
+      },
+      "practice": {
+        "title": "Choose your page",
+        "min": 10,
+        "steps": [
+          "Find the journal you will write in by hand and hold it for a moment.",
+          "Write today's date and the Moon's phase at the top of the first page.",
+          "Write one line about how you are arriving: tired, curious, hopeful, anything.",
+          "Close the journal and put it somewhere you will see it tomorrow morning."
+        ]
+      },
+      "quote": {"text": "Isn't it nice to think that tomorrow is a new day with no mistakes in it yet?", "by": "L. M. Montgomery", "source": "Anne of Green Gables (1908)", "status": "public-domain"},
+      "affirmation": "I can begin without needing to be consistent."
+    },
+    "2026-12-21": {"expect": {"festival": "yule", "season": "dec_solstice"}},
+    "2026-12-23": {
+      "expect": {"event": "full", "sign": "Cancer"},
+      "fullMoon": {"release": "Release the armor"},
+      "note": "The Cold Moon, two days after the solstice: the first full moon of winter."
+    }
+  }
+}

@@ -1,0 +1,838 @@
+// Internal Tides: the app shell. Plain ES modules, no build step.
+import {
+  DEFAULT_TZ, todayKey, addDays, parseKey, makeKey, longDate, mondayOf, WEEK_LETTERS,
+  MONTHS, daysInMonth, weekday, dayOfYear, timeIn, diffDays, shortDate, tzAbbrev,
+} from './dates.js';
+import { dayInfo, yearEvents, festivalsFor, phaseForDay, SIGNS, fmtDeg, longitude, signOf } from './astro.js';
+import { Almanac, scaffoldYear } from './content.js';
+import { computeChart, hasBirthData, transitsForDay, upcomingPersonal, nextSolarReturn, POINT_MEANINGS } from './natal.js';
+import * as store from './store.js';
+import * as T from './tracker.js';
+import { moonSVG, moonIcon, constellationSVG, sprigSVG, dividerSVG, natalWheelSVG, signGlyph } from './art.js';
+
+const DEFAULT_SETTINGS = {
+  tz: (Intl.DateTimeFormat().resolvedOptions().timeZone) || DEFAULT_TZ,
+  birthDate: '', birthTime: '', birthTz: DEFAULT_TZ, birthLat: '', birthLon: '',
+  interests: [], shadow: 'standard', appearance: 'dark',
+  goal: T.DEFAULT_GOAL, trackerStyle: 'shorthand', writing: true,
+};
+
+const S = { settings: { ...DEFAULT_SETTINGS }, almanac: null, chart: null, renderedToday: null };
+const $view = () => document.getElementById('view');
+
+// ---------- utilities ----------
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tz = () => S.settings.tz || DEFAULT_TZ;
+const today = () => todayKey(tz());
+function debounce(fn, ms = 450) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast'; el.textContent = msg; el.setAttribute('role', 'status');
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2200);
+}
+function splitTitle(t) {
+  const words = String(t).split(' ');
+  if (words.length < 3) return esc(t);
+  const cut = Math.ceil(words.length / 2);
+  return `${esc(words.slice(0, cut).join(' '))} <em>${esc(words.slice(cut).join(' '))}</em>`;
+}
+const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+function download(name, text, type = 'application/json') {
+  const blob = new Blob([text], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function readFileText(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsText(file); }); }
+const ICONS = {
+  today: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 0 0 15 5 7.5 0 0 1 0-15z" fill="currentColor" stroke="none" opacity=".35"/></svg>',
+  almanac: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/><circle cx="12" cy="14.5" r="2.2"/></svg>',
+  week: '<svg viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h14M5 18h9"/></svg>',
+  journal: '<svg viewBox="0 0 24 24"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M5 18a2 2 0 0 1 2-2h11"/><path d="M9 8h6"/></svg>',
+  sky: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><path d="M12 4v16M4 12h16" opacity=".6"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>',
+};
+
+// ---------- settings & chart ----------
+async function loadSettings() {
+  const saved = await store.kvGet('settings', null);
+  S.settings = { ...DEFAULT_SETTINGS, ...(saved || {}) };
+  applyAppearance();
+  refreshChart();
+}
+async function saveSettings(patch) {
+  S.settings = { ...S.settings, ...patch };
+  await store.kvSet('settings', S.settings);
+  applyAppearance();
+  refreshChart();
+}
+function refreshChart() {
+  try { S.chart = hasBirthData(S.settings) ? computeChart(S.settings) : null; } catch (e) { console.warn(e); S.chart = null; }
+}
+function applyAppearance() {
+  const a = S.settings.appearance;
+  const light = a === 'parchment' || (a === 'auto' && window.matchMedia('(prefers-color-scheme: light)').matches);
+  document.body.classList.toggle('parchment', light);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', light ? '#efe7d8' : '#121413');
+  try { document.body.dataset.season = dayInfo(today(), tz()).season.season; } catch { /* ignore */ }
+}
+
+// ---------- shell ----------
+function shell(active) {
+  const tab = (id, label, href) => `<a href="${href}" class="${active === id ? 'on' : ''}" ${active === id ? 'aria-current="page"' : ''}>${ICONS[id]}<span>${label}</span></a>`;
+  document.getElementById('tabs').innerHTML = `<div class="inner">
+    ${tab('today', 'Today', '#/today')}${tab('almanac', 'Almanac', '#/almanac')}${tab('week', 'Week', '#/week')}${tab('journal', 'Journal', '#/journal')}${tab('sky', 'Sky', '#/sky')}</div>`;
+}
+function topbar(extra = '') {
+  return `<header class="topbar"><a class="brand" href="#/today">Internal Tides</a><div class="right">${extra}<a class="icon-btn" href="#/settings" aria-label="Settings">${ICONS.gear}</a></div></header>`;
+}
+
+// ---------- the day page ----------
+async function dayView(key) {
+  const z = tz();
+  const isToday = key === today();
+  const transits = S.chart ? transitsForDay(S.chart, key, z) : [];
+  const page = S.almanac.page(key, { tz: z, settings: S.settings, chart: S.chart, transits });
+  const d = page.sky;
+  const rec = await store.getDay(key);
+  const photo = await store.getPhoto(key);
+  const lunarIntention = d.lunation ? await store.kvGet(`lunar:${d.lunation}`, '') : '';
+  const annualKey = page.annual ? `annual:${page.annual.year}:${page.annual.type}` : null;
+  const annualAns = annualKey ? await store.kvGet(annualKey, {}) : {};
+  const bdayAns = page.birthday ? await store.kvGet(`annual:${parseKey(key).y}:birthday`, {}) : {};
+  const cycleDay = await cycleDayFor(key);
+
+  const nm = d.nextMajor;
+  const nextTxt = nm ? (() => {
+    const days = diffDays(key, nm.key);
+    const what = `${nm.type === 'full' ? 'Full' : 'New'} Moon in ${nm.sign}`;
+    if (days === 0) return `${what} today at ${timeIn(nm.date, z)}`;
+    return `${what} in ${days} day${days === 1 ? '' : 's'} · ${shortDate(nm.key)}, ${timeIn(nm.date, z)}`;
+  })() : '';
+  const moonSignName = page.moonSign;
+  const constNote = d.moon.constellation && d.moon.constellation !== moonSignName
+    ? `In the tropical zodiac the Moon is in ${moonSignName}; against the actual stars tonight it sits in front of ${d.moon.constellation}.`
+    : `The Moon is in ${moonSignName}, and tonight it also sits in front of the stars of ${moonSignName}.`;
+  const showYearTurn = parseKey(key).m === 12 && parseKey(key).d >= 15;
+
+  const html = `
+  ${topbar()}
+  <div class="datenav">
+    <a class="arrow" href="#/day/${addDays(key, -1)}" aria-label="Previous day" style="display:grid;place-items:center;text-decoration:none">‹</a>
+    <div class="date">
+      <div class="dow">${isToday ? 'Today' : longDate(key).split(',')[0]}</div>
+      <div class="d">${esc(longDate(key).split(', ').slice(1).join(', '))}</div>
+      ${isToday ? '' : '<button class="back-today" data-go="#/today">Return to today</button>'}
+    </div>
+    <a class="arrow" href="#/day/${addDays(key, 1)}" aria-label="Next day" style="display:grid;place-items:center;text-decoration:none">›</a>
+  </div>
+
+  <section class="sky fade-in">
+    <div class="moon-wrap">${moonSVG(d.moon.angle, 132)}</div>
+    <div>
+      <div class="eyebrow">${esc(page.eyebrow)}</div>
+      <dl style="margin-top:8px">
+        <dt>Phase</dt><dd>${esc(d.phase.name)} · ${Math.round(d.moon.illum * 100)}% lit, ${d.moon.waxing ? 'waxing' : 'waning'}</dd>
+        <dt>Moon</dt><dd><span class="glyph">${signGlyph(moonSignName)}</span> ${esc(moonSignName)}${d.principal ? '' : ` · ${fmtDeg(d.moon.lon, false)}`}</dd>
+        <dt>Sun</dt><dd><span class="glyph">${d.sunSign.glyph}</span> ${esc(d.sunSign.name)} season</dd>
+        <dt>Season</dt><dd>${esc(cap(d.season.label))}</dd>
+      </dl>
+      ${nextTxt ? `<div class="next-event">${esc(nextTxt)}</div>` : ''}
+    </div>
+  </section>
+  ${constellationSVG(moonSignName)}
+  <div class="constellation-note">${esc(constNote)}</div>
+  ${page.notes.length ? `<div class="notes">${page.notes.map((n) => `<div class="note"><b>${esc(n.title)}</b>${esc(n.text)}</div>`).join('')}</div>` : ''}
+
+  ${renderLog(key, rec, photo, cycleDay)}
+
+  ${showYearTurn && isToday ? `<a class="banner" href="#/year/${parseKey(key).y}"><span class="label">The year is turning</span><b>Close ${parseKey(key).y} and open ${parseKey(key).y + 1} →</b></a>` : ''}
+
+  ${dividerSVG()}
+
+  <article>
+    <h1 class="title">${splitTitle(page.title)}</h1>
+    ${page.subtitle ? `<p class="subtitle">${esc(page.subtitle)}</p>` : ''}
+    <p class="paragraph">${esc(page.paragraph)}</p>
+
+    ${page.rituals.map(renderRitual).join('')}
+    ${page.annual ? renderAnnual(page.annual, annualKey, annualAns) : ''}
+    ${page.birthday ? renderAnnual({ ...page.birthday, type: 'birthday', year: parseKey(key).y }, `annual:${parseKey(key).y}:birthday`, bdayAns, page.birthday.age ? `Happy birthday · ${page.birthday.age}` : 'Happy birthday') : ''}
+    ${page.solarReturn ? `<div class="ritual"><p class="r-head">Solar return</p><div class="r-when">${page.solarReturn.time ? 'Exact at ' + esc(page.solarReturn.time) : ''}</div><div class="r-title">${esc(page.solarReturn.title)}</div><p>${esc(page.solarReturn.intro)}</p>${page.solarReturn.questions.map((q) => `<p class="serif-i">${esc(q)}</p>`).join('')}</div>` : ''}
+
+    <section class="section quote">
+      <p class="label">Today's reflection</p>
+      <blockquote>${esc(page.quote.text)}</blockquote>
+      <cite>${page.quote.status === 'original' ? 'An original reflection' : `${esc(page.quote.by)} · ${esc(page.quote.source)}`}</cite>
+    </section>
+
+    <section class="section">
+      <p class="label">Journal</p>
+      ${renderPrompt(page.prompt)}
+    </section>
+
+    <section class="section">
+      <div class="practice-head"><p class="label">Practice · ${esc(page.practice.title)}</p><span class="tiny">${page.practice.min} min</span></div>
+      <ol class="steps">${page.practice.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
+    </section>
+
+    ${page.affirmation ? `<section class="section"><p class="affirmation">${esc(page.affirmation)}</p></section>` : ''}
+
+    <section class="section">
+      <p class="label">The natural world</p>
+      <p class="nature">${esc(page.nature)}</p>
+      <p class="nature">${esc(page.seasonLine)}</p>
+    </section>
+
+    ${page.personal.length ? `<section class="section">
+      <p class="label">Your sky · optional</p>
+      ${page.personal.map((t) => `<div class="note" style="margin-bottom:10px"><b>${esc(t.title)}</b>${esc(t.text)}<div class="serif-i" style="font-size:19px;margin-top:6px">${esc(t.prompt)}</div></div>`).join('')}
+      <p class="tiny">Calculated from your birth data on this device. A symbolic reflection, never a prediction.</p>
+    </section>` : ''}
+
+    <section class="section">
+      <p class="label">This lunar cycle${d.lunarDay !== null ? ` · day ${d.lunarDay + 1}` : ''}</p>
+      <p class="muted">${esc(page.thread)}</p>
+      <label class="tiny" for="lunar-int">Intention for the cycle that began ${d.lunation ? esc(shortDate(d.lunation)) : ''} (optional)</label>
+      <input type="text" id="lunar-int" value="${esc(lunarIntention)}" placeholder="A direction, not a goal">
+    </section>
+
+    ${S.settings.writing ? `<section class="section">
+      <details class="more" ${rec.journal ? 'open' : ''}>
+        <summary>Write here instead of on paper</summary>
+        <div style="padding-top:10px">
+          <textarea id="journal" class="lined" placeholder="Optional. Stays on this device only.">${esc(rec.journal || '')}</textarea>
+          <p class="tiny" style="margin-top:6px">Saved only in this browser on this device. Never uploaded. Back it up from Journal → Export.</p>
+        </div>
+      </details>
+    </section>` : ''}
+  </article>
+
+  <div class="footer"><span>${page.source === 'curated' ? 'Curated for this day' : 'From the recurring almanac'}</span><span class="o">— ○ —</span><span>${dayOfYear(key) + 1}</span></div>
+  `;
+  $view().innerHTML = html;
+  wireDay(key, page, annualKey);
+}
+
+function renderPrompt(p) {
+  const gentleFirst = p.shadow && S.settings.shadow === 'gentle' && p.g;
+  const main = gentleFirst ? p.g : p.q;
+  return `<p class="prompt-q">${esc(main)}</p>
+    ${p.f ? `<details class="more"><summary>Go deeper</summary><div class="inner">${esc(p.f)}</div></details>` : ''}
+    ${p.g ? `<details class="more"><summary>${gentleFirst ? 'The deeper question' : 'A gentler question'}</summary><div class="inner">${esc(gentleFirst ? p.q : p.g)}</div></details>` : ''}`;
+}
+
+function renderRitual(r) {
+  if (r.kind === 'eclipse') {
+    return `<div class="ritual">
+      <p class="r-head">${esc(r.heading)}</p><div class="r-when">${esc(r.when)}</div>
+      <div class="r-title">${esc(r.title)}</div>
+      <p>${esc(r.meaning)}</p>
+      ${r.note ? `<p class="muted"><i>${esc(r.note)}</i></p>` : ''}
+      <p class="label">Practice</p><p>${esc(r.practiceText)}</p>
+      ${r.safety ? `<div class="safety"><b>Eye safety.</b> ${esc(r.safety)}</div>` : ''}
+      <p class="label">Journal</p><p class="serif-i">${esc(r.journal)}</p>
+    </div>`;
+  }
+  const gather = Array.isArray(r.gather) ? listText(r.gather) : r.gather;
+  return `<div class="ritual">
+    <p class="r-head">${esc(r.heading)}</p>
+    <div class="r-when">${r.moonName ? esc(r.moonName) + ' · ' : ''}${r.when ? esc(r.when) : ''}</div>
+    ${r.release ? `<div class="r-release">${esc(r.release)}</div>` : ''}
+    ${r.themes ? `<p class="small muted"><b>Themes:</b> ${esc(r.themes)}</p>` : ''}
+    <p>${esc(r.meaning)}</p>
+    ${r.season ? `<p class="muted small">${esc(r.season)}</p>` : ''}
+    ${r.astroNote ? `<p class="tiny">${esc(r.astroNote)}</p>` : ''}
+    ${r.arrive ? `<p class="label">Arrive · ${esc(r.arrive.name)} · ${r.arrive.min} min</p><p>${esc(r.arrive.text)}</p>` : ''}
+    ${gather ? `<p class="label">Gather</p><p>${esc(gather)}</p>` : ''}
+    ${r.alt ? `<p class="small muted"><i>Or, with nothing at all:</i> ${esc(r.alt)}</p>` : ''}
+    ${r.steps ? `<p class="label">Ritual · ${esc(r.name || '')}</p><ol class="steps">${r.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}</ol>` : ''}
+    ${r.gentle ? `<p class="small muted"><i>${esc(r.gentle)}</i></p>` : ''}
+    <p class="small muted"><i>A symbolic act of intention, not a spell with guaranteed results.</i></p>
+    ${r.journal && r.kind === 'festival' ? `<p class="label">Journal</p><p class="serif-i">${esc(r.journal)}</p>` : ''}
+    ${r.nature ? `<p class="label">Outside</p><p>${esc(r.nature)}</p>` : ''}
+    ${r.transition ? `<p class="label">Between seasons</p><p class="serif-i" style="font-size:20px">${esc(r.transition)}</p>` : ''}
+    ${r.carry ? `<p class="label">Carry it forward</p><p>${esc(r.carry)}</p>` : ''}
+  </div>`;
+}
+
+function renderAnnual(a, storeKey, answers, heading) {
+  const qs = a.sections ? a.sections : [{ heading: null, questions: a.questions || [] }];
+  let n = 0;
+  const r = a.ritual;
+  return `<div class="ritual annual" data-annual="${esc(storeKey)}">
+    <p class="r-head">${esc(heading || ({ newYear: `Beginning ${a.year}`, midyear: `Midyear ${a.year}`, endYear: `Closing ${a.year}`, birthday: 'Birthday' }[a.type] || ''))}</p>
+    <div class="r-title">${esc(a.title)}</div>
+    <p class="subtitle" style="font-size:20px">${esc(a.subtitle || '')}</p>
+    <p>${esc(a.intro)}</p>
+    <p class="tiny">Answer on paper, or here if you like. Anything typed stays on this device.</p>
+    ${qs.map((sec) => `${sec.heading ? `<p class="label" style="margin-top:18px">${esc(sec.heading)}</p>` : ''}${sec.questions.map((q) => { const id = `q${n++}`; return `<div class="annual-q"><label for="${storeKey}-${id}">${esc(q)}</label><textarea data-q="${esc(q)}" id="${storeKey}-${id}" rows="2">${esc(answers[q] || '')}</textarea></div>`; }).join('')}`).join('')}
+    ${r ? `<p class="label">Ritual · ${esc(r.name)}</p>${r.arrive ? `<p><i>${esc(r.arrive.name)}.</i> ${esc(r.arrive.text)}</p>` : ''}${r.gather ? `<p class="small muted">Gather: ${esc(listText(r.gather))}</p>` : ''}${r.alt ? `<p class="small muted"><i>Or, with nothing at all:</i> ${esc(r.alt)}</p>` : ''}<ol class="steps">${r.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}</ol>${r.carry ? `<p class="label">Carry it forward</p><p>${esc(r.carry)}</p>` : ''}` : ''}
+  </div>`;
+}
+
+function renderLog(key, rec, photo, cycleDay) {
+  const t = rec.track || null;
+  const letter = WEEK_LETTERS[(weekday(key) + 6) % 7];
+  const bleed = rec.bleed || null;
+  const style = S.settings.trackerStyle;
+  const trainText = t && t.train ? t.train.map((x) => `${T.fmtN(x.h)} ${x.type}`).join(', ') : '';
+  return `<section class="log" aria-label="Daily log">
+    <div class="label" style="display:flex;justify-content:space-between"><span>The day's ledger</span><a href="#/week/${mondayOf(key)}" class="tiny" style="color:var(--gold);text-decoration:none">Week →</a></div>
+    ${style === 'fields' ? `<div class="fields">
+        <div><label for="f-cal">Cals</label><input id="f-cal" inputmode="numeric" value="${t && t.cal != null ? t.cal : ''}"></div>
+        <div><label for="f-train">Training</label><input id="f-train" placeholder="2 climb" value="${esc(trainText)}"></div>
+        <div><label for="f-miles">Miles</label><input id="f-miles" inputmode="decimal" value="${t && t.miles != null ? t.miles : ''}"></div>
+        <div><label for="f-work">Worked</label><input id="f-work" inputmode="decimal" value="${t && t.work != null ? t.work : ''}"></div>
+      </div>`
+    : `<div class="log-row"><span class="log-letter">${letter}.</span>
+        <input class="shorthand" id="shorthand" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+          placeholder="2000. 2 climb [5] -8-" value="${esc(rec.trackRaw ?? T.formatLine(t))}" aria-label="Calories, training hours and type, [miles walked], -hours worked-">
+      </div>
+      <div class="parsed" id="parsed">${parsedText(t)}</div>`}
+    <div class="tools">
+      <div class="yn" role="group" aria-label="Bleeding today">
+        <span class="lab">Bleeding</span>
+        <button class="y ${bleed === 'Y' ? 'on' : ''}" data-bleed="Y" aria-pressed="${bleed === 'Y'}">Y</button>
+        <button class="n ${bleed === 'N' ? 'on' : ''}" data-bleed="N" aria-pressed="${bleed === 'N'}">N</button>
+      </div>
+      ${cycleDay ? `<span class="tiny">cycle day ${cycleDay}</span>` : ''}
+      <label class="chip file-btn">${photo ? 'Change photo' : 'Add a photo'}<input type="file" id="photo-in" accept="image/*"></label>
+    </div>
+    ${photo ? `<div class="photo"><img id="photo-img" alt="Photo for ${esc(longDate(key))}"><div class="btn-row"><button class="chip" id="photo-rm">Remove photo</button></div></div>` : ''}
+  </section>`;
+}
+
+function parsedText(t) {
+  if (!t || T.isEmpty(t)) return '<span>cals. hrs + type [miles walked] -hrs worked-</span>';
+  const parts = [];
+  if (t.cal != null) parts.push(`${T.fmtCal(t.cal)} cal`);
+  if (t.train && t.train.length) parts.push(t.train.map((x) => `${T.fmtN(x.h)} h ${x.type}`).join(' + '));
+  if (t.miles != null) parts.push(`${T.fmtN(t.miles)} mi`);
+  if (t.work != null) parts.push(`${T.fmtN(t.work)} h worked`);
+  return esc(parts.join(' · '));
+}
+
+async function cycleDayFor(key) {
+  const recs = await store.daysBetween(addDays(key, -70), key);
+  const yes = new Set(recs.filter((r) => r.bleed === 'Y').map((r) => r.key));
+  // find the start of the most recent bleeding run
+  let k = key, start = null;
+  for (let i = 0; i <= 70; i++) {
+    if (yes.has(k) && !yes.has(addDays(k, -1))) { start = k; break; }
+    k = addDays(k, -1);
+  }
+  return start ? diffDays(start, key) + 1 : null;
+}
+
+function wireDay(key, page, annualKey) {
+  const v = $view();
+  v.querySelector('[data-go]')?.addEventListener('click', (e) => { location.hash = e.currentTarget.dataset.go; });
+  // tracker
+  const sh = v.querySelector('#shorthand');
+  if (sh) {
+    const save = debounce(async () => {
+      const t = T.parseLine(sh.value);
+      await store.patchDay(key, { track: T.isEmpty(t) ? undefined : t, trackRaw: sh.value.trim() || undefined });
+    }, 400);
+    sh.addEventListener('input', () => { v.querySelector('#parsed').innerHTML = parsedText(T.parseLine(sh.value)); save(); });
+  }
+  const fields = ['f-cal', 'f-train', 'f-miles', 'f-work'].map((id) => v.querySelector('#' + id));
+  if (fields[0]) {
+    const save = debounce(async () => {
+      const [c, tr, mi, wk] = fields.map((f) => f.value.trim());
+      const t = T.parseLine(`${c ? c + '.' : ''} ${tr} ${mi ? `[${mi}]` : ''} ${wk ? `-${wk}-` : ''}`);
+      await store.patchDay(key, { track: T.isEmpty(t) ? undefined : t, trackRaw: undefined });
+    }, 400);
+    fields.forEach((f) => f.addEventListener('input', save));
+  }
+  // bleeding Y/N (tap again to clear)
+  v.querySelectorAll('[data-bleed]').forEach((b) => b.addEventListener('click', async () => {
+    const cur = (await store.getDay(key)).bleed;
+    const val = cur === b.dataset.bleed ? undefined : b.dataset.bleed;
+    await store.patchDay(key, { bleed: val });
+    route();
+  }));
+  // photo
+  v.querySelector('#photo-in')?.addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const blob = await store.resizeImage(f);
+      await store.putPhoto(key, blob);
+      toast('Photo saved on this device');
+      route();
+    } catch (err) { toast('Could not read that image'); console.warn(err); }
+  });
+  v.querySelector('#photo-rm')?.addEventListener('click', async () => {
+    if (!confirm('Remove this photo from this device?')) return;
+    await store.deletePhoto(key); route();
+  });
+  const img = v.querySelector('#photo-img');
+  if (img) store.getPhoto(key).then((p) => { if (p) img.src = URL.createObjectURL(p.blob); });
+  // writing
+  const j = v.querySelector('#journal');
+  if (j) j.addEventListener('input', debounce(() => store.patchDay(key, { journal: j.value.trim() ? j.value : undefined })));
+  // lunar intention
+  const li = v.querySelector('#lunar-int');
+  if (li && page.sky.lunation) li.addEventListener('input', debounce(() => store.kvSet(`lunar:${page.sky.lunation}`, li.value)));
+  // annual answers
+  v.querySelectorAll('.annual').forEach((box) => wireAnnual(box));
+}
+
+function wireAnnual(box) {
+  const k = box.dataset.annual;
+  const save = debounce(async () => {
+    const ans = {};
+    box.querySelectorAll('textarea[data-q]').forEach((t) => { if (t.value.trim()) ans[t.dataset.q] = t.value; });
+    await store.kvSet(k, ans);
+  });
+  box.querySelectorAll('textarea[data-q]').forEach((t) => t.addEventListener('input', save));
+}
+
+// ---------- week ----------
+async function weekView(monday) {
+  const days = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
+  const recs = await store.daysBetween(days[0], days[6]);
+  const byKey = Object.fromEntries(recs.map((r) => [r.key, r]));
+  const goal = +S.settings.goal || T.DEFAULT_GOAL;
+  const style = S.settings.trackerStyle;
+  const tk = today();
+  const rows = days.map((k, i) => {
+    const r = byKey[k] || {};
+    const t = r.track;
+    const trainText = t && t.train ? t.train.map((x) => `${T.fmtN(x.h)} ${x.type}`).join(', ') : '';
+    const inner = style === 'fields'
+      ? `<div class="fields">
+          <input data-f="cal" data-k="${k}" inputmode="numeric" placeholder="cals" value="${t && t.cal != null ? t.cal : ''}" aria-label="Calories">
+          <input data-f="train" data-k="${k}" placeholder="2 climb" value="${esc(trainText)}" aria-label="Training">
+          <input data-f="miles" data-k="${k}" inputmode="decimal" placeholder="mi" value="${t && t.miles != null ? t.miles : ''}" aria-label="Miles walked">
+          <input data-f="work" data-k="${k}" inputmode="decimal" placeholder="work" value="${t && t.work != null ? t.work : ''}" aria-label="Hours worked">
+        </div>`
+      : `<input data-k="${k}" class="wk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${i === 0 ? '2000. 2 climb [5] -8-' : ''}" value="${esc(r.trackRaw ?? T.formatLine(t))}" aria-label="${WEEK_LETTERS[i]} ${k}">`;
+    return `<div class="week-row ${k === tk ? 'today' : ''}"><span class="l">${WEEK_LETTERS[i]}.</span><a class="dt" href="#/day/${k}" style="text-decoration:none">${shortDate(k)}</a>${inner}</div>`;
+  }).join('');
+  $view().innerHTML = `${topbar()}
+    <div class="week-head">
+      <a class="arrow" href="#/week/${addDays(monday, -7)}" aria-label="Previous week" style="display:grid;place-items:center;text-decoration:none">‹</a>
+      <div style="text-align:center"><div class="label" style="margin:0">Week of</div><h2 style="margin:0">${shortDate(monday)} – ${shortDate(days[6])}</h2>${mondayOf(tk) !== monday ? '<button class="back-today" data-go="#/week" style="font-family:var(--sans);font-size:11px;background:none;border:1px solid var(--line);color:var(--gold);border-radius:99px;padding:2px 10px;margin-top:4px">This week</button>' : ''}</div>
+      <a class="arrow" href="#/week/${addDays(monday, 7)}" aria-label="Next week" style="display:grid;place-items:center;text-decoration:none">›</a>
+    </div>
+    <p class="tiny" style="text-align:center">${style === 'fields' ? 'cals · training · miles walked · hours worked' : 'cals. hrs + type [miles walked] -hrs worked-'}</p>
+    <div id="rows">${rows}</div>
+    <div class="summary" id="summary"></div>
+    <div class="btn-row"><button class="btn" id="copy">Copy week as text</button><a class="btn quiet" href="#/settings">Goal: ${T.fmtCal(goal)}</a></div>
+    <p class="tiny" style="margin-top:14px">Stored only on this device. Weeks start on Monday.</p>`;
+  const v = $view();
+  v.querySelector('[data-go]')?.addEventListener('click', () => { location.hash = '#/week'; });
+  const current = () => days.map((k) => {
+    if (style === 'fields') {
+      const g = (f) => v.querySelector(`[data-k="${k}"][data-f="${f}"]`).value.trim();
+      return T.parseLine(`${g('cal') ? g('cal') + '.' : ''} ${g('train')} ${g('miles') ? `[${g('miles')}]` : ''} ${g('work') ? `-${g('work')}-` : ''}`);
+    }
+    return T.parseLine(v.querySelector(`input.wk[data-k="${k}"]`).value);
+  });
+  const paint = () => {
+    const recsNow = current();
+    const tot = T.sumWeek(recsNow, goal);
+    const pct = Math.min(1.3, tot.cal / goal);
+    const logged = recsNow.filter((t) => t.cal != null).length;
+    v.querySelector('#summary').innerHTML = `
+      <div class="label">Calories against the weekly goal</div>
+      <div class="big ${tot.diff > 0 ? 'over' : 'under'}">${esc(T.diffText(tot))}</div>
+      <div class="tiny">${T.fmtCal(tot.cal)} eaten${logged < 7 ? ` · ${logged} of 7 days logged` : ''}</div>
+      <div class="bar"><i style="width:${(pct / 1.3) * 100}%"></i><span class="goal" style="left:${(1 / 1.3) * 100}%"></span></div>
+      <div class="totals">
+        <div><div class="v">${T.fmtCal(tot.cal)}</div><div class="k">cals</div></div>
+        <div><div class="v">${T.fmtN(tot.train)}</div><div class="k">hrs train</div></div>
+        <div><div class="v">${T.fmtN(tot.miles)}</div><div class="k">miles</div></div>
+        <div><div class="v">${T.fmtN(tot.work)}</div><div class="k">hrs work</div></div>
+      </div>
+      ${tot.types.size ? `<p class="tiny" style="margin-top:10px;text-align:center">${esc(T.typesText(tot))}</p>` : ''}
+      <div class="line">${esc(T.summaryLine(tot))}</div>`;
+  };
+  paint();
+  const saveOne = debounce(async (k) => {
+    const i = days.indexOf(k);
+    const t = current()[i];
+    const raw = style === 'fields' ? undefined : (v.querySelector(`input.wk[data-k="${k}"]`).value.trim() || undefined);
+    await store.patchDay(k, { track: T.isEmpty(t) ? undefined : t, trackRaw: raw });
+  }, 400);
+  v.querySelectorAll('[data-k]').forEach((inp) => inp.addEventListener('input', () => { paint(); saveOne(inp.dataset.k); }));
+  v.querySelector('#copy').addEventListener('click', async () => {
+    const recsNow = current();
+    const lines = recsNow.map((t, i) => `${WEEK_LETTERS[i]}. ${T.formatLine(t)}`.trim());
+    lines.push(T.summaryLine(T.sumWeek(recsNow, goal)));
+    try { await navigator.clipboard.writeText(lines.join('\n')); toast('Copied'); } catch { download(`week-${monday}.txt`, lines.join('\n'), 'text/plain'); }
+  });
+}
+
+// ---------- almanac (month) ----------
+async function monthView(y, m) {
+  const z = tz();
+  const first = makeKey(y, m, 1);
+  const lastKey = makeKey(y, m, daysInMonth(y, m));
+  const start = mondayOf(first);
+  const recs = await store.daysBetween(addDays(start, 0), addDays(lastKey, 7));
+  const byKey = Object.fromEntries(recs.map((r) => [r.key, r]));
+  const photos = new Set(await store.photoKeys());
+  const ev = yearEvents(y, z);
+  const fest = festivalsFor(y, z);
+  const tk = today();
+  let birthdayKey = null;
+  if (S.settings.birthDate) { const b = parseKey(S.settings.birthDate); if (b.m === m) birthdayKey = makeKey(y, m, Math.min(b.d, daysInMonth(y, m))); }
+  const cells = [];
+  let k = start;
+  for (let i = 0; i < 42; i++) {
+    const p = parseKey(k);
+    if (i >= 35 && p.m !== m) break;
+    const ph = phaseForDay(k, z);
+    const marks = [];
+    const lun = ev.lunar.find((e) => e.key === k);
+    if (lun && lun.type === 'new') marks.push('●');
+    if (lun && lun.type === 'full') marks.push('○');
+    if (lun && (lun.type === 'first-quarter' || lun.type === 'last-quarter')) marks.push(lun.type === 'first-quarter' ? '◐' : '◑');
+    if (ev.eclipses.some((e) => e.key === k)) marks.push('◎');
+    if (fest.some((f) => f.key === k)) marks.push('✶');
+    if (k === birthdayKey) marks.push('✧');
+    const r = byKey[k] || {};
+    const dots = `${r.bleed === 'Y' ? '<i class="b" title="bleeding"></i>' : ''}${photos.has(k) ? '<i class="p" title="photo"></i>' : ''}${r.journal ? '<i class="j" title="writing"></i>' : ''}`;
+    const major = lun && (lun.type === 'new' || lun.type === 'full') || fest.some((f) => f.key === k);
+    cells.push(`<a class="cell ${p.m !== m ? 'out' : ''} ${k === tk ? 'today' : ''} ${major ? 'major' : ''}" href="#/day/${k}" aria-label="${esc(longDate(k))}">
+      <span class="n">${p.d}</span>${dots ? `<span class="dots">${dots}</span>` : ''}
+      <span class="ic">${moonIcon(ph.angle, 17)}<span class="marks">${marks.join('')}</span></span></a>`);
+    k = addDays(k, 1);
+  }
+  const inMonth = (key) => key >= first && key <= lastKey;
+  const items = [];
+  for (const e of ev.lunar.filter((x) => inMonth(x.key))) {
+    const nm = { new: 'New Moon', 'first-quarter': 'First Quarter', full: 'Full Moon', 'last-quarter': 'Last Quarter' }[e.type];
+    items.push({ key: e.key, date: e.date, g: { new: '●', full: '○', 'first-quarter': '◐', 'last-quarter': '◑' }[e.type], t: `${nm} in ${e.sign}${e.moonName ? `, the ${e.moonName}` : ''}` });
+  }
+  for (const e of ev.eclipses.filter((x) => inMonth(x.key))) items.push({ key: e.key, date: e.date, g: '◎', t: `${cap(e.kind)} ${e.type} eclipse in ${e.sign} (maximum)` });
+  for (const s of ev.seasons.filter((x) => inMonth(x.key))) items.push({ key: s.key, date: s.date, g: '☼', t: s.name });
+  for (const f of fest.filter((x) => inMonth(x.key) && !x.astro)) items.push({ key: f.key, g: '✶', t: `${f.name}` });
+  for (const f of fest.filter((x) => inMonth(x.key) && x.astro)) items.push({ key: f.key, date: f.date, g: '✶', t: `${f.name}` });
+  for (const i of ev.ingresses.filter((x) => inMonth(x.key))) items.push({ key: i.key, date: i.date, g: signGlyph(i.sign), t: i.body === 'Sun' ? `Sun enters ${i.sign}: ${i.sign} season begins` : `${i.body} enters ${i.sign}` });
+  for (const s of ev.stations.filter((x) => inMonth(x.key))) items.push({ key: s.key, g: s.direction === 'retrograde' ? 'Rx' : 'D', t: `${s.body} stations ${s.direction} in ${s.sign}` });
+  if (birthdayKey) items.push({ key: birthdayKey, g: '✧', t: 'Your birthday' });
+  items.sort((a, b) => (a.key === b.key ? (a.date || 0) - (b.date || 0) : a.key < b.key ? -1 : 1));
+  const prev = m === 1 ? [y - 1, 12] : [y, m - 1];
+  const next = m === 12 ? [y + 1, 1] : [y, m + 1];
+  const season = dayInfo(makeKey(y, m, 15), z).season;
+  const seasonKw = S.almanac.lib.seasons.seasons[season.season].keyword;
+  $view().innerHTML = `${topbar()}
+    <div class="datenav" style="margin-bottom:6px">
+      <a class="arrow" href="#/almanac/${prev[0]}-${String(prev[1]).padStart(2, '0')}" aria-label="Previous month" style="display:grid;place-items:center;text-decoration:none">‹</a>
+      <div class="date"><div class="dow">The calendar · ${esc(tzAbbrev(new Date(), z))}</div></div>
+      <a class="arrow" href="#/almanac/${next[0]}-${String(next[1]).padStart(2, '0')}" aria-label="Next month" style="display:grid;place-items:center;text-decoration:none">›</a>
+    </div>
+    <div class="month-head"><h2>${MONTHS[m - 1]}</h2><span class="yr">${y}</span></div>
+    <div class="label" style="margin-top:4px">A month of ${esc(seasonKw.toLowerCase())}</div>
+    <div class="grid">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<div class="dow">${d}</div>`).join('')}${cells.join('')}</div>
+    <div class="legend"><span>● new</span><span>○ full</span><span>◐◑ quarters</span><span>◎ eclipse</span><span>✶ festival</span><span>✧ birthday</span><span><i style="display:inline-block;width:6px;height:6px;border-radius:9px;background:#b4685a"></i> bleeding</span><span><i style="display:inline-block;width:6px;height:6px;border-radius:9px;background:var(--sage)"></i> photo</span></div>
+    <ul class="events">${items.map((it) => `<li><span class="glyph">${esc(it.g)}</span><a href="#/day/${it.key}" style="color:inherit;text-decoration:none"><b>${parseKey(it.key).d}</b> ${esc(it.t)}${it.date ? ` <span class="t">· ${esc(timeIn(it.date, z))}</span>` : ''}</a></li>`).join('')}</ul>
+    <p class="tiny" style="margin-top:12px">All times in ${esc(z)}, calculated with Astronomy Engine. Eclipse times are the moment of maximum eclipse, which is not the same as the exact new or full moon.</p>`;
+}
+
+// ---------- journal ----------
+async function journalView() {
+  const all = (await store.allDays()).sort((a, b) => (a.key < b.key ? 1 : -1));
+  const photos = new Set(await store.photoKeys());
+  const entries = all.filter((r) => r.journal || photos.has(r.key));
+  for (const k of photos) if (!entries.find((e) => e.key === k)) entries.push({ key: k });
+  entries.sort((a, b) => (a.key < b.key ? 1 : -1));
+  const lunar = (await store.kvPrefix('lunar:')).filter((x) => x.v).sort((a, b) => (a.k < b.k ? 1 : -1));
+  const y = parseKey(today()).y;
+  $view().innerHTML = `${topbar()}
+    <h1 class="title">My <em>Journal</em></h1>
+    <p class="privacy">Your journal lives on paper. Anything you choose to type, photograph or log here stays in this browser on this device: it is never uploaded, and the website itself cannot see it. Browser storage is not encrypted and can be lost if site data is cleared, so export a backup now and then.</p>
+    <div class="btn-row"><button class="btn" id="exp">Export backup</button><button class="btn quiet" id="exp-np">Export without photos</button><label class="btn quiet file-btn">Import backup<input type="file" id="imp" accept="application/json,.json"></label></div>
+
+    <section class="section">
+      <p class="label">The year</p>
+      <a class="card-link" href="#/annual/${y}/newYear"><span class="tiny">January</span><b>Give ${y} an intention</b></a>
+      <a class="card-link" href="#/annual/${y}/midyear"><span class="tiny">July</span><b>Midyear check-in</b></a>
+      <a class="card-link" href="#/year/${y}"><span class="tiny">December</span><b>Close ${y}, open ${y + 1}</b></a>
+      ${S.settings.birthDate ? `<a class="card-link" href="#/annual/${y}/birthday"><span class="tiny">Your personal year</span><b>Birthday reflection</b></a>` : ''}
+    </section>
+
+    <section class="section">
+      <p class="label">Lunar intentions</p>
+      ${lunar.length ? lunar.map((x) => `<a class="card-link" href="#/day/${x.k.slice(6)}"><span class="tiny">Cycle from ${esc(longDate(x.k.slice(6)))}</span><b>${esc(x.v)}</b></a>`).join('') : '<p class="muted small">None yet. You can name one on any day; it belongs to the lunar cycle that day is part of.</p>'}
+    </section>
+
+    <section class="section">
+      <p class="label">Days with words or photos</p>
+      ${entries.length ? entries.map((e) => `<a class="entry" href="#/day/${e.key}">${photos.has(e.key) ? `<img class="thumb" data-photo="${e.key}" alt="">` : `<span class="thumb empty">${moonIcon(phaseForDay(e.key, tz()).angle, 34)}</span>`}<span><span class="tiny">${esc(longDate(e.key))}</span><br>${esc((e.journal || '').slice(0, 140))}${(e.journal || '').length > 140 ? '…' : ''}</span></a>`).join('') : '<p class="muted small">Nothing here yet, which is perfectly fine.</p>'}
+    </section>`;
+  const v = $view();
+  v.querySelectorAll('img[data-photo]').forEach(async (img) => { const p = await store.getPhoto(img.dataset.photo); if (p) img.src = URL.createObjectURL(p.blob); });
+  v.querySelector('#exp').addEventListener('click', () => doExport(true));
+  v.querySelector('#exp-np').addEventListener('click', () => doExport(false));
+  v.querySelector('#imp').addEventListener('change', doImport);
+}
+async function doExport(photos) {
+  const data = await store.exportAll({ photos });
+  download(`internal-tides-backup-${today()}.json`, JSON.stringify(data));
+}
+async function doImport(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const data = JSON.parse(await readFileText(f));
+    if (!confirm('Import this backup? Entries with the same date will be replaced by the backup\'s version.')) return;
+    const n = await store.importAll(data);
+    await loadSettings();
+    toast(`Imported ${n} items`);
+    route();
+  } catch (err) { alert(err.message || 'Could not read that file.'); }
+}
+
+async function annualView(y, type) {
+  const A = S.almanac.lib['rituals-seasonal'].annual;
+  const a = { ...A[type], type, year: y };
+  if (!A[type]) return dayView(today());
+  const key = `annual:${y}:${type}`;
+  const ans = await store.kvGet(key, {});
+  let extra = '';
+  if (type === 'midyear' || type === 'endYear') {
+    const jan = await store.kvGet(`annual:${y}:newYear`, {});
+    const mid = type === 'endYear' ? await store.kvGet(`annual:${y}:midyear`, {}) : {};
+    const show = (o, label) => (Object.keys(o).length ? `<div class="note" style="margin:10px 0"><b>${label}</b>${Object.entries(o).map(([q, v]) => `<div class="small"><i>${esc(q)}</i> ${esc(v)}</div>`).join('')}</div>` : '');
+    extra = show(jan, `Your January intention`) + show(mid, 'Your July check-in');
+  }
+  $view().innerHTML = `${topbar()}${extra}${renderAnnual(a, key, ans)}`;
+  $view().querySelectorAll('.annual').forEach(wireAnnual);
+}
+
+// ---------- the year turning ----------
+async function yearView(y) {
+  const z = tz();
+  const ny = y + 1;
+  const ev = yearEvents(ny, z);
+  const inY = (e) => e.key.startsWith(String(ny));
+  const news = ev.lunar.filter((e) => e.type === 'new' && inY(e)).length;
+  const fulls = ev.lunar.filter((e) => e.type === 'full' && inY(e));
+  const ecl = ev.eclipses.filter(inY);
+  const hasFile = S.almanac.years.has(ny);
+  const A = S.almanac.lib['rituals-seasonal'].annual;
+  const ans = await store.kvGet(`annual:${y}:endYear`, {});
+  $view().innerHTML = `${topbar()}
+    <h1 class="title">Keep the wisdom. <em>Let the year close.</em></h1>
+    <p class="subtitle">Turning ${y} into ${ny}, in four unhurried steps.</p>
+
+    <section class="section"><p class="label">1 · Reflect on ${y}</p>
+      ${renderAnnual({ ...A.endYear, type: 'endYear', year: y }, `annual:${y}:endYear`, ans)}
+    </section>
+
+    <section class="section"><p class="label">2 · Keep a backup</p>
+      <p>Before the new year, save everything you have logged, written and photographed this year to a file you keep somewhere safe.</p>
+      <div class="btn-row"><button class="btn" id="exp">Export backup</button></div>
+    </section>
+
+    <section class="section"><p class="label">3 · The shape of ${ny}</p>
+      <p>The almanac continues on its own: every day of ${ny} already has a page woven from the Moon, the signs and the seasons. Calculated for ${esc(z)}: <b>${news}</b> new moons, <b>${fulls.length}</b> full moons (${esc(fulls.map((f) => f.sign).join(', '))}), and <b>${ecl.length}</b> eclipse${ecl.length === 1 ? '' : 's'}${ecl.length ? ` (${esc(ecl.map((e) => `${e.kind} ${e.type}, ${shortDate(e.key)}`).join('; '))})` : ''}.</p>
+      <p>${hasFile ? `A year file for ${ny} is already in place${S.almanac.years.get(ny).local ? ' (imported on this device)' : ''}.` : `If you would like ${ny} to feel more personally curated, download a year file, fill in any titles, release themes or notes you like, and either import it here (it stays on this device) or add it to the repository as <code>content/years/${ny}.json</code>.`}</p>
+      <div class="btn-row"><button class="btn" id="tmpl">Download ${ny} year file</button><label class="btn quiet file-btn">Import a year file<input type="file" id="yimp" accept="application/json,.json"></label></div>
+    </section>
+
+    <section class="section"><p class="label">4 · Open ${ny}</p>
+      <a class="card-link" href="#/annual/${ny}/newYear"><b>Give ${ny} an intention →</b><span class="tiny">This year I want to feel… One word for ${ny}…</span></a>
+    </section>`;
+  const v = $view();
+  v.querySelectorAll('.annual').forEach(wireAnnual);
+  v.querySelector('#exp').addEventListener('click', () => doExport(true));
+  v.querySelector('#tmpl').addEventListener('click', () => download(`${ny}.json`, JSON.stringify(scaffoldYear(ny, z), null, 2)));
+  v.querySelector('#yimp').addEventListener('change', importYearFile);
+}
+async function importYearFile(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const data = JSON.parse(await readFileText(f));
+    if (!data.year || !data.days) throw new Error('A year file needs "year" and "days".');
+    await store.kvSet(`year:${data.year}`, data);
+    S.almanac.addYear(data, true);
+    toast(`Year ${data.year} added on this device`);
+    route();
+  } catch (err) { alert(err.message || 'Could not read that file.'); }
+}
+
+// ---------- my sky ----------
+function skyView() {
+  const z = tz();
+  if (!S.chart) {
+    $view().innerHTML = `${topbar()}<h1 class="title">My <em>Sky</em></h1>
+      <p>Add your birth date, time and place in Settings to calculate your natal chart. They are stored only on this device and never leave it.</p>
+      <a class="btn" href="#/settings">Open settings</a>`;
+    return;
+  }
+  const c = S.chart;
+  const now = new Date();
+  const tk = today();
+  const transitsNow = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'].map((b) => ({ id: b, lon: longitude(b, now) }));
+  const active = transitsForDay(c, tk, z);
+  const upcoming = upcomingPersonal(c, addDays(tk, 1), z, 120).slice(0, 14);
+  const sr = nextSolarReturn(c, tk, z);
+  const aspName = (a) => a.charAt(0).toUpperCase() + a.slice(1);
+  $view().innerHTML = `${topbar()}
+    <h1 class="title">My <em>Sky</em></h1>
+    <p class="muted">Tropical zodiac, whole-sign houses, calculated with Astronomy Engine from the birth data saved on this device.</p>
+    ${natalWheelSVG(c, transitsNow, 340)}
+    <p class="tiny" style="text-align:center">Small dots on the outer ring mark where the planets are today.</p>
+    ${c.cuspWarning ? `<p class="privacy">${esc(c.cuspWarning)}</p>` : ''}
+    <section class="section"><p class="label">Placements</p>
+      <table class="placements">${c.all.map((p) => `<tr><td class="g">${p.glyph.length > 2 ? '' : esc(p.glyph)}</td><td>${esc(p.name)}</td><td>${fmtDeg(p.lon)}${p.retro ? ' <span class="tiny">Rx</span>' : ''}</td><td class="h">${p.house ? 'house ' + p.house : ''}</td></tr>`).join('')}</table>
+      <p class="tiny" style="margin-top:8px">Big three: Sun in ${c.points[0] ? signOf(c.points[0].lon).name : ''}, Moon in ${signOf(c.points[1].lon).name}, ${c.ascSign.name} rising. The North Node is the mean node. Chiron is not included (not supported by the calculation library).</p>
+    </section>
+    <section class="section"><p class="label">Major aspects</p>
+      ${c.aspects.filter((a) => a.orb <= 6).slice(0, 18).map((a) => `<div class="small" style="padding:3px 0;border-bottom:1px solid var(--line-2)">${esc(a.a === 'ASC' ? 'Ascendant' : a.a === 'MC' ? 'Midheaven' : a.a)} <span class="glyph">${a.glyph}</span> ${esc(a.b === 'ASC' ? 'Ascendant' : a.b === 'MC' ? 'Midheaven' : a.b)} · ${esc(aspName(a.aspect))} <span class="tiny">orb ${a.orb.toFixed(1)}°</span></div>`).join('')}
+    </section>
+    <section class="section"><p class="label">Today</p>
+      ${active.length ? active.map((t) => `<div class="note" style="margin-bottom:10px"><b>${esc(t.title)}</b>${esc(t.text)}</div>`).join('') : '<p class="muted small">No major personal transits are exact today. The sky is simply the sky.</p>'}
+    </section>
+    <section class="section"><p class="label">Coming up</p>
+      ${sr ? `<div class="note" style="margin-bottom:10px"><b>Solar return · ${esc(longDate(sr.key))}</b>The Sun returns to ${fmtDeg(c.points[0].lon)} at ${esc(timeIn(sr.date, z))}.</div>` : ''}
+      ${upcoming.filter((u) => u.kind !== 'solar-return').map((u) => `<a href="#/day/${u.key}" class="note" style="display:block;margin-bottom:8px;color:inherit;text-decoration:none"><b>${esc(shortDate(u.key))} · ${esc(u.title)}</b><span class="small muted">${esc(POINT_MEANINGS[u.target] ? 'Your ' + (u.target === 'ASC' ? 'Ascendant' : u.target === 'MC' ? 'Midheaven' : u.target) + ': ' + POINT_MEANINGS[u.target] : '')}</span></a>`).join('')}
+    </section>
+    <p class="tiny">Astrology here is a reflective, symbolic language. Positions are astronomical facts; their meanings are invitations, not predictions.</p>`;
+}
+
+// ---------- settings ----------
+function settingsView() {
+  const s = S.settings;
+  let zones = [];
+  try { zones = Intl.supportedValuesOf('timeZone'); } catch { zones = [DEFAULT_TZ, 'UTC']; }
+  const zoneOpts = (sel) => zones.map((z) => `<option ${z === sel ? 'selected' : ''}>${esc(z)}</option>`).join('');
+  const seg = (name, val, opts) => `<div class="seg" data-seg="${name}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(val) === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const yearsList = [...S.almanac.years.entries()].sort((a, b) => a[0] - b[0]).map(([y, f]) => `${y}${f.local ? ' (this device)' : ''}`).join(', ');
+  $view().innerHTML = `${topbar()}
+    <h1 class="title">Settings</h1>
+    <p class="privacy">Everything on this page is saved only in this browser on this device. The website is public, but your birth data, writing, photos and logs are never part of it and are never sent anywhere.</p>
+
+    <section class="section"><p class="label">Birth data, for your natal chart</p>
+      <div class="form-grid">
+        <div><label for="bd">Birth date</label><input type="date" id="bd" value="${esc(s.birthDate)}"></div>
+        <div><label for="bt">Birth time (local)</label><input type="time" id="bt" value="${esc(s.birthTime)}"></div>
+        <div class="full"><label for="btz">Birth time zone</label><select id="btz">${zoneOpts(s.birthTz)}</select></div>
+        <div><label for="blat">Birthplace latitude</label><input type="text" inputmode="decimal" id="blat" value="${esc(s.birthLat)}" placeholder="e.g. 45.52"></div>
+        <div><label for="blon">Birthplace longitude</label><input type="text" inputmode="decimal" id="blon" value="${esc(s.birthLon)}" placeholder="e.g. -122.68"></div>
+      </div>
+      <p class="tiny" style="margin-top:8px">Find the coordinates of your birthplace on any map (decimal degrees; west is negative). The time zone handles daylight saving time for the birth date automatically.</p>
+      <div class="btn-row"><button class="btn" id="save-birth">Save birth data</button>${s.birthDate ? '<button class="btn quiet" id="clear-birth">Clear</button>' : ''}</div>
+      ${S.chart ? `<p class="small" style="margin-top:10px">Sun ${fmtDeg(S.chart.points[0].lon)} · Moon ${fmtDeg(S.chart.points[1].lon)} · Ascendant ${fmtDeg(S.chart.asc)}</p>` : ''}
+    </section>
+
+    <section class="section"><p class="label">Where you are</p>
+      <label class="tiny" for="tz">Current time zone (decides what "today" is and every event time)</label>
+      <select id="tz">${zoneOpts(s.tz)}</select>
+    </section>
+
+    <section class="section"><p class="label">The tracker</p>
+      <div class="form-grid">
+        <div><label for="goal">Weekly calorie goal</label><input type="number" id="goal" inputmode="numeric" value="${esc(s.goal)}"></div>
+        <div><label>Input style</label>${seg('trackerStyle', s.trackerStyle, [['shorthand', 'Shorthand'], ['fields', 'Boxes']])}</div>
+      </div>
+      <p class="tiny" style="margin-top:8px">Shorthand: <code>2000. 2 climb [5] -8-</code> means 2,000 calories, 2 hours climbing, 5 miles walked, 8 hours worked. Several trainings: <code>1.5 climb, 1 run</code>.</p>
+    </section>
+
+    <section class="section"><p class="label">Personal touches</p>
+      <label class="tiny" for="int">Interests, comma separated (gently favors related practices)</label>
+      <input type="text" id="int" value="${esc((s.interests || []).join(', '))}" placeholder="climbing, music, ocean, hiking">
+      <div style="margin-top:14px"><label class="tiny">Shadow-work questions</label><div>${seg('shadow', s.shadow, [['gentle', 'Gentle first'], ['standard', 'As written'], ['off', 'Off']])}</div></div>
+      <div style="margin-top:14px"><label class="tiny">Appearance</label><div>${seg('appearance', s.appearance, [['dark', 'Night'], ['parchment', 'Parchment'], ['auto', 'Follow device']])}</div></div>
+      <div style="margin-top:14px"><label class="tiny">In-app writing</label><div>${seg('writing', String(s.writing), [['true', 'Show'], ['false', 'Hide']])}</div></div>
+    </section>
+
+    <section class="section"><p class="label">Content years</p>
+      <p class="small">Curated year files: ${esc(yearsList || 'none')}. Every other date uses the recurring almanac, so the app never runs out.</p>
+      <div class="btn-row"><a class="btn" href="#/year/${parseKey(today()).y}">Turn the year</a><label class="btn quiet file-btn">Import a year file<input type="file" id="yimp" accept="application/json,.json"></label></div>
+    </section>
+
+    <section class="section"><p class="label">Your data</p>
+      <p class="small muted" id="usage"></p>
+      <div class="btn-row"><button class="btn" id="exp">Export backup</button><label class="btn quiet file-btn">Import backup<input type="file" id="imp" accept="application/json,.json"></label><button class="btn quiet" id="wipe">Erase everything on this device</button></div>
+    </section>
+
+    <section class="section"><p class="label">About the sky and the words</p>
+      <p class="small">Moon phases, illumination, eclipses, solstices, equinoxes, planetary positions and your chart are calculated on this device with <a href="https://github.com/cosinekitty/astronomy" rel="noopener">Astronomy Engine</a> (MIT license), accurate to well within an arcminute. Zodiac positions are tropical, on the true ecliptic of date. Houses are whole-sign. Cross-quarter festivals (Imbolc, Beltane, Lughnasadh, Samhain) use their conventional dates. Reflections, rituals and prompts are symbolic: astrology is used here as a language for reflection, not as a scientific prediction of your feelings or your future. Quotations are public domain or short attributed quotations; unattributed lines are original to this almanac.</p>
+      <p class="tiny">Internal Tides · no accounts, no analytics, no tracking.</p>
+    </section>`;
+  const v = $view();
+  v.querySelector('#save-birth').addEventListener('click', async () => {
+    const lat = v.querySelector('#blat').value.trim(), lon = v.querySelector('#blon').value.trim();
+    if ((lat && !isFinite(+lat)) || (lon && !isFinite(+lon))) { alert('Latitude and longitude should be decimal numbers.'); return; }
+    await saveSettings({ birthDate: v.querySelector('#bd').value, birthTime: v.querySelector('#bt').value, birthTz: v.querySelector('#btz').value, birthLat: lat, birthLon: lon });
+    toast(S.chart ? 'Chart calculated' : 'Saved'); settingsView();
+  });
+  v.querySelector('#clear-birth')?.addEventListener('click', async () => {
+    if (!confirm('Clear your birth data from this device?')) return;
+    await saveSettings({ birthDate: '', birthTime: '', birthLat: '', birthLon: '' }); settingsView();
+  });
+  v.querySelector('#tz').addEventListener('change', async (e) => { await saveSettings({ tz: e.target.value }); toast('Time zone saved'); });
+  v.querySelector('#goal').addEventListener('change', async (e) => { await saveSettings({ goal: Math.max(0, +e.target.value || T.DEFAULT_GOAL) }); toast('Goal saved'); });
+  v.querySelector('#int').addEventListener('change', async (e) => { await saveSettings({ interests: e.target.value.split(',').map((x) => x.trim()).filter(Boolean) }); toast('Saved'); });
+  v.querySelectorAll('[data-seg]').forEach((g) => g.querySelectorAll('button').forEach((b) => b.addEventListener('click', async () => {
+    let val = b.dataset.v;
+    if (g.dataset.seg === 'writing') val = val === 'true';
+    await saveSettings({ [g.dataset.seg]: val });
+    settingsView();
+  })));
+  v.querySelector('#exp').addEventListener('click', () => doExport(true));
+  v.querySelector('#imp').addEventListener('change', doImport);
+  v.querySelector('#yimp').addEventListener('change', importYearFile);
+  v.querySelector('#wipe').addEventListener('click', async () => {
+    if (!confirm('Erase all logs, writing, photos, intentions and settings stored on this device? This cannot be undone. Export a backup first if you want one.')) return;
+    await store.wipeAll(); await loadSettings(); toast('Erased'); settingsView();
+  });
+  store.storageEstimate().then((e) => { if (e && e.usage != null) v.querySelector('#usage').textContent = `Using about ${(e.usage / 1048576).toFixed(1)} MB of browser storage on this device.`; });
+}
+
+// ---------- router ----------
+async function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [p0, p1, p2] = h.split('/');
+  window.scrollTo(0, 0);
+  try {
+    if (!p0 || p0 === 'today') { shell('today'); S.renderedToday = today(); return await dayView(today()); }
+    if (p0 === 'day' && /^\d{4}-\d\d-\d\d$/.test(p1)) { shell('today'); return await dayView(p1); }
+    if (p0 === 'week') { shell('week'); return await weekView(p1 && /^\d{4}-\d\d-\d\d$/.test(p1) ? mondayOf(p1) : mondayOf(today())); }
+    if (p0 === 'almanac') {
+      shell('almanac');
+      const [yy, mm] = (p1 || today().slice(0, 7)).split('-').map(Number);
+      return await monthView(yy, mm);
+    }
+    if (p0 === 'journal') { shell('journal'); return await journalView(); }
+    if (p0 === 'annual') { shell('journal'); return await annualView(+p1, p2); }
+    if (p0 === 'year') { shell('journal'); return await yearView(+p1 || parseKey(today()).y); }
+    if (p0 === 'sky') { shell('sky'); return skyView(); }
+    if (p0 === 'settings') { shell(''); return settingsView(); }
+    location.hash = '#/today';
+  } catch (e) {
+    console.error(e);
+    $view().innerHTML = `${topbar()}<p>Something went wrong drawing this page.</p><pre class="tiny" style="white-space:pre-wrap">${esc(e.stack || e)}</pre>`;
+  }
+}
+
+async function boot() {
+  await loadSettings();
+  const localYears = (await store.kvPrefix('year:')).map((r) => r.v);
+  S.almanac = await new Almanac((url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); })).init(localYears);
+  window.addEventListener('hashchange', route);
+  // If the app stays open past midnight, or reopens on a new day, show the new day.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && S.renderedToday && S.renderedToday !== today() && /^#?\/?(today)?$/.test(location.hash.replace('#', ''))) route();
+  });
+  await route();
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW', e));
+  }
+}
+boot();
+
+function listText(items) {
+  return items.map((t, i) => (i === 0 ? t : t.charAt(0).toLowerCase() + t.slice(1))).join(', ');
+}

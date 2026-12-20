@@ -1,0 +1,110 @@
+{
+  "Aries": {
+    "themes": "courage, autonomy, beginnings, assertion",
+    "lines": [
+      "The Moon in Aries brings a symbolic spark: courage, autonomy and the nerve to begin.",
+      "Aries is the first sign, associated with fire, independence and the honest wish to go first.",
+      "With the Moon in Aries, the archetype is the one who acts before overthinking, for better and for worse.",
+      "Aries asks a simple question: what do you want, plainly, before you check what anyone else wants?"
+    ]
+  },
+  "Taurus": {
+    "themes": "grounding, embodiment, security, pleasure, enoughness",
+    "lines": [
+      "The Moon in Taurus turns attention toward the body, the senses and the slow pleasures of being here.",
+      "Taurus is an earth sign of steadiness and enoughness, of things that grow at the speed of roots.",
+      "With the Moon in Taurus, the symbolic invitation is to feel secure enough to enjoy what you already have.",
+      "Taurus remembers that comfort, beauty and rest are not indulgences but the soil a life grows in."
+    ]
+  },
+  "Gemini": {
+    "themes": "curiosity, communication, learning, flexibility",
+    "lines": [
+      "The Moon in Gemini quickens curiosity, conversation and the pleasure of following a question.",
+      "Gemini is an air sign of learning and play, interested in everything and attached to no single answer.",
+      "With the Moon in Gemini, the archetype is the curious student who asks why without needing to be graded.",
+      "Gemini reminds us that a mind can be light on its feet: changing direction is sometimes how we learn."
+    ]
+  },
+  "Cancer": {
+    "themes": "home, belonging, emotional safety, nurturing",
+    "lines": [
+      "The Moon is at home in Cancer, a sign of shelter, belonging and emotional safety.",
+      "Cancer is a water sign of tides and thresholds, associated with home and the people and places that hold us.",
+      "With the Moon in Cancer, the symbolic focus turns inward, toward care that is given and care that is received.",
+      "Cancer asks what makes you feel held, and whether you are allowed to need that."
+    ]
+  },
+  "Leo": {
+    "themes": "creativity, visibility, joy, authentic expression",
+    "lines": [
+      "The Moon in Leo warms everything toward creativity, play and being seen as you are.",
+      "Leo is a fire sign of the heart, associated with joy, generosity and creative self-expression.",
+      "With the Moon in Leo, the archetype is the child who makes something and runs to show it, without fear of a grade.",
+      "Leo reminds us that visibility can be a gift we give rather than a test we pass."
+    ]
+  },
+  "Virgo": {
+    "themes": "discernment, care, refinement, releasing perfectionism",
+    "lines": [
+      "The Moon in Virgo brings attention to small things: craft, care and the useful details of a day.",
+      "Virgo is an earth sign of discernment and devotion to the work of the hands.",
+      "With the Moon in Virgo, the invitation is to tend things carefully without mistaking care for perfection.",
+      "Virgo knows that refining something can be an act of love, and that good enough is sometimes the kindest finish."
+    ]
+  },
+  "Libra": {
+    "themes": "relationships, reciprocity, harmony, boundaries",
+    "lines": [
+      "The Moon in Libra turns attention toward relationships, balance and the give and take between people.",
+      "Libra is an air sign of reciprocity and beauty, the scales held level rather than tipped.",
+      "With the Moon in Libra, the symbolic question is how to stay connected without disappearing.",
+      "Libra reminds us that harmony is not the absence of boundaries but the shape they give to closeness."
+    ]
+  },
+  "Scorpio": {
+    "themes": "vulnerability, transformation, shadow, intimacy",
+    "lines": [
+      "The Moon in Scorpio deepens everything: feeling, honesty and what lies under the surface.",
+      "Scorpio is a water sign of depth and transformation, unafraid of what is hidden.",
+      "With the Moon in Scorpio, the archetype is the diver who goes down slowly and comes back with something true.",
+      "Scorpio asks for intimacy with your own experience, including the parts that are not tidy."
+    ]
+  },
+  "Sagittarius": {
+    "themes": "exploration, freedom, meaning, perspective",
+    "lines": [
+      "The Moon in Sagittarius widens the view: travel, philosophy, wild places and the search for meaning.",
+      "Sagittarius is a fire sign of the open road, the long trail and the question beyond the next ridge.",
+      "With the Moon in Sagittarius, the invitation is to step back far enough to see the shape of things.",
+      "Sagittarius remembers that freedom and meaning are often found walking, not sitting still."
+    ]
+  },
+  "Capricorn": {
+    "themes": "devotion, ambition, responsibility, sustainable structure",
+    "lines": [
+      "The Moon in Capricorn brings attention to structure, responsibility and what you are building over time.",
+      "Capricorn is an earth sign of mountains and long patience, associated with devotion and endurance.",
+      "With the Moon in Capricorn, the symbolic question is whether your commitments are built to last, or built to prove something.",
+      "Capricorn invites reflection on responsibility and devotion, and on the difference between carrying and caring."
+    ]
+  },
+  "Aquarius": {
+    "themes": "individuality, community, innovation, belonging",
+    "lines": [
+      "The Moon in Aquarius brings a cool, clear air: individuality, ideas and the communities we choose.",
+      "Aquarius is an air sign of originality and kinship, the person who belongs most when most themselves.",
+      "With the Moon in Aquarius, the archetype is the inventor and the friend, thinking about the whole while staying distinct.",
+      "Aquarius asks where you might be fitting in at the cost of belonging."
+    ]
+  },
+  "Pisces": {
+    "themes": "intuition, imagination, compassion, surrender",
+    "lines": [
+      "The Moon in Pisces softens the edges of things: dreams, intuition, music and compassion.",
+      "Pisces is a water sign of the ocean, where boundaries dissolve and everything is connected.",
+      "With the Moon in Pisces, the invitation is to listen to what you sense before you can explain it.",
+      "Pisces remembers that surrender is not defeat. Sometimes it is simply letting the tide hold you."
+    ]
+  }
+}

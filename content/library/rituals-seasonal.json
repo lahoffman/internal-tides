@@ -1,0 +1,299 @@
+{
+  "festivals": {
+    "imbolc": {
+      "name": "Imbolc", "subtitle": "The first stirring",
+      "title": "Tend the first small flame.",
+      "symbolism": "Imbolc, traditionally around February 1, marks the midpoint between the winter solstice and the spring equinox. In Celtic tradition it is associated with Brigid, the first milk of the lambing season, hearth fires and poetry: the earliest stirring of life under winter's surface.",
+      "season": "In the Santa Cruz Mountains, Imbolc often arrives in the green heart of the rainy season. Trilliums and milkmaids open in the redwood shade, and the days are noticeably longer than at Yule.",
+      "journal": "What is quietly stirring in me that is not ready to be seen, but is ready to be tended?",
+      "ritual": {
+        "name": "The first flame",
+        "arrive": {"name": "Hands to warmth", "min": 3, "text": "Hold a warm mug or rub your palms together. Feel the warmth spread through your hands."},
+        "gather": ["A candle in a stable holder or a flameless candle", "A small glass of milk or water", "Paper and pen"],
+        "alt": "No materials needed: sit in the brightest window of your home and name one thing you are ready to tend.",
+        "steps": [
+          "Clean one small surface, a symbol of preparing space for something new.",
+          "Light the candle, far from the cats and anything that can catch, or switch on a flameless one.",
+          "Write one thing you would like to nurture as the light returns.",
+          "Drink the milk or water slowly, as a symbol of nourishment.",
+          "Extinguish the flame and keep the paper somewhere warm."
+        ],
+        "carry": "Spend a few minutes each day this week tending the thing you named."
+      },
+      "nature": "Look for the first wildflowers on a woodland walk: milkmaids, trillium, hound's tongue, early ceanothus.",
+      "transition": "Winter is not over, but it is turning. What would it mean to begin without rushing out of the dark?"
+    },
+    "ostara": {
+      "name": "Ostara", "subtitle": "Spring equinox",
+      "title": "Balance, then bloom.",
+      "symbolism": "Ostara marks the spring equinox, when day and night are nearly equal and the Sun enters Aries. Across many traditions it is associated with eggs, seeds, hares and renewal: the moment light begins to outweigh dark.",
+      "season": "On the Central Coast the hills are at their greenest, poppies and lupine are opening on the bluffs, and gray whales are passing north with their calves.",
+      "journal": "Where in my life are light and dark in balance right now, and which way would I like to lean?",
+      "ritual": {
+        "name": "Seeds of the equinox",
+        "arrive": {"name": "Equal breath", "min": 3, "text": "Breathe in for a count of four and out for a count of four. Feel the balance between the two."},
+        "gather": ["A few seeds of a cat-safe plant such as basil, catnip or wheatgrass", "A small pot of soil", "Paper and pen"],
+        "alt": "No materials needed: walk outside and notice three signs of new growth.",
+        "steps": [
+          "Write one intention for the growing season on a small slip of paper.",
+          "Hold the seeds in your palm and quietly speak the intention to them.",
+          "Plant the seeds in the soil, and tuck the paper underneath the pot.",
+          "Water them and place them in a sunny spot.",
+          "Care for them as the season unfolds and notice what grows."
+        ],
+        "carry": "Check on the seeds each morning as a small daily ritual."
+      },
+      "nature": "Find a meadow or hillside and look for poppies, lupine or the first butterflies.",
+      "transition": "Winter's incubation becomes spring's emergence. What did the dark months grow in you?"
+    },
+    "beltane": {
+      "name": "Beltane", "subtitle": "The blossoming",
+      "title": "Let joy have its way.",
+      "symbolism": "Beltane, traditionally May 1, falls midway between the spring equinox and the summer solstice. In Gaelic tradition it was a fire festival celebrating fertility, pleasure, blossoming and the full arrival of the light half of the year.",
+      "season": "The hills are beginning to turn gold, wild roses bloom, and the marine layer begins its summer rhythm of foggy mornings and bright afternoons.",
+      "journal": "What brings me joy that I have been treating as optional?",
+      "ritual": {
+        "name": "A crown of joy",
+        "arrive": {"name": "Dance it in", "min": 5, "text": "Put on music you love and move however your body wants for one song."},
+        "gather": ["Fresh flowers or greenery that are safe for cats, such as roses, sunflowers, or rosemary", "A ribbon or string", "Paper and pen"],
+        "alt": "No materials needed: spend twenty minutes outside doing something purely joyful.",
+        "steps": [
+          "Weave or tie a few flowers into a small bundle or crown.",
+          "Write a list of everything that brings you joy, as fast as you can.",
+          "Circle three you would like to welcome more this summer.",
+          "Wear or hang the flower bundle while you read the circled joys aloud.",
+          "Keep the bundle until it dries, then return it to the earth."
+        ],
+        "carry": "Do one of your circled joys this week, without needing to justify it."
+      },
+      "nature": "Spend time in a blooming place: a garden, a meadow, a flowering tree.",
+      "transition": "Spring's experimentation ripens into summer's expression. What is ready to bloom?"
+    },
+    "litha": {
+      "name": "Litha", "subtitle": "Summer solstice",
+      "title": "Stand in the longest light.",
+      "symbolism": "Litha marks the summer solstice, the longest day of the year, when the Sun reaches its highest point and enters Cancer. It is a festival of fullness, celebration and appreciation, and also of the turn: from here, the days begin to shorten.",
+      "season": "The coast is wrapped in fog each evening while the inland hills are dry and gold. The redwoods drink moisture from the summer fog.",
+      "journal": "What has grown in my life this year, and how would I like to celebrate it?",
+      "ritual": {
+        "name": "The longest day",
+        "arrive": {"name": "Sun salute", "min": 3, "text": "Face the Sun (never look directly at it). Raise your arms overhead on a breath in and lower them on a breath out. Repeat three times."},
+        "gather": ["A bowl of water", "Fruit or flowers", "Paper and pen"],
+        "alt": "No materials needed: watch the sunset and name everything you are grateful for until the Sun is gone.",
+        "steps": [
+          "Set the bowl of water in sunlight for a few minutes, a symbol of gathering the light.",
+          "Write a list of what has flourished in your life since the winter solstice.",
+          "Choose one thing to celebrate and do something small in its honor.",
+          "Share the fruit with someone, or enjoy it slowly yourself.",
+          "Pour the sun-warmed water onto a plant you love."
+        ],
+        "carry": "Spend as much of this week outdoors as you can."
+      },
+      "nature": "Watch the sunset from somewhere high, or walk the beach as the fog rolls in.",
+      "transition": "The light is at its peak and begins its slow return to the dark. What would I like to savor before the turn?"
+    },
+    "lughnasadh": {
+      "name": "Lughnasadh", "subtitle": "The first harvest",
+      "title": "Gather what has ripened.",
+      "symbolism": "Lughnasadh, or Lammas, traditionally around August 1, marks the first harvest. In Irish tradition it is linked with the god Lugh and with grain, bread, gatherings and gratitude for what has been grown through effort and care.",
+      "season": "High summer: blackberries ripen along the trails, the coastal fog is thick, and the first maple leaves begin to hint at yellow in the canyons.",
+      "journal": "What is ready to be harvested in my life, and how do I want to honor the effort it took?",
+      "ritual": {
+        "name": "Breaking bread",
+        "arrive": {"name": "Gratitude breath", "min": 3, "text": "With each breath, name silently one thing that has nourished you this year."},
+        "gather": ["A loaf of bread or a piece of fruit", "Paper and pen"],
+        "alt": "No materials needed: write a list of everything you have harvested this year, large and small.",
+        "steps": [
+          "Hold the bread and think of all the effort, sun, rain and hands that made it.",
+          "Write down three things you have grown or achieved this year through care.",
+          "Break the bread and eat a piece slowly for each one.",
+          "Share the rest, if you can, or leave a little outside for the birds.",
+          "Keep the list somewhere you will see it in autumn."
+        ],
+        "carry": "Thank someone this week who helped something grow in your life."
+      },
+      "nature": "Pick blackberries or visit a farmers' market and choose something in season.",
+      "transition": "Summer's abundance begins to turn toward autumn's sorting. What would I like to carry forward?"
+    },
+    "mabon": {
+      "name": "Mabon", "subtitle": "Autumn equinox",
+      "title": "Balance the harvest and the release.",
+      "symbolism": "Mabon marks the autumn equinox, when day and night are once again nearly equal and the Sun enters Libra. It is a second harvest and a festival of gratitude and balance, as the year leans toward the dark.",
+      "season": "These are often the clearest, warmest days of the coastal year. The fog lifts, the light turns golden, and monarchs begin gathering in their winter groves.",
+      "journal": "What am I grateful for this year, and what am I ready to let go of as the light shortens?",
+      "ritual": {
+        "name": "The gratitude scales",
+        "arrive": {"name": "Even breath", "min": 3, "text": "Breathe in for four counts, out for four. Feel the balance between taking in and letting go."},
+        "gather": ["Two small bowls", "Small seasonal objects: acorns, leaves, stones", "Paper and pen"],
+        "alt": "No materials needed: on a walk, pick up one fallen leaf for gratitude and leave one behind for release.",
+        "steps": [
+          "Label one bowl 'Gratitude' and the other 'Release.'",
+          "For each thing you are grateful for, place an object in the first bowl.",
+          "For each thing you are ready to let go of, place an object in the second.",
+          "Notice how the two bowls look side by side.",
+          "Keep the gratitude bowl on your table. Return the release objects to the earth."
+        ],
+        "carry": "Each evening this week, name one thing you are grateful for and one thing you can let go of."
+      },
+      "nature": "Walk somewhere with changing leaves, or watch the sunset over the ocean on a clear evening.",
+      "transition": "Summer's expression becomes autumn's integration. What has this year taught me?"
+    },
+    "samhain": {
+      "name": "Samhain", "subtitle": "The thinning veil",
+      "title": "Honor what came before.",
+      "symbolism": "Samhain, traditionally October 31 to November 1, marks the end of the harvest and the beginning of the dark half of the year in Gaelic tradition. It is a time associated with ancestors, remembrance and the thin boundary between what has been and what is to come.",
+      "season": "The first rains may arrive, bringing the smell of wet earth and bay. Mushrooms begin to rise in the redwood duff.",
+      "journal": "Who and what came before me that I would like to remember and honor?",
+      "ritual": {
+        "name": "A light for remembering",
+        "arrive": {"name": "Darkness", "min": 3, "text": "Turn off the lights and sit in the dark for a few breaths. Notice how it feels."},
+        "gather": ["A flameless candle or a candle in a stable holder", "Photographs or objects of people or places you want to remember", "Paper and pen"],
+        "alt": "No materials needed: write the names of those you want to remember, and read them aloud.",
+        "steps": [
+          "Arrange the photographs or objects in a small space.",
+          "Light the candle, away from the cats, or switch on a flameless one.",
+          "Speak the names of those you want to remember, and one thing you learned from each.",
+          "Write a short letter to one of them.",
+          "Extinguish the flame carefully and keep the letter."
+        ],
+        "carry": "Carry one lesson from someone who came before you into the coming season."
+      },
+      "nature": "Take an evening walk at dusk and notice the early dark.",
+      "transition": "Autumn's release becomes winter's rest. What can I let go of as I enter the dark?"
+    },
+    "yule": {
+      "name": "Yule", "subtitle": "Winter solstice",
+      "title": "Welcome back the light.",
+      "symbolism": "Yule marks the winter solstice, the longest night of the year, when the Sun reaches its lowest point and enters Capricorn. Across cultures it is a festival of returning light, evergreens, rest and hope: from here, the days begin to lengthen.",
+      "season": "Rain on the redwoods, the creeks rising, the world dark and green and quiet. Long nights invite rest, warmth and storytelling.",
+      "journal": "What light would I like to welcome into my life as the days begin to lengthen?",
+      "ritual": {
+        "name": "The returning light",
+        "arrive": {"name": "Sitting in the dark", "min": 5, "text": "Turn off all the lights. Sit quietly in the dark for a few minutes and notice how the darkness feels: restful, strange, soft."},
+        "gather": ["A candle in a stable holder or a flameless candle", "An evergreen sprig such as redwood or rosemary, kept out of the cats' reach", "Paper and pen"],
+        "alt": "No materials needed: watch the sunrise the morning after the solstice and greet the returning light.",
+        "steps": [
+          "Sit in the dark for a few minutes and think about what the past year has held.",
+          "Light the candle, away from the cats, or switch on a flameless one.",
+          "Hold the evergreen sprig as a symbol of life that persists through winter.",
+          "Write three things you hope the returning light will bring.",
+          "Extinguish the flame and place the evergreen and paper somewhere you will see them."
+        ],
+        "carry": "Notice the days lengthening, minute by minute, over the coming weeks."
+      },
+      "nature": "Spend time among evergreens, especially redwoods, and look for signs of life persisting through winter.",
+      "transition": "Autumn's release becomes winter's rest, and the light begins its slow return."
+    }
+  },
+  "annual": {
+    "newYear": {
+      "title": "Give the year an intention.",
+      "subtitle": "A direction, not a verdict.",
+      "intro": "Come back to these words in July and December. Let your answers change as your life does.",
+      "questions": [
+        "This year, I want to feel...",
+        "This year, I am cultivating...",
+        "This year, I am ready to release...",
+        "What do I want to devote my attention to?",
+        "What do I want to protect?",
+        "What would make this year meaningful, independent of achievement?",
+        "One word for the year:",
+        "A personal mantra for the year:"
+      ],
+      "ritual": {
+        "name": "Opening the year",
+        "arrive": {"name": "Quiet morning", "min": 5, "text": "Before the day begins, sit with something warm to drink and look out a window. Let your mind be quiet."},
+        "steps": [
+          "Answer the questions on paper or in this app, slowly.",
+          "Circle your word for the year.",
+          "Write your word on a small card and place it where you will see it daily.",
+          "Seal your answers in an envelope marked 'Open in July.'"
+        ],
+        "carry": "Let your word be a companion this year, not a rule."
+      }
+    },
+    "midyear": {
+      "title": "Revisit the intention.",
+      "subtitle": "Halfway around the Sun.",
+      "intro": "Read your January answers. Notice what still feels true, what has changed, and what has grown. Changing an intention is not failing it.",
+      "questions": [
+        "What has changed since January?",
+        "Which intentions still feel meaningful?",
+        "What has grown through my care?",
+        "What am I ready to approach differently?",
+        "What needs more space?",
+        "What can I release for the second half of the year?"
+      ],
+      "ritual": {
+        "name": "The halfway stone",
+        "arrive": {"name": "Summer evening", "min": 5, "text": "Sit outside in the long evening light and let your breath slow."},
+        "steps": [
+          "Read your January intentions, or remember them.",
+          "Answer the midyear questions.",
+          "Find a small stone and hold it, naming one thing to carry into the second half of the year.",
+          "Keep the stone somewhere visible until December."
+        ],
+        "carry": "Make one adjustment to how you spend your time, based on what you learned."
+      }
+    },
+    "endYear": {
+      "title": "Keep the wisdom. Let the year close.",
+      "subtitle": "Give the year an honest ending.",
+      "intro": "Read your January intention, your July check-in and the notes you left along the way. There is no need to grade the year. Simply witness it.",
+      "sections": [
+        {"heading": "Looking back", "questions": ["Two highlights:", "Two difficult moments, and how I got through them:", "Who mattered most to me this year?", "What personal discoveries did I make?", "What moments of joy do I want to remember?"]},
+        {"heading": "What I learned", "questions": ["What lessons did this year teach me?", "What grew through my care?", "What changed me, and what did it teach me?", "What am I proud of?", "What did I finally let go of?", "What pattern can end here?"]},
+        {"heading": "Favorites", "questions": ["Favorite book:", "Favorite music or song:", "Favorite place I visited:", "Favorite discovery:", "Favorite memory:", "Creative experiences I loved:"]},
+        {"heading": "Carrying forward", "questions": ["What do I want to carry into the next year?", "One word for this year:"]}
+      ],
+      "ritual": {
+        "name": "Closing the year",
+        "arrive": {"name": "Darkness and light", "min": 5, "text": "On one of the last nights of the year, turn off the lights and sit quietly. Let the whole year pass before you without judgment."},
+        "gather": ["A candle in a stable holder or a flameless candle", "Your answers", "An envelope"],
+        "alt": "No materials needed: take a last walk of the year and say thank you to it at the end.",
+        "steps": [
+          "Light the candle, well away from the cats, or switch on a flameless one.",
+          "Read your answers aloud, slowly.",
+          "Say 'Thank you' to the year, for what it gave and what it taught.",
+          "Write one sentence for what can end here, and fold it away.",
+          "Place your answers in an envelope marked with the year, and keep it.",
+          "Extinguish the flame and sleep."
+        ],
+        "carry": "Carry the wisdom, and let the rest go with the year."
+      }
+    },
+    "birthday": {
+      "title": "Your own new year.",
+      "subtitle": "Another trip around the Sun.",
+      "intro": "Your birthday marks your personal year, separate from the calendar. It is a time to honor who you have been and wonder about who you are becoming.",
+      "questions": [
+        "What did this past year of my life teach me?",
+        "What am I most grateful for about the person I am now?",
+        "What would I like my next year of life to feel like?",
+        "What would I like to explore, learn or create in this new year?",
+        "What would I tell myself one year ago?",
+        "What gift would I like to give myself this year?"
+      ],
+      "ritual": {
+        "name": "A birthday blessing",
+        "arrive": {"name": "Morning gratitude", "min": 5, "text": "On waking, place a hand on your heart and say 'Thank you' to your body for carrying you another year."},
+        "steps": [
+          "Do something you love, just for you.",
+          "Answer the birthday questions.",
+          "Write a short letter to yourself to open on your next birthday.",
+          "Light a candle (safely) or a flameless candle and make a wish."
+        ],
+        "carry": "Treat yourself, all year, the way you would treat someone you love on their birthday."
+      }
+    },
+    "solarReturn": {
+      "title": "The Sun comes home.",
+      "subtitle": "The exact moment your year begins.",
+      "intro": "Your solar return is the moment the Sun returns to the exact position it held when you were born. In astrological tradition it marks the start of a new personal year.",
+      "questions": [
+        "What would I like to plant in this new solar year?",
+        "What do I want to leave behind with the old one?"
+      ]
+    }
+  }
+}

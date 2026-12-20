@@ -1,0 +1,74 @@
+{
+  "seasons": {
+    "winter": {
+      "name": "Winter",
+      "keyword": "Rest and restoration",
+      "themes": ["stillness", "intuition", "inner work", "reflection", "restoration", "solitude", "dreaming", "incubation", "honoring darkness"],
+      "lines": [
+        "It is winter, the season of long nights and incubation, when ideas are allowed to develop in the dark.",
+        "Winter asks for less. The light is short, the rain is back, and rest belongs to the rhythm.",
+        "In winter the land turns inward; under the duff and the rain-dark soil, a great deal is quietly happening.",
+        "This is the season of stillness and dreaming. Nothing needs to bloom yet."
+      ]
+    },
+    "spring": {
+      "name": "Spring",
+      "keyword": "Emergence and renewal",
+      "themes": ["beginnings", "curiosity", "experimentation", "creativity", "growth", "hope", "play", "courage"],
+      "lines": [
+        "It is spring, the season of emergence, when curiosity is allowed to run a little ahead of certainty.",
+        "Spring brings lengthening days and green hills; experiments, play and small courage all suit it.",
+        "In spring the land says yes to almost everything. Not every shoot needs to become a tree.",
+        "This is the season of beginnings and hope, of reconnecting with a world coming back to life."
+      ]
+    },
+    "summer": {
+      "name": "Summer",
+      "keyword": "Expression and abundance",
+      "themes": ["joy", "adventure", "embodiment", "connection", "celebration", "visibility", "creative expression"],
+      "lines": [
+        "It is summer, the season of long light, when joy and adventure need no justification.",
+        "Summer is for embodiment: salt, sun, trails, music on warm evenings, the body fully in the world.",
+        "In summer the hills turn gold and everything that grew is fully out in the open.",
+        "This is the season of expression and abundance, of appreciating what has grown."
+      ]
+    },
+    "autumn": {
+      "name": "Autumn",
+      "keyword": "Integration and release",
+      "themes": ["harvest", "gratitude", "discernment", "letting go", "simplification", "boundaries", "preparation for rest"],
+      "lines": [
+        "It is autumn, the season of harvest and release, when the light slants and things are sorted.",
+        "Autumn is for discernment: keeping what nourishes, composting what does not.",
+        "In autumn the year exhales. Gratitude and letting go turn out to be the same gesture.",
+        "This is the season of integration, of gathering in and preparing, without hurry, for rest."
+      ]
+    }
+  },
+  "local": {
+    "01a": "January in the Santa Cruz Mountains: the heaviest rains, creeks loud again, banana slugs abroad on the redwood floor.",
+    "01b": "Late January: the days are visibly longer; early acacia and the first milkmaids bloom along the wet road cuts.",
+    "02a": "Early February: shooting stars and trilliums open in the redwood shade; the gray whales are heading south past the coast.",
+    "02b": "Late February: hillsides at their greenest, plum blossom in the valleys, the first swallows back over the meadows.",
+    "03a": "Early March: rain and sun trading places hourly; ceanothus turning the chaparral blue.",
+    "03b": "Late March: equinox light, mustard and poppies on the coastal hills, gray whales turning north again with calves.",
+    "04a": "Early April: lupine and poppy on the bluffs; the redwoods drop pollen like gold dust in the light.",
+    "04b": "Late April: grasses heading out, the last good rains, the ocean upwelling cold and blue-green and full of life.",
+    "05a": "Early May: hills fading from green to gold, wild roses, the marine layer settling into its summer habit.",
+    "05b": "Late May: fog mornings and warm afternoons; the creeks are slowing down.",
+    "06a": "Early June: the longest light of the year approaches; fog pours over the ridges each evening.",
+    "06b": "Late June: solstice, dry gold grass, the redwoods drinking fog from the air.",
+    "07a": "Early July: heat inland, fog at the coast, pelicans skimming the swells.",
+    "07b": "Late July: summer settled in, blackberries ripening along the trails.",
+    "08a": "Early August: peak summer, coastal fog at its thickest, the forest floor dry and fragrant.",
+    "08b": "Late August: light beginning to slant, the first maples hinting yellow in the canyons.",
+    "09a": "Early September: the clearest, warmest days of the coast's year; the fog finally lifts.",
+    "09b": "Late September: equinox, the long golden afternoons, monarchs beginning to gather in the eucalyptus.",
+    "10a": "Early October: dry, still and warm; the year's last heat before the turn.",
+    "10b": "Late October: the first rains, if they come, bring the smell of wet dust and bay leaves.",
+    "11a": "Early November: first real storms, mushrooms rising in the redwood duff, salmon waiting at the creek mouths.",
+    "11b": "Late November: the hills begin to green from the bottom up after the rain.",
+    "12a": "Early December: short days, low sun, rain on the redwoods and the first chanterelles.",
+    "12b": "Late December: the longest nights of the year, creeks rising, the world gone dark and green and quiet."
+  }
+}

@@ -1,0 +1,109 @@
+# Internal Tides
+
+A personal celestial and seasonal almanac that lives on your phone. Every day it opens to a page woven from the actual sky over Northern California (the Moon's phase and sign, the season, the Wheel of the Year), with a theme, a quote, a journal prompt for your paper journal, a short practice, and rituals on new moons, full moons, eclipses and festivals. It also keeps a dead-simple daily log (calories, training, miles walked, hours worked) with a Monday-start weekly view, a bleeding Y/N button and an optional photo per day.
+
+It is a static Progressive Web App: plain HTML, CSS and JavaScript, no build step, no server, no accounts, no analytics, no paid services.
+
+## Privacy, in plain words
+
+- **Everything personal stays in your browser on your device.** Birth data, anything typed, photos, the daily log and bleeding Y/N are stored in IndexedDB in the browser you use. Nothing is sent anywhere. The website itself (GitHub Pages) only serves the same public files to everyone and cannot see your data.
+- **Your journal is on paper.** In-app writing is optional and can be turned off in Settings.
+- **Browser storage is not encrypted storage.** Anyone with your unlocked phone could open it. It can also be lost if you clear site data, uninstall the home-screen app, or if the browser evicts it (the app asks for persistent storage to make that less likely).
+- **Back up now and then:** Journal → Export backup writes one JSON file (including photos). Import it on a new phone or browser to restore. Keep that file somewhere private, and never commit it to this repo (it is in `.gitignore`).
+- **The repository and the site are public.** Never put birth details, journal text or any other personal information in the code or content files. Birth data is entered only in the app's Settings.
+- Data is per browser: Safari and a home-screen install on iPhone can have separate storage. Pick one and stick with it, or move data with export and import.
+
+## Using it
+
+- **Today**: the daily page. The log row at the top accepts your notes-app shorthand: `2000. 2 climb [5] -8-` means 2,000 calories, 2 hours climbing, 5 miles walked, 8 hours worked. Several trainings: `2 climb, 1 yoga`. Any part can be left out. Prefer boxes? Settings → The tracker → Boxes.
+- **Week**: Monday to Sunday in your format (M T W R F S S), the sums, and calories against the weekly goal (14,000 by default, change it in Settings). "Copy week as text" gives you the summary line for your notes.
+- **Almanac**: month calendar with moon phases, quarters, eclipses, festivals, your birthday, and dots for bleeding, photos and writing.
+- **Journal**: export/import, the year flow, lunar-cycle intentions and any days with something saved.
+- **Sky**: your natal chart and wheel, aspects, and upcoming personal transits, once birth data is entered in Settings.
+
+Install on iPhone: open the site in Safari → Share → Add to Home Screen. It works offline after the first visit. There are no notifications (iOS web apps make them unreliable, and the app does not need them).
+
+## Run it locally
+
+```sh
+cd internal-tides
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+Any static file server works. ES modules and the service worker need `http://`, not `file://`.
+
+## Deploy to GitHub Pages
+
+1. Push this repository to GitHub (`git push -u origin main`).
+2. On GitHub: Settings → Pages → Build and deployment → Source: *Deploy from a branch*, Branch: `main`, folder `/ (root)`. Save.
+3. After a minute the site is at `https://<username>.github.io/internal-tides/`.
+
+After changing files, bump `VERSION` in `sw.js` so phones pick up the new version (they update in the background and show it on the next open).
+
+## How the sky is calculated
+
+- [Astronomy Engine](https://github.com/cosinekitty/astronomy) v2.1.19 by Don Cross (MIT licence), vendored in `vendor/astronomy.js`. It is accurate to well under an arcminute for these purposes and runs entirely on the device.
+- Moon phases, quarter times, solstices and equinoxes, lunar eclipses and global solar eclipses are searched directly. Eclipse times are the moment of greatest eclipse. Visibility notes in the 2027 file were checked for the Santa Cruz Mountains.
+- Signs are **tropical** (true ecliptic of date). Sign ingresses and retrograde stations are found by daily sampling and bisection.
+- The constellation the Moon actually stands in (IAU boundaries) is shown next to the sign, since the two differ.
+- Times are shown in the timezone in Settings (default `America/Los_Angeles`, daylight time handled through the browser's timezone database). A day's phase is the quarter event that falls on that local date, otherwise the phase at local noon.
+- **Wheel of the Year**: Yule, Ostara, Litha and Mabon use the astronomical solstice and equinox dates. Imbolc, Beltane, Lammas and Samhain use the conventional dates (Feb 1, May 1, Aug 1, Oct 31); the astronomical midpoints are noted on those pages.
+- Full moon names are the traditional North American ones, with the Harvest Moon as the full moon nearest the September equinox, the Hunter's Moon the one after it, and a second full moon in a calendar month called a Blue Moon.
+- **Natal chart**: tropical zodiac, **whole-sign houses**, mean lunar node, Ascendant and Midheaven from local sidereal time. Chiron is not included (not supported by the library). If the Ascendant is within a degree of a sign boundary the app says so, because a few minutes of birth time would change every house.
+- Transits: slow planets (Jupiter to Pluto) aspecting personal points within 1°, the Sun crossing natal points, solar and lunar returns, and new or full moons and eclipses close to natal points. Astrology here is offered as symbolism and reflection, never prediction.
+
+## How the daily content works
+
+Nothing ends in 2027. Every date, in any year, gets a complete page.
+
+1. **The library** (`content/library/*.json`): themes, journal prompts (with a deeper follow-up and a gentler alternative), practices, verified quotes, affirmations, phase, sign and season lines, local Santa Cruz Mountains nature notes, moon rituals for every sign, eclipse rituals, the eight festivals and the annual pages (year start, midyear, year end, birthday, solar return).
+2. **The composer** (`js/content.js`) picks for each day from the library using the actual sky: the lunar arc (begin, build, illumine, release), the Moon's sign and element, and the season (blending into the next season near a solstice or equinox). Within a year nothing repeats until its pool is used up, and nothing repeats on consecutive days. Choices are deterministic, so a date always shows the same page.
+3. **Year files** (`content/years/YYYY.json`, optional): hand-written overrides on top. They can set a full-moon release theme, a note for an eclipse, or replace a whole day. 2026 and 2027 include the release themes and eclipse notes from the 2027 almanac reference.
+
+### Adding or refreshing a year
+
+At the end of each year the app shows "The year is turning" on the Today page (from mid-December). That flow walks through a year-end reflection, a backup, a summary of next year's sky and a template for next year's file. You can import a filled-in year file right in the app (it is stored on the device only), or add it to the repo so it ships with the site:
+
+```sh
+node tools/make-year.mjs 2028      # writes content/years/2028.json and updates index.json
+# edit the file: fill only the fields you want, leave the rest empty
+node tools/validate.mjs            # checks everything
+```
+
+Add new files to the `PRECACHE` list in `sw.js` and bump `VERSION`. Extending the library itself (more prompts, themes or practices) works the same way: edit the JSON and run the validator.
+
+### The validator
+
+`node tools/validate.mjs` (Node 18+, no install needed) checks the library for duplicates, missing fields, unanswerable prompts, shadow prompts without a gentle alternative, quote sourcing and ritual structure; scans every ritual and practice for cat-unsafe items (essential oils, toxic plants, unattended flames, incense, sharp objects); compares year files with the calculated sky; renders every day from 2026-12-20 through the year after the last year file; and reports how much repeats in each year.
+
+## Content rules
+
+- **Quotes are never invented.** Each quote is either public domain with a named source, a short quotation from a published work with its source, or an original line marked "Internal Tides". Translations made for the app are marked as such.
+- **Cat-safe rituals.** No essential oils, toxic plants (lilies, eucalyptus and others), unattended or open flames, smoke, incense, or sharp objects. Candles are flameless or battery.
+- **Eclipses:** never look at the Sun without certified ISO 12312-2 eclipse glasses or a pinhole projector. Lunar eclipses are safe to watch.
+- No streaks, scores or gamification. The daily log is plain data you asked for, with no judgment attached.
+- Shadow-work prompts can be shown gentle first, as written, or turned off in Settings.
+
+## Files
+
+```
+index.html, manifest.webmanifest, sw.js   the app shell and offline support
+css/style.css                             all styles (dark and parchment themes)
+js/app.js                                 screens and routing
+js/astro.js                               sky calculations
+js/natal.js                               natal chart and transits
+js/content.js                             daily page composer
+js/store.js                               IndexedDB storage, export and import
+js/tracker.js                             daily log parsing and weekly sums
+js/art.js                                 moon, constellation and chart drawings (SVG)
+js/dates.js                               timezone-aware dates
+content/                                  library and year files
+tools/                                    validator and year-file maker
+vendor/astronomy.js                       Astronomy Engine (MIT)
+fonts/                                    Cormorant Garamond, EB Garamond, Jost (SIL Open Font Licence)
+```
+
+## Credits
+
+Astronomy Engine © Don Cross, MIT licence. Cormorant Garamond, EB Garamond and Jost are under the SIL Open Font Licence 1.1. Quotes are credited on the page where they appear.

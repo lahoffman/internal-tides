@@ -1,0 +1,98 @@
+{
+  "new": {
+    "symbol": "Beginning and intention",
+    "journal": "desire, possibility, values, renewal",
+    "practice": "intention setting, stillness, planting symbolic seeds",
+    "lines": [
+      "The Moon is dark tonight, hidden in the Sun's glare, and the lunar month begins again from nothing.",
+      "A new moon is an unlit page: no reflected light, nothing yet to see, only the quiet before something starts.",
+      "Tonight the Moon travels with the Sun and shows us no face at all, an old symbol for the fertile dark where intentions are planted.",
+      "In the dark of the Moon, nothing has to be visible yet. Seeds do their first work underground."
+    ],
+    "thread": "A new lunar cycle begins. If you like, name an intention for the next four weeks in your journal, as a direction rather than a goal."
+  },
+  "waxing-crescent": {
+    "symbol": "Emergence",
+    "journal": "courage, curiosity, small beginnings",
+    "practice": "experimentation, creative play, gentle action",
+    "lines": [
+      "A thin crescent is returning to the evening sky, low in the west after sunset, the first sliver of a new cycle.",
+      "The waxing crescent is the shoot breaking the surface: small, green, and more resilient than it looks.",
+      "Each evening now the crescent sits a little higher and a little brighter. Beginnings are allowed to be this slight.",
+      "The young Moon follows the Sun down in the early evening. It is a season for trying things before you know how they end."
+    ],
+    "thread": "The cycle is young. Whatever you hoped for at the new moon only needs a small, curious first step."
+  },
+  "first-quarter": {
+    "symbol": "Choice and action",
+    "journal": "resistance, decisions, boundaries",
+    "practice": "small acts of courage, intentional decisions",
+    "lines": [
+      "The Moon is half lit, the bright edge on the right, standing high at sunset like a door half open.",
+      "At the first quarter the Sun and Moon stand at right angles: a symbolic moment of tension, choice and commitment.",
+      "Half light, half shadow. The first quarter moon asks which way you are leaning, and whether that lean is yours.",
+      "The first quarter is the crossroads of the lunar month, where early momentum meets its first real resistance."
+    ],
+    "thread": "The cycle reaches its first crossroads. Is the intention you began with still the one you want to follow?"
+  },
+  "waxing-gibbous": {
+    "symbol": "Cultivation",
+    "journal": "patience, refinement, devotion",
+    "practice": "nurturing something, creative practice",
+    "lines": [
+      "The Moon is swelling toward full, rising in the afternoon and lighting the first half of the night.",
+      "A waxing gibbous moon is the long ripening: most of the light has arrived, and the rest comes through patience.",
+      "Nearly full, the Moon brightens night by night. This is the phase of tending rather than starting.",
+      "The gibbous Moon climbs the eastern sky in daylight now, almost whole, a reminder that growth takes its own time."
+    ],
+    "thread": "The cycle is ripening. Tend what you began, refine it gently, and let it be unfinished for a while longer."
+  },
+  "full": {
+    "symbol": "Illumination",
+    "journal": "awareness, celebration, truth, release",
+    "practice": "moon observation, gratitude, reflection rituals",
+    "lines": [
+      "The Moon is full, rising at sunset opposite the Sun and lighting the whole night.",
+      "At the full moon, Earth sits between Sun and Moon and the entire face we can see is lit: a symbol of things coming into view.",
+      "Tonight the full moon rises as the Sun sets, the two lights facing each other across the sky.",
+      "Full light, nothing hidden. The full moon has long been a time to look honestly, celebrate, and set something down."
+    ],
+    "thread": "The cycle reaches its height. What has become clearer since the new moon?"
+  },
+  "waning-gibbous": {
+    "symbol": "Integration",
+    "journal": "lessons, appreciation, generosity",
+    "practice": "reflection, sharing, integration",
+    "lines": [
+      "The Moon has begun to wane, rising later each evening and still bright in the morning sky.",
+      "A waning gibbous moon is the harvest after the peak: the light is still generous, and it is beginning to be shared out.",
+      "After the full moon comes digestion. The light recedes slowly from the right edge, and what was seen can be understood.",
+      "The Moon now rises well after dark and lingers into morning, a soft time for gathering what the month has taught."
+    ],
+    "thread": "The cycle turns toward its second half. What did you learn at the full moon that you would like to keep?"
+  },
+  "last-quarter": {
+    "symbol": "Release",
+    "journal": "boundaries, forgiveness, changing patterns",
+    "practice": "decluttering, symbolic release",
+    "lines": [
+      "The Moon is half lit again, bright on the left, rising around midnight and hanging in the morning sky.",
+      "At the last quarter Sun and Moon stand at right angles once more, this time a crossroads of letting go.",
+      "Half lit, waning: the last quarter is a natural pause to clear the table before the cycle closes.",
+      "The morning half-moon is a quiet editor. It asks what can be released so the next beginning has room."
+    ],
+    "thread": "The cycle is closing. What could you set down before the next new moon?"
+  },
+  "waning-crescent": {
+    "symbol": "Restoration",
+    "journal": "rest, intuition, shadow work, surrender",
+    "practice": "meditation, solitude, body scans, gentle reflection",
+    "lines": [
+      "Only a thin crescent remains, rising before dawn in the east, the last light of this lunar month.",
+      "The waning crescent is the exhale at the end of a cycle, a time traditionally kept for rest, dreams and listening inward.",
+      "The old Moon sits low before sunrise, almost gone. Nothing needs to begin today.",
+      "These are the balsamic days, the final sliver before the dark. Restoration is part of the rhythm, not a break from it."
+    ],
+    "thread": "The cycle is nearly complete. Rest is part of the work. Let things be quiet before the next new moon."
+  }
+}

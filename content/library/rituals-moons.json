@@ -1,0 +1,494 @@
+{
+  "newMoon": {
+    "Aries": {
+      "title": "Begin bravely, begin small.",
+      "subtitle": "Courage is usually a quiet first step.",
+      "themes": "courage, autonomy, beginnings, honest desire",
+      "meaning": "A new moon in Aries opens the zodiac's first door. Symbolically it is a spark: the moment before action, when you are allowed to want something plainly and take one step toward it on your own terms.",
+      "arrive": {"name": "Feet and fire", "min": 3, "text": "Stand with your feet hip-width apart and press them into the floor. Rub your palms together until they feel warm, then rest them on your chest. Breathe normally for a minute and notice the warmth."},
+      "gather": ["A piece of paper and a pen", "A candle in a stable holder or a flameless candle"],
+      "alt": "No materials needed: say your intention aloud and take one small physical step forward as you say it.",
+      "name": "The first step",
+      "steps": [
+        "Light the candle, placed well away from the cats and anything flammable, or switch on a flameless one.",
+        "Write at the top of the page: 'Something I want, plainly:' and finish the sentence without editing it.",
+        "Below it, write the smallest possible first step, something you could do within three days.",
+        "Read both lines aloud.",
+        "Put out the flame and place the paper somewhere you will see it tomorrow morning."
+      ],
+      "journal": "Where in my life am I waiting for permission to begin, and what would it feel like to give it to myself?",
+      "carry": "Take the first step within three days, as imperfectly as you like."
+    },
+    "Taurus": {
+      "title": "Tend your own plenty.",
+      "subtitle": "Let your resources receive the care you give your hopes.",
+      "themes": "security, embodiment, resources, self-worth, grounded pleasure, enoughness",
+      "meaning": "A new moon in Taurus is a symbolic seed planted in good soil. Taurus asks for slowness, sensual presence, and a sense of security deep enough that you can enjoy the life you are building.",
+      "arrive": {"name": "A warm cup", "min": 5, "text": "Make a warm drink. Sit comfortably and notice the sensations of warmth, support and contact with the ground."},
+      "gather": ["A small bowl", "A few coins or stones", "A piece of paper and a pen"],
+      "alt": "No materials needed: cup your hands together as a bowl and name, one by one, five things that already support your life.",
+      "name": "A bowl of enough",
+      "steps": [
+        "Place a few coins or stones into the bowl, letting each represent something that already supports your life.",
+        "Write one intention for the kind of security you want to cultivate.",
+        "Fold it and place it inside the bowl.",
+        "Name one practical action that could nurture that intention.",
+        "Leave the bowl somewhere meaningful, out of the cats' reach, and revisit it whenever you want to remember what you are cultivating."
+      ],
+      "journal": "What would it mean to feel secure enough to enjoy the life I am building, even while some parts of my future remain uncertain?",
+      "carry": "Choose one small action that tends your existing resources rather than chasing something new."
+    },
+    "Gemini": {
+      "title": "Follow the bright question.",
+      "subtitle": "Curiosity is a way of loving the world.",
+      "themes": "curiosity, learning, conversation, play, flexibility",
+      "meaning": "A new moon in Gemini plants a question rather than a goal. Symbolically it favors learning for delight, conversation, and the freedom to change direction as you discover more.",
+      "arrive": {"name": "Three breaths, three sounds", "min": 2, "text": "Take three easy breaths. With each one, notice a different sound around you, near or far."},
+      "gather": ["Your journal", "A pen in a color you like"],
+      "alt": "No materials needed: go for a short walk and ask yourself one question aloud at each corner.",
+      "name": "A page of questions",
+      "steps": [
+        "At the top of a page write: 'Things I am curious about.'",
+        "List as many questions as you can in five minutes, large and small, serious and silly.",
+        "Read the list and circle the one that makes you feel most awake.",
+        "Write one way you could explore that question this month, for pleasure rather than mastery."
+      ],
+      "journal": "What am I curious about right now that has nothing to do with being good at it?",
+      "carry": "Spend twenty minutes this week following your circled question wherever it leads."
+    },
+    "Cancer": {
+      "title": "Make a home of yourself.",
+      "subtitle": "Belonging begins in the body and the hearth.",
+      "themes": "home, belonging, emotional safety, nurturing",
+      "meaning": "The Moon is at home in Cancer, so a new moon here is a symbolic homecoming. It invites you to tend the places, people and inner conditions that make you feel safe enough to be yourself.",
+      "arrive": {"name": "Held", "min": 3, "text": "Wrap yourself in a blanket or sweater. Place one hand on your heart and one on your belly and breathe slowly, feeling held."},
+      "gather": ["A small dish of water", "A photograph or object that means home to you", "A pen and paper"],
+      "alt": "No materials needed: walk slowly through your home and touch one thing in each room that you are grateful for.",
+      "name": "Blessing the hearth",
+      "steps": [
+        "Place the dish of water and your object together on a table.",
+        "Dip your fingers in the water and touch the frame of your front door, and anywhere else that feels like the heart of your home.",
+        "At each place, say one quality you want your home to hold: rest, warmth, laughter, music.",
+        "Write a short note beginning 'Home is...' and tuck it beneath your object.",
+        "Pour the water onto a plant or the earth outside."
+      ],
+      "journal": "What makes me feel safe enough to be fully myself, and how could I offer more of that to myself this month?",
+      "carry": "Do one small thing each week of this cycle that makes your home feel more like yours."
+    },
+    "Leo": {
+      "title": "Let your heart make something.",
+      "subtitle": "Creativity is how the heart says it is here.",
+      "themes": "creativity, play, visibility, joy, authentic expression",
+      "meaning": "A new moon in Leo symbolically plants a creative seed. Leo is the heart and the child at play: making something for the joy of it, and letting it be seen without needing it to be impressive.",
+      "arrive": {"name": "Sunlight on the face", "min": 3, "text": "If you can, stand in sunlight or near a bright window. Close your eyes and feel the warmth on your face for a few breaths."},
+      "gather": ["Paper and colored pencils, paints, or any instrument", "Something gold or yellow, if you have it"],
+      "alt": "No materials needed: sing, dance or hum something for one full minute, for no one.",
+      "name": "A gift from the heart",
+      "steps": [
+        "Set out your materials and something gold or yellow as a symbol of warmth.",
+        "Give yourself fifteen minutes to make something: a drawing, a song, a dance, a poem.",
+        "Make it for your own delight, not for improvement or display.",
+        "When you finish, look at it and say one thing you love about it.",
+        "Decide whether to keep it private or share it. Both are brave."
+      ],
+      "journal": "What would I create this month if I were certain it would be welcomed exactly as it is?",
+      "carry": "Protect a regular pocket of time for making things purely for pleasure."
+    },
+    "Virgo": {
+      "title": "Care for the small things.",
+      "subtitle": "Devotion lives in the details.",
+      "themes": "care, craft, discernment, health, releasing perfectionism",
+      "meaning": "A new moon in Virgo plants a seed of devoted care: for the body, the home, the craft. Virgo's gift is discernment, and its invitation is to tend things lovingly without turning care into perfectionism.",
+      "arrive": {"name": "Washing the hands", "min": 2, "text": "Wash your hands slowly in warm water. Notice the temperature, the soap, the movement of your fingers. Dry them carefully."},
+      "gather": ["A small notebook or card", "A pen", "A cat-safe herb such as rosemary, basil or thyme"],
+      "alt": "No materials needed: choose one small object in your home and clean or mend it with full attention.",
+      "name": "A daily devotion",
+      "steps": [
+        "Hold the herb and notice its scent and texture.",
+        "Think of one small daily act of care that would make your life feel more nourished: stretching, cooking, practicing, resting.",
+        "Write it on the card, along with the words 'good enough counts.'",
+        "Place the card and herb together where you will see them each morning.",
+        "When you do the act, let it be imperfect and still count it as care."
+      ],
+      "journal": "Where could 'good enough' be a kinder standard than 'perfect' in my life this month?",
+      "carry": "Practice your daily devotion gently, and skip it without guilt when life asks."
+    },
+    "Libra": {
+      "title": "Balance the scales gently.",
+      "subtitle": "Closeness and selfhood can share one heart.",
+      "themes": "relationships, reciprocity, beauty, harmony, boundaries",
+      "meaning": "A new moon in Libra plants a seed in the soil of relationship. It invites you to consider reciprocity, beauty and balance: how to stay connected to others while remaining fully yourself.",
+      "arrive": {"name": "Even breath", "min": 3, "text": "Breathe in for a comfortable count, then breathe out for the same count. Let the two sides of the breath feel balanced and easy."},
+      "gather": ["Two small stones or objects of similar size", "Paper and pen"],
+      "alt": "No materials needed: hold out both palms and imagine placing what you give in one and what you receive in the other.",
+      "name": "Two stones",
+      "steps": [
+        "Hold one stone and name what you give in your relationships: time, care, attention, effort.",
+        "Hold the other and name what you receive.",
+        "Notice which feels heavier. There is no wrong answer.",
+        "Write one intention for bringing a little more balance this month: asking for help, offering more, or protecting your time.",
+        "Place the two stones side by side somewhere you will see them."
+      ],
+      "journal": "What kind of connection allows me to remain fully myself, and where would I like more of it?",
+      "carry": "Make one small adjustment toward reciprocity in a relationship that matters to you."
+    },
+    "Scorpio": {
+      "title": "Plant something true in the dark.",
+      "subtitle": "What grows from honesty grows deep.",
+      "themes": "depth, honesty, vulnerability, transformation, intimacy",
+      "meaning": "A new moon in Scorpio is the darkest kind of beginning: a seed planted deep, where no one can see it. Symbolically it invites honesty with yourself, and an intention rooted in what is true rather than what looks good.",
+      "arrive": {"name": "The deep breath", "min": 3, "text": "Sit in low light. Breathe slowly and imagine each exhale sinking down through the floor into the earth, like water into soil."},
+      "gather": ["A small pot of soil or a garden bed", "A seed, bean or pebble", "Paper and pen"],
+      "alt": "No materials needed: write one true sentence in your journal that you have never written before, then close the book.",
+      "name": "The buried seed",
+      "steps": [
+        "Write one honest truth about what you want, need or feel. Keep it private.",
+        "Read it once, kindly.",
+        "Fold the paper small, and hold it alongside the seed.",
+        "Plant the seed in the soil and set the folded truth beside the pot or tuck it away in a drawer.",
+        "Water the seed and let both rest in the dark for a while."
+      ],
+      "journal": "What truth am I ready to let take root, even if it grows slowly?",
+      "carry": "Let this truth guide one small choice this month, without needing to announce it."
+    },
+    "Sagittarius": {
+      "title": "Point yourself toward wonder.",
+      "subtitle": "Meaning is often found on the trail.",
+      "themes": "exploration, freedom, meaning, adventure, perspective",
+      "meaning": "A new moon in Sagittarius is a symbolic arrow drawn back toward the horizon. It favors exploration, learning, travel and the search for meaning, with a light heart and an open map.",
+      "arrive": {"name": "Horizon gaze", "min": 3, "text": "Go to a window or outside and look at the farthest point you can see. Let your eyes rest there and breathe slowly."},
+      "gather": ["A map, or a sheet of paper", "A pen"],
+      "alt": "No materials needed: take a walk in a direction you rarely go.",
+      "name": "The wonder map",
+      "steps": [
+        "Draw a simple map: you in the center, with paths branching outward.",
+        "At the end of each path write something you would like to explore: a place, an idea, a skill, a question.",
+        "Choose one path that feels most alive.",
+        "Write one small step toward it on the path itself.",
+        "Keep the map where you can see it this month."
+      ],
+      "journal": "Where would I go, literally or not, if I followed wonder instead of obligation?",
+      "carry": "Take one adventure this month, however small, just for the joy of exploring."
+    },
+    "Capricorn": {
+      "title": "Build what can hold you.",
+      "subtitle": "Devotion is a structure made of love.",
+      "themes": "devotion, sustainable ambition, responsibility, structure",
+      "meaning": "A new moon in Capricorn plants a seed at the foot of the mountain. It invites you to consider what you are building over time, and whether the structures in your life support you or only support appearances.",
+      "arrive": {"name": "Mountain posture", "min": 3, "text": "Sit or stand tall but relaxed, as steady as a mountain. Feel your weight settle down and your head rise gently. Breathe naturally."},
+      "gather": ["A small stone", "Paper and pen"],
+      "alt": "No materials needed: touch a wall, a floor or a tree and name one thing in your life that holds you up.",
+      "name": "The cornerstone",
+      "steps": [
+        "Hold the stone and name one thing you are devoted to, independent of outcome.",
+        "Write it down, along with one structure that would support it sustainably: a time, a place, a boundary, a rest.",
+        "Place the stone on the paper like a cornerstone.",
+        "Say aloud: 'I am building at a pace I can keep.'",
+        "Leave the stone and paper together until the next full moon."
+      ],
+      "journal": "What am I building that I would still want if I had already 'made it'?",
+      "carry": "Add one supportive structure to your week, and keep it gently."
+    },
+    "Aquarius": {
+      "title": "Belong to yourself first.",
+      "subtitle": "The truest community welcomes your whole self.",
+      "themes": "individuality, community, originality, freedom, belonging",
+      "meaning": "A new moon in Aquarius plants a seed of authentic belonging. It invites you to honor what makes you distinct, and to seek communities where you can be most fully yourself.",
+      "arrive": {"name": "Open sky", "min": 3, "text": "Look up at the sky, or imagine it. Breathe in cool, clear air and let your thoughts become spacious."},
+      "gather": ["Paper and pen", "A glass of water"],
+      "alt": "No materials needed: name aloud three things about yourself that you would never trade to fit in.",
+      "name": "The constellation",
+      "steps": [
+        "Draw a few dots on the page like stars.",
+        "Label each star with a quality that makes you you.",
+        "Connect them with lines to make your own constellation, and give it a name.",
+        "Drink the glass of water slowly, as a symbol of taking in your own nature.",
+        "Write one intention for belonging without disappearing."
+      ],
+      "journal": "Where do I feel I belong most when I am most myself?",
+      "carry": "Spend time this month with someone, or something, that welcomes the whole of you."
+    },
+    "Pisces": {
+      "title": "Dream with your eyes open.",
+      "subtitle": "Intuition speaks in images before words.",
+      "themes": "intuition, imagination, compassion, music, surrender",
+      "meaning": "A new moon in Pisces plants a seed in deep water. Symbolically it favors dreaming, imagination and intuition: listening for what you sense before you can explain it.",
+      "arrive": {"name": "Ocean sound", "min": 5, "text": "Close your eyes and listen to waves, a recording or your imagination. Let your breath follow their rhythm without forcing it."},
+      "gather": ["A bowl of water", "A small shell or smooth stone", "Your journal"],
+      "alt": "No materials needed: lie down, listen to one piece of music with your eyes closed, then write the first image that comes.",
+      "name": "The dreaming bowl",
+      "steps": [
+        "Place the shell or stone gently in the bowl of water.",
+        "Gaze at the surface and let your mind soften.",
+        "When an image, word or feeling arises, write it down without interpreting it.",
+        "Ask: 'What does this want from me?' and write whatever comes.",
+        "Pour the water onto a plant and keep the shell near your bed."
+      ],
+      "journal": "What am I sensing in my life that has not yet found words?",
+      "carry": "Make space each day for one dreamy, unstructured moment."
+    }
+  },
+  "fullMoon": {
+    "Aries": {
+      "release": "Release rushing",
+      "title": "Slow the burning.",
+      "subtitle": "Urgency is not the same as importance.",
+      "themes": "courage, boundaries, impatience, fire",
+      "meaning": "A full moon in Aries lights up the tension between action and rest. Symbolically it is a good night to notice where urgency has been driving you, and to let some of that heat cool into steady warmth.",
+      "arrive": {"name": "Cooling breath", "min": 3, "text": "Breathe in through your nose. Breathe out slowly through softly pursed lips, a little longer than the inhale. Repeat for a minute or two, keeping it easy."},
+      "gather": ["Paper and pen", "A bowl of cool water"],
+      "alt": "No materials needed: walk slowly for five minutes, deliberately half your usual speed.",
+      "name": "Cooling the rush",
+      "steps": [
+        "Write down three places where you have been rushing.",
+        "For each, write what would happen if you went at a gentler pace.",
+        "Dip your fingertips in the cool water and touch your wrists and the back of your neck.",
+        "Tear off the list of rushes and let the pieces soften in the water, then pour it onto the earth.",
+        "Keep the list of gentler paces."
+      ],
+      "journal": "What am I hurrying toward, and what am I missing on the way?",
+      "carry": "Choose one thing this week to do slowly on purpose."
+    },
+    "Taurus": {
+      "release": "Release unnecessary clutter",
+      "title": "Make room for enough.",
+      "subtitle": "Space is also a kind of abundance.",
+      "themes": "enoughness, simplicity, possessions, comfort",
+      "meaning": "A full moon in Taurus illuminates what you have and how it feels to hold it. It is a symbolic invitation to release what crowds your space or your senses, so that what remains can be enjoyed.",
+      "arrive": {"name": "Weight and support", "min": 3, "text": "Lie down and feel your body's weight sink into the floor or bed. Let the ground carry you for a few breaths."},
+      "gather": ["A box or bag", "A small cloth"],
+      "alt": "No materials needed: clear one small surface entirely, and leave it clear overnight.",
+      "name": "The clearing",
+      "steps": [
+        "Choose one small area: a drawer, a shelf, a corner.",
+        "Remove everything and hold each item for a moment.",
+        "Keep what is useful or beloved. Place the rest in the box to give away or recycle.",
+        "Wipe the space with the cloth and return what you are keeping with care.",
+        "Stand back and notice how it feels to have room."
+      ],
+      "journal": "What am I holding onto that no longer feels like plenty?",
+      "carry": "Let one cleared space stay clear, as a reminder that enough is spacious."
+    },
+    "Gemini": {
+      "release": "Release the noise",
+      "title": "Let the noise settle.",
+      "subtitle": "In the quiet, your own voice returns.",
+      "themes": "information, communication, overstimulation, listening",
+      "meaning": "A full moon in Gemini illuminates the mind and all its chatter. Symbolically it is a good night to turn the volume down: fewer inputs, more listening, a little silence for your own thoughts.",
+      "arrive": {"name": "One sound", "min": 3, "text": "Sit quietly and choose a single sound to listen to: the fridge, the rain, a clock. Stay with it for a few breaths."},
+      "gather": ["Your phone, switched off or in another room", "Paper and pen"],
+      "alt": "No materials needed: sit in silence for ten minutes with your phone in another room.",
+      "name": "The quiet hour",
+      "steps": [
+        "Turn off your phone and any screens for one hour.",
+        "Write down every source of noise you can think of: news, notifications, opinions, inner chatter.",
+        "Cross out three you could turn down or mute this month.",
+        "Spend the rest of the hour doing something quiet: reading, walking, playing music, looking at the moon.",
+        "Notice what thoughts of your own arise when the noise is gone."
+      ],
+      "journal": "What do I hear when I stop listening to everything else?",
+      "carry": "Keep one regular quiet hour each week for the rest of the cycle."
+    },
+    "Cancer": {
+      "release": "Release the armor",
+      "title": "Set down the shell.",
+      "subtitle": "Safety can be soft.",
+      "themes": "home, feelings, protection, nurturing, belonging",
+      "meaning": "A full moon in Cancer illuminates the heart and the home. Symbolically it is a night to notice where you have built protective shells, and whether some of them can soften now that you are safer.",
+      "arrive": {"name": "Hand on heart", "min": 3, "text": "Place a hand on your heart and breathe gently. Offer yourself a few kind words, the way you would comfort someone you love."},
+      "gather": ["A bowl of warm water", "A soft cloth", "Your journal"],
+      "alt": "No materials needed: wrap yourself in a blanket and let yourself be held for ten quiet minutes.",
+      "name": "Softening the shell",
+      "steps": [
+        "Write down one way you protect yourself that may no longer be needed: staying busy, being the strong one, not asking.",
+        "Read it with compassion. It once helped you.",
+        "Dip the cloth in warm water and hold it in your hands, or against your face, for a few breaths.",
+        "Say: 'Thank you for keeping me safe. I can soften now.'",
+        "Pour the water onto a plant or the earth."
+      ],
+      "journal": "Where could I let myself be cared for, instead of always caring for others?",
+      "carry": "Let someone help you with something small this week."
+    },
+    "Leo": {
+      "release": "Release hiding",
+      "title": "Let yourself be seen.",
+      "subtitle": "Your light is not too much.",
+      "themes": "visibility, creativity, joy, self-expression",
+      "meaning": "A full moon in Leo turns the brightest light on the heart. Symbolically it is a night to notice where you have been hiding your gifts, your joy or your opinions, and to let a little more of yourself be seen.",
+      "arrive": {"name": "Moonlight on the face", "min": 3, "text": "If the Moon is visible, stand where its light touches you. If not, stand near a lamp or a window. Close your eyes and let yourself be lit."},
+      "gather": ["A mirror", "Paper and pen", "A flameless candle or lamp"],
+      "alt": "No materials needed: say aloud one thing you love about yourself, slowly, three times.",
+      "name": "The mirror",
+      "steps": [
+        "Sit in front of the mirror in soft light.",
+        "Look at yourself kindly for one full minute.",
+        "Write down one way you have been hiding: dimming your joy, downplaying your work, keeping quiet.",
+        "Write next to it one small way you could let yourself be seen this month.",
+        "Fold away the first line. Keep the second where you can see it."
+      ],
+      "journal": "Where am I hiding my authentic self, and what am I afraid would happen if I stopped?",
+      "carry": "Share one thing you made, think or love with someone this month."
+    },
+    "Virgo": {
+      "release": "Release perfection",
+      "title": "Let good be good enough.",
+      "subtitle": "Care does not require flawlessness.",
+      "themes": "perfectionism, discernment, care, health",
+      "meaning": "A full moon in Virgo illuminates the inner editor. Symbolically it is a night to notice where perfectionism has been standing in for care, and to let something be finished, flawed and loved.",
+      "arrive": {"name": "Soft hands", "min": 3, "text": "Clench your hands into fists, then slowly release them and let them rest open in your lap. Repeat twice, then breathe."},
+      "gather": ["Something you made that you consider imperfect", "Paper and pen"],
+      "alt": "No materials needed: leave one small task deliberately unfinished tonight.",
+      "name": "The beautiful flaw",
+      "steps": [
+        "Hold the imperfect thing you made, or simply think of it.",
+        "Write down every 'flaw' you see in it.",
+        "Then write down everything that is good about it, including the care that went into it.",
+        "Tear up the list of flaws and recycle it.",
+        "Keep the imperfect thing somewhere visible as a reminder."
+      ],
+      "journal": "What would I do differently this month if 'good enough' felt safe?",
+      "carry": "Finish one task at 'good enough' this week and leave it there."
+    },
+    "Libra": {
+      "release": "Release keeping score",
+      "title": "Lay down the scales.",
+      "subtitle": "Love is not a ledger.",
+      "themes": "relationships, fairness, reciprocity, resentment",
+      "meaning": "A full moon in Libra illuminates relationships and the hidden ledgers we sometimes keep in them. Symbolically it is a night to release the tally of who did more and come back to what you truly need.",
+      "arrive": {"name": "Balanced breath", "min": 3, "text": "Breathe in for a comfortable count and out for the same count. Let the breath feel even, easy and unforced."},
+      "gather": ["Paper and pen", "A small bowl"],
+      "alt": "No materials needed: think of someone you have been keeping score with and silently wish them well.",
+      "name": "Emptying the scales",
+      "steps": [
+        "Write down any scores you are keeping: in friendships, family, work or with yourself.",
+        "Next to each, write what you actually need underneath the score: acknowledgment, rest, help, fairness.",
+        "Tear off the scores and place them in the bowl.",
+        "Keep the list of needs and decide whether any could be asked for directly.",
+        "Recycle the scores."
+      ],
+      "journal": "What do I really need from the people I love, underneath the score?",
+      "carry": "Ask for one thing you need, simply and kindly."
+    },
+    "Scorpio": {
+      "release": "Release what is held inside",
+      "title": "Let the deep water move.",
+      "subtitle": "What is felt can begin to flow.",
+      "themes": "emotion, vulnerability, honesty, transformation",
+      "meaning": "A full moon in Scorpio shines into deep water. Symbolically it is a night to let something you have been holding in move a little, gently and safely, in a way that feels right to you.",
+      "arrive": {"name": "Belly breath", "min": 3, "text": "Place a hand on your belly and breathe so that it rises and falls under your palm. Keep the breath slow and soft."},
+      "gather": ["Paper and pen", "A bowl of water"],
+      "alt": "No materials needed: say aloud, in a private place, one thing you have been holding in.",
+      "name": "The river letter",
+      "steps": [
+        "Write freely about something you have been holding in, for as long as you like.",
+        "Do not reread it.",
+        "Tear the pages into small pieces and let them soak in the bowl of water.",
+        "Watch the ink soften and blur.",
+        "Pour the water onto the earth and recycle the paper."
+      ],
+      "journal": "What feeling have I been carrying quietly, and what does it need?",
+      "carry": "Give that feeling one small outlet this week: a walk, a conversation, a song.",
+      "gentle": "If tonight feels heavy, skip the letter and simply sit with a warm drink and a blanket. That counts."
+    },
+    "Sagittarius": {
+      "release": "Release the old story",
+      "title": "Write a wider story.",
+      "subtitle": "You are larger than the tale you tell about yourself.",
+      "themes": "beliefs, meaning, freedom, perspective",
+      "meaning": "A full moon in Sagittarius illuminates the stories we live by. Symbolically it is a night to notice an old narrative about yourself and let a wider, freer one take its place.",
+      "arrive": {"name": "Long view", "min": 3, "text": "Look at the sky or a distant view. Let your eyes relax into the distance and breathe slowly."},
+      "gather": ["Paper and pen", "A map or a picture of a landscape"],
+      "alt": "No materials needed: walk somewhere with a long view and tell yourself the new story aloud.",
+      "name": "The new chapter",
+      "steps": [
+        "Write the old story in one sentence: 'I am someone who...'",
+        "Notice where it came from and how long you have carried it.",
+        "Cross it out with a single line, gently.",
+        "Below it, write a truer, wider sentence about who you are becoming.",
+        "Fold the page into the map or landscape picture."
+      ],
+      "journal": "Which story about myself is out of date, and what is the truer story now?",
+      "carry": "Act once this week as the person in the new story."
+    },
+    "Capricorn": {
+      "release": "Release carrying everything alone",
+      "title": "You do not have to carry it all.",
+      "subtitle": "Strength can ask for help.",
+      "themes": "responsibility, burden, support, structure",
+      "meaning": "A full moon in Capricorn illuminates responsibilities and burdens. Symbolically it is a night to notice what you are carrying alone, and to set some of it down or share the weight.",
+      "arrive": {"name": "Shoulders down", "min": 3, "text": "Lift your shoulders toward your ears as you breathe in, and let them drop as you breathe out. Repeat three times."},
+      "gather": ["A few small stones", "A bag or basket", "Paper and pen"],
+      "alt": "No materials needed: name aloud three things you are carrying and say, after each, 'I can set this down for tonight.'",
+      "name": "Setting down the stones",
+      "steps": [
+        "Hold the stones in your hands and let each represent something you have been carrying.",
+        "Name each one as you feel its weight.",
+        "Place them one by one on the ground or a table, saying 'I set this down.'",
+        "Write which ones are truly yours, and which could be shared or released.",
+        "Leave the stones outside overnight, under the Moon."
+      ],
+      "journal": "Which responsibilities in my life are expressions of love, and which have become attempts to earn safety, approval or worth?",
+      "carry": "Ask for help with one thing this week, or let one thing go."
+    },
+    "Aquarius": {
+      "release": "Release the need to fit in",
+      "title": "Belong without bending.",
+      "subtitle": "The right places have room for all of you.",
+      "themes": "individuality, community, freedom, authenticity",
+      "meaning": "A full moon in Aquarius illuminates the tension between fitting in and belonging. Symbolically it is a night to notice where you shrink yourself to match a group, and to honor what makes you distinct.",
+      "arrive": {"name": "Spacious breath", "min": 3, "text": "Stand with your arms wide. Breathe in and feel your chest expand; breathe out and let your arms float down."},
+      "gather": ["Paper and pen"],
+      "alt": "No materials needed: spend the evening doing one thing you love that no one else around you understands.",
+      "name": "The odd and the true",
+      "steps": [
+        "Write down three ways you have tried to fit in lately.",
+        "For each, write what you would do instead if you felt completely accepted.",
+        "Read the second list aloud under the Moon, or by a window.",
+        "Fold away the first list and recycle it.",
+        "Keep the second list as a map of your own way of belonging."
+      ],
+      "journal": "Where am I trading belonging for fitting in?",
+      "carry": "Let one 'odd' part of yourself be seen this week."
+    },
+    "Pisces": {
+      "release": "Release what is not mine to carry",
+      "title": "Give the ocean what it can hold.",
+      "subtitle": "Compassion does not require carrying.",
+      "themes": "empathy, boundaries, surrender, compassion",
+      "meaning": "A full moon in Pisces illuminates the porous edges between yourself and others. Symbolically it is a night to release feelings and worries you have absorbed that do not belong to you.",
+      "arrive": {"name": "Wave breath", "min": 3, "text": "Breathe in as if a wave is rising, and out as it falls back to the sea. Let the rhythm be slow and easy."},
+      "gather": ["A bowl of water", "A pinch of salt", "Paper and pen"],
+      "alt": "No materials needed: take a shower or bath and imagine what is not yours washing away.",
+      "name": "Returning it to the sea",
+      "steps": [
+        "Write down any worries, moods or burdens you have absorbed from others.",
+        "Stir the salt into the bowl of water.",
+        "Read each item and say: 'This is not mine to carry. I return it with love.'",
+        "Tear up the paper and let it soak in the salt water for a moment.",
+        "Pour the water away, outside or down the sink, and recycle the paper."
+      ],
+      "journal": "What am I carrying that was never mine to carry?",
+      "carry": "Notice this week when you start absorbing someone else's feelings, and gently step back."
+    }
+  },
+  "quarter": {
+    "first-quarter": {"title": "The first crossroads", "text": "The first quarter moon marks the cycle's first point of tension. If you set an intention at the new moon, this is a natural moment to check it, adjust it, and choose one small action."},
+    "last-quarter": {"title": "The last crossroads", "text": "The last quarter moon is a natural turning toward release. It is a good day to finish, clear or let go of something before the cycle closes."}
+  },
+  "eclipse": {
+    "solar": {
+      "title": "When the light goes strange",
+      "meaning": "A solar eclipse happens when the new moon passes directly between Earth and Sun, so the Moon's shadow falls on part of the Earth. Astronomically it is a beautiful alignment. Symbolically, many traditions treat eclipses as turning points: moments to observe rather than to force.",
+      "practice": "Rather than setting a big intention, simply observe. If the eclipse is visible where you are, watch it safely. If not, spend a few quiet minutes noticing what in your life is shifting, without needing to name it yet.",
+      "safety": "Never look directly at the Sun, even during a partial eclipse. Use certified eclipse glasses (ISO 12312-2) or a pinhole projector. Regular sunglasses are not safe.",
+      "journal": "What is changing in my life that I would like to watch, rather than control?"
+    },
+    "lunar": {
+      "title": "The Moon in Earth's shadow",
+      "meaning": "A lunar eclipse happens when the full moon passes through Earth's shadow. A penumbral eclipse only dims the Moon slightly; partial and total eclipses darken it, sometimes to deep red. Lunar eclipses are completely safe to watch.",
+      "practice": "If the eclipse is visible, step outside and watch the Moon for a while. If not, sit by a window in low light and let your thoughts drift to what is ending or being revealed.",
+      "safety": null,
+      "journal": "What has become visible to me recently that I could not see before?"
+    }
+  }
+}

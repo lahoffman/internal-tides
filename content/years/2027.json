@@ -1,0 +1,49 @@
+{
+  "year": 2027,
+  "about": "Curated notes for 2027. Full moon release themes follow the reference list Lauren saved (Transit Signals' 2027 moon journal), verified against the calculated sky; the rituals, prompts and practices around them are original. Times are calculated in the app, in your own time zone, rather than copied from Eastern-time references.",
+  "days": {
+    "2027-01-07": {"expect": {"event": "new", "sign": "Capricorn"}},
+    "2027-01-22": {"expect": {"event": "full", "sign": "Leo"}, "fullMoon": {"release": "Release hiding"}, "note": "The Wolf Moon, and the closest full moon of 2027 (near perigee), so it looks slightly larger and brighter than usual."},
+    "2027-02-06": {"expect": {"event": "new", "sign": "Aquarius", "eclipse": "solar", "kind": "annular"}, "eclipseNote": "An annular 'ring of fire' eclipse over Chile, Argentina and the South Atlantic. Not visible from North America."},
+    "2027-02-20": {"expect": {"event": "full", "sign": "Virgo", "eclipse": "lunar", "kind": "penumbral"}, "fullMoon": {"release": "Release perfection"}, "eclipseNote": "A penumbral lunar eclipse: only a soft shading of the full moon. Maximum is in the mid-afternoon Pacific time, before moonrise on the West Coast, so it is not visible from California."},
+    "2027-03-08": {"expect": {"event": "new", "sign": "Pisces"}},
+    "2027-03-22": {"expect": {"event": "full", "sign": "Libra"}, "fullMoon": {"release": "Release keeping score"}},
+    "2027-04-06": {"expect": {"event": "new", "sign": "Aries"}},
+    "2027-04-20": {"expect": {"event": "full", "sign": "Scorpio"}, "fullMoon": {"release": "Release what is held inside"}, "note": "The first of two full moons in Scorpio this year."},
+    "2027-05-06": {"expect": {"event": "new", "sign": "Taurus"}},
+    "2027-05-20": {
+      "expect": {"event": "full", "sign": "Scorpio"},
+      "note": "The second full moon in Scorpio in a row, falling in the sign's last degree.",
+      "fullMoon": {
+        "release": "Revisit what remains unresolved",
+        "title": "Return to the deep water.",
+        "subtitle": "Some things are released in more than one tide.",
+        "meaning": "For the second month running the full moon falls in Scorpio, this time at its very last degree. Symbolically, it is a chance to return gently to whatever surfaced in April. Letting go is often a process with more than one tide, and returning is not failing.",
+        "steps": [
+          "Remember, or reread, what you wrote at the April full moon.",
+          "Notice what has shifted since then, and what still feels unresolved.",
+          "Write one sentence of kindness toward the part that is still holding on.",
+          "Place a hand on your heart and say: 'This can take as long as it takes.'",
+          "Fold the page and keep it, or let it go. Either is complete."
+        ],
+        "journal": "What remains unresolved since last month, and what would it need from me to soften a little further?",
+        "carry": "Let the unresolved thing be unresolved this week, without forcing an ending."
+      }
+    },
+    "2027-06-04": {"expect": {"event": "new", "sign": "Gemini"}},
+    "2027-06-18": {"expect": {"event": "full", "sign": "Sagittarius"}, "fullMoon": {"release": "Release the old story"}},
+    "2027-07-03": {"expect": {"event": "new", "sign": "Cancer"}},
+    "2027-07-18": {"expect": {"event": "full", "sign": "Capricorn", "eclipse": "lunar", "kind": "penumbral"}, "fullMoon": {"release": "Release carrying everything alone"}, "eclipseNote": "A very faint penumbral lunar eclipse, practically invisible, and below the horizon from North America at maximum."},
+    "2027-08-02": {"expect": {"event": "new", "sign": "Leo", "eclipse": "solar", "kind": "total"}, "eclipseNote": "One of the longest total solar eclipses of the century, over southern Spain, North Africa, Egypt and Arabia. Not visible from North America."},
+    "2027-08-17": {"expect": {"event": "full", "sign": "Aquarius", "eclipse": "lunar", "kind": "penumbral"}, "fullMoon": {"release": "Release the need to fit in"}, "eclipseNote": "A penumbral lunar eclipse, visible from the West Coast shortly after midnight on the night of August 16 to 17: a soft dimming on one side of the full moon."},
+    "2027-08-31": {"expect": {"event": "new", "sign": "Virgo"}},
+    "2027-09-15": {"expect": {"event": "full", "sign": "Pisces"}, "fullMoon": {"release": "Release what is not mine to carry"}, "note": "The Harvest Moon, the full moon closest to the autumn equinox."},
+    "2027-09-29": {"expect": {"event": "new", "sign": "Libra"}},
+    "2027-10-15": {"expect": {"event": "full", "sign": "Aries"}, "fullMoon": {"release": "Release rushing"}},
+    "2027-10-29": {"expect": {"event": "new", "sign": "Scorpio"}},
+    "2027-11-13": {"expect": {"event": "full", "sign": "Taurus"}, "fullMoon": {"release": "Release unnecessary clutter"}},
+    "2027-11-27": {"expect": {"event": "new", "sign": "Sagittarius"}},
+    "2027-12-13": {"expect": {"event": "full", "sign": "Gemini"}, "fullMoon": {"release": "Release the noise"}},
+    "2027-12-27": {"expect": {"event": "new", "sign": "Capricorn"}}
+  }
+}
