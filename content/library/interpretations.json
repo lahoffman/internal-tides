@@ -1,0 +1,627 @@
+{
+ "_about": "Natal interpretation library for Internal Tides, written for this app. It follows the broad conventions of modern psychological astrology: a planet is a drive or function, a sign is the style it works in, a house is the area of life where it plays out, and an aspect describes how two drives get along. Keywords are the traditional associations you will find in most astrology books, so each paragraph can be checked against them. These are symbolic reflections, not predictions or scientific claims.",
+ "points": {
+  "Sun": {
+   "kw": [
+    "identity",
+    "vitality",
+    "purpose",
+    "the conscious self"
+   ],
+   "fn": "The Sun is the core of the chart: what you are here to become, and what makes you feel most alive.",
+   "in": "Your sense of self and purpose shines most brightly through"
+  },
+  "Moon": {
+   "kw": [
+    "feelings",
+    "needs",
+    "instinct",
+    "comfort",
+    "memory"
+   ],
+   "fn": "The Moon describes your emotional nature: what you need to feel safe, and how you instinctively respond.",
+   "in": "Your emotional life and need for comfort are tied up with"
+  },
+  "Mercury": {
+   "kw": [
+    "mind",
+    "speech",
+    "learning",
+    "curiosity",
+    "connection"
+   ],
+   "fn": "Mercury is how you think, learn, speak and make sense of things.",
+   "in": "Your mind and voice are drawn toward"
+  },
+  "Venus": {
+   "kw": [
+    "love",
+    "beauty",
+    "pleasure",
+    "values",
+    "attraction"
+   ],
+   "fn": "Venus is what you love and find beautiful, how you relate, and what you value.",
+   "in": "Love, beauty and pleasure gather around"
+  },
+  "Mars": {
+   "kw": [
+    "drive",
+    "desire",
+    "courage",
+    "anger",
+    "action"
+   ],
+   "fn": "Mars is your drive: how you go after what you want, assert yourself and handle anger.",
+   "in": "Your drive and courage are spent on"
+  },
+  "Jupiter": {
+   "kw": [
+    "growth",
+    "faith",
+    "generosity",
+    "meaning",
+    "luck"
+   ],
+   "fn": "Jupiter is where life tends to expand: your faith, generosity and search for meaning.",
+   "in": "Growth, faith and good fortune tend to come through"
+  },
+  "Saturn": {
+   "kw": [
+    "structure",
+    "discipline",
+    "time",
+    "limits",
+    "mastery"
+   ],
+   "fn": "Saturn is where you meet limits and responsibility, and where patient effort slowly becomes mastery.",
+   "in": "Your hardest lessons, and eventually your deepest competence, involve"
+  },
+  "Uranus": {
+   "kw": [
+    "freedom",
+    "change",
+    "originality",
+    "awakening"
+   ],
+   "fn": "Uranus is the urge for freedom and the sudden insight that breaks a pattern.",
+   "in": "Your need for freedom and your most original streak show up in",
+   "gen": "change and freedom"
+  },
+  "Neptune": {
+   "kw": [
+    "imagination",
+    "compassion",
+    "longing",
+    "dissolving"
+   ],
+   "fn": "Neptune is imagination, compassion and the longing for something beyond the ordinary.",
+   "in": "Dreams, ideals and some blurred edges gather around",
+   "gen": "dreams and ideals"
+  },
+  "Pluto": {
+   "kw": [
+    "depth",
+    "power",
+    "transformation",
+    "what is hidden"
+   ],
+   "fn": "Pluto is depth: power, intensity, and the slow transformations that change you at the root.",
+   "in": "Intensity and deep transformation are concentrated in",
+   "gen": "power and transformation"
+  },
+  "Node": {
+   "kw": [
+    "direction of growth",
+    "unfamiliar path",
+    "calling"
+   ],
+   "fn": "The North Node points toward the direction of growth: unfamiliar, sometimes uncomfortable, and quietly nourishing. The opposite point, the South Node, is the familiar ground you already know well.",
+   "in": "Your direction of growth runs through"
+  },
+  "ASC": {
+   "kw": [
+    "first impressions",
+    "approach to life",
+    "the body",
+    "beginnings"
+   ],
+   "fn": "The Ascendant, or rising sign, is how you meet the world: your instinctive approach, your first impression, the doorway into the chart."
+  },
+  "MC": {
+   "kw": [
+    "vocation",
+    "public life",
+    "reputation",
+    "aspiration"
+   ],
+   "fn": "The Midheaven is the highest point of the chart: your public direction, vocation and the life you are building in the world."
+  }
+ },
+ "signs": {
+  "Aries": {
+   "kw": [
+    "initiative",
+    "courage",
+    "directness",
+    "impatience"
+   ],
+   "el": "fire",
+   "mo": "cardinal"
+  },
+  "Taurus": {
+   "kw": [
+    "steadiness",
+    "the senses",
+    "patience",
+    "stubbornness"
+   ],
+   "el": "earth",
+   "mo": "fixed"
+  },
+  "Gemini": {
+   "kw": [
+    "curiosity",
+    "communication",
+    "versatility",
+    "restlessness"
+   ],
+   "el": "air",
+   "mo": "mutable"
+  },
+  "Cancer": {
+   "kw": [
+    "care",
+    "home",
+    "memory",
+    "protectiveness"
+   ],
+   "el": "water",
+   "mo": "cardinal"
+  },
+  "Leo": {
+   "kw": [
+    "creativity",
+    "warmth",
+    "pride",
+    "self-expression"
+   ],
+   "el": "fire",
+   "mo": "fixed"
+  },
+  "Virgo": {
+   "kw": [
+    "discernment",
+    "service",
+    "craft",
+    "worry"
+   ],
+   "el": "earth",
+   "mo": "mutable"
+  },
+  "Libra": {
+   "kw": [
+    "balance",
+    "relationship",
+    "fairness",
+    "beauty"
+   ],
+   "el": "air",
+   "mo": "cardinal"
+  },
+  "Scorpio": {
+   "kw": [
+    "intensity",
+    "depth",
+    "loyalty",
+    "control"
+   ],
+   "el": "water",
+   "mo": "fixed"
+  },
+  "Sagittarius": {
+   "kw": [
+    "meaning",
+    "adventure",
+    "honesty",
+    "restlessness"
+   ],
+   "el": "fire",
+   "mo": "mutable"
+  },
+  "Capricorn": {
+   "kw": [
+    "ambition",
+    "responsibility",
+    "endurance",
+    "reserve"
+   ],
+   "el": "earth",
+   "mo": "cardinal"
+  },
+  "Aquarius": {
+   "kw": [
+    "independence",
+    "ideals",
+    "community",
+    "detachment"
+   ],
+   "el": "air",
+   "mo": "fixed"
+  },
+  "Pisces": {
+   "kw": [
+    "compassion",
+    "imagination",
+    "sensitivity",
+    "escapism"
+   ],
+   "el": "water",
+   "mo": "mutable"
+  }
+ },
+ "houses": {
+  "1": {
+   "kw": [
+    "self",
+    "body",
+    "appearance",
+    "beginnings"
+   ],
+   "area": "the first house: your self, your body and the way you start things. Whatever lives here is visible to others right away, part of how people experience you."
+  },
+  "2": {
+   "kw": [
+    "money",
+    "possessions",
+    "values",
+    "self-worth"
+   ],
+   "area": "the second house: money, belongings, your values and your sense of your own worth. It asks what you truly value and how you make yourself secure."
+  },
+  "3": {
+   "kw": [
+    "communication",
+    "learning",
+    "siblings",
+    "neighborhood"
+   ],
+   "area": "the third house: everyday thinking, talking, writing and learning, siblings, and the neighborhood you move through each day."
+  },
+  "4": {
+   "kw": [
+    "home",
+    "family",
+    "roots",
+    "private life"
+   ],
+   "area": "the fourth house: home, family, roots and the private self. It is the foundation under everything else, and often the past you carry."
+  },
+  "5": {
+   "kw": [
+    "creativity",
+    "play",
+    "romance",
+    "children"
+   ],
+   "area": "the fifth house: creativity, play, romance, pleasure and children, or anything you bring into the world for the joy of it."
+  },
+  "6": {
+   "kw": [
+    "daily work",
+    "health",
+    "routines",
+    "service"
+   ],
+   "area": "the sixth house: daily work, routines, health and service. It is about the small, repeated acts that keep a life running."
+  },
+  "7": {
+   "kw": [
+    "partnership",
+    "marriage",
+    "close others",
+    "contracts"
+   ],
+   "area": "the seventh house: partnership and committed relationships, the people who mirror you most closely."
+  },
+  "8": {
+   "kw": [
+    "intimacy",
+    "shared resources",
+    "crisis",
+    "transformation"
+   ],
+   "area": "the eighth house: intimacy, trust, shared money and resources, endings and the deep changes that come through other people."
+  },
+  "9": {
+   "kw": [
+    "travel",
+    "study",
+    "belief",
+    "philosophy"
+   ],
+   "area": "the ninth house: long journeys, higher learning, belief and the big questions of meaning."
+  },
+  "10": {
+   "kw": [
+    "career",
+    "vocation",
+    "reputation",
+    "public life"
+   ],
+   "area": "the tenth house: career, vocation, reputation and your role in public life."
+  },
+  "11": {
+   "kw": [
+    "friends",
+    "community",
+    "groups",
+    "hopes"
+   ],
+   "area": "the eleventh house: friendship, community, the groups you belong to and your hopes for the future."
+  },
+  "12": {
+   "kw": [
+    "solitude",
+    "the unconscious",
+    "retreat",
+    "spirituality"
+   ],
+   "area": "the twelfth house: solitude, rest, dreams, the unconscious and quiet spiritual life. What lives here often works behind the scenes."
+  }
+ },
+ "aspects": {
+  "conjunction": {
+   "kw": [
+    "fusion",
+    "intensity",
+    "focus"
+   ],
+   "text": "In a conjunction two planets sit together and act as one. Their energies amplify each other, for better and for worse, and are hard to tell apart."
+  },
+  "sextile": {
+   "kw": [
+    "opportunity",
+    "cooperation",
+    "ease that needs effort"
+   ],
+   "text": "A sextile is a friendly link. The two planets help each other when you take a small step to connect them."
+  },
+  "square": {
+   "kw": [
+    "friction",
+    "tension",
+    "motivation",
+    "growth"
+   ],
+   "text": "A square is friction. The two planets want different things, and the tension pushes you to act, adjust and grow. Many accomplishments come out of squares."
+  },
+  "trine": {
+   "kw": [
+    "flow",
+    "harmony",
+    "natural talent"
+   ],
+   "text": "A trine is easy flow. The two planets support each other naturally, often as a talent you take for granted."
+  },
+  "opposition": {
+   "kw": [
+    "polarity",
+    "balance",
+    "projection",
+    "awareness"
+   ],
+   "text": "An opposition is a seesaw. The two planets pull in opposite directions, and the work is to hold both instead of swinging between them. One side is often noticed first in other people."
+  }
+ },
+ "placements": {
+  "Sun": {
+   "Aries": "You come alive when you are starting something, moving first and meeting a challenge head-on. The growth edge is patience: learning that not every moment is a race, and that finishing is its own kind of courage.",
+   "Taurus": "You come alive through steadiness, the body and the senses: building something real and enjoying what you have built. The growth edge is flexibility, letting change in before it has to force its way.",
+   "Gemini": "You come alive through ideas, conversation and variety, the pleasure of learning something new. The growth edge is depth: staying with one thread long enough to see where it leads.",
+   "Cancer": "You come alive when you are caring for people and places, creating a home and a sense of belonging. The growth edge is letting yourself be cared for too, and stepping out of the shell when it matters.",
+   "Leo": "You come alive when you are creating, expressing yourself and offering warmth that others can feel. The growth edge is shining without needing applause, and letting others shine beside you.",
+   "Virgo": "You come alive when you are being useful, refining a craft and making things work well. The growth edge is self-acceptance: recognizing that you, like your work, do not have to be perfect to be good.",
+   "Libra": "You come alive in relationship, in beauty and in the search for what is fair. The growth edge is knowing your own mind and saying it, even when it risks disturbing the peace.",
+   "Scorpio": "You come alive in depth, honesty and intensity, the conversations most people avoid. The growth edge is trust: letting yourself be seen without needing to control what happens next.",
+   "Sagittarius": "You come alive through exploring, learning and searching for meaning, often with humor along the way. The growth edge is commitment, letting the big picture take root in the details of a life.",
+   "Capricorn": "You come alive when you are building something that lasts and taking responsibility for it, step by patient step. The growth edge is rest and softness: remembering that your worth is not only what you achieve.",
+   "Aquarius": "You come alive through independence, ideas about how things could be better, and the communities you choose. The growth edge is closeness, letting warmth in alongside the clear-eyed perspective.",
+   "Pisces": "You come alive through imagination, empathy and a sense of connection to something larger. The growth edge is boundaries: knowing where you end and others begin, so that compassion does not drain you."
+  },
+  "Moon": {
+   "Aries": "You feel quickly and honestly, and you need freedom and room to act on your feelings. Comfort comes from movement and independence. Watch for flares of impatience that pass as quickly as they came.",
+   "Taurus": "You need stability, physical comfort and a predictable rhythm to feel safe. Good food, nature and touch soothe you. Change can feel unsettling, so give yourself time to adjust.",
+   "Gemini": "You process feelings by talking, writing and thinking them through. Comfort comes from conversation and variety. Sometimes naming a feeling is easier than feeling it, so let both happen.",
+   "Cancer": "You feel deeply and remember long. Home, family and familiar rituals make you feel safe, and you instinctively nurture others. Moods ebb and flow like tides; let them.",
+   "Leo": "You need warmth, affection and to feel that you matter to the people you love. Comfort comes from play, creativity and generous gestures. Being overlooked can hurt more than you show.",
+   "Virgo": "You feel safe when things are in order and you are being useful. Small routines and practical care calm you. The shadow is worry and self-criticism; kindness toward yourself is part of the cure.",
+   "Libra": "You need harmony, beauty and companionship to feel settled. Conflict unsettles you, and you may smooth things over before you know what you feel. Your own needs count in the balance too.",
+   "Scorpio": "You feel intensely and privately, and you need emotional honesty and deep trust. You sense undercurrents others miss. Letting go is hard; letting someone in is the deeper courage.",
+   "Sagittarius": "You need freedom, open space and something to look forward to. Comfort comes from adventure, learning and laughter. Heavy feelings may send you looking for the horizon; sometimes staying is the medicine.",
+   "Capricorn": "You feel safest when you are in control and things are dependable. You may hold your feelings close and handle them with self-discipline. Let yourself be supported, not only be the support.",
+   "Aquarius": "You need space, friendship and freedom to be yourself. You often understand feelings before you let yourself feel them. Comfort comes from like-minded people and a cause bigger than you.",
+   "Pisces": "You are sensitive, porous and deeply empathetic, often feeling what others feel. Comfort comes from solitude, music, water and imagination. Rest and clear boundaries keep you from being overwhelmed."
+  },
+  "Mercury": {
+   "Aries": "Your mind is quick and decisive. You speak directly and think on your feet. Slowing down to listen fully is the practice.",
+   "Taurus": "You think carefully and practically, and you learn best by doing. Your opinions, once formed, are steady. You may need time before you speak.",
+   "Gemini": "Your mind is fast, curious and versatile, at home with words, questions and connections between ideas. Choosing what to go deep on is the practice.",
+   "Cancer": "You think with your feelings and remember through them. You communicate with care and read tone as much as words. Your memory is long and personal.",
+   "Leo": "You speak with warmth and conviction and enjoy telling a good story. Your ideas want an audience. Listening as generously as you speak is the practice.",
+   "Virgo": "Your mind is precise, analytical and alert to detail. You are good at noticing what needs fixing. The practice is turning that sharp eye gently on yourself.",
+   "Libra": "You think in terms of balance and see every side of a question. You are diplomatic and persuasive. Making a decision, and owning it, is the practice.",
+   "Scorpio": "Your mind goes for depth and hidden motives. You are a natural investigator and keep your own counsel. Your words can be piercing; use them with care.",
+   "Sagittarius": "You think in big pictures, philosophies and possibilities. You speak frankly, sometimes bluntly, and love to learn. Details matter too; check them.",
+   "Capricorn": "You think in a structured, realistic and strategic way. You speak with authority and say what you mean. Allowing playfulness into thinking is the practice.",
+   "Aquarius": "You think originally and independently, and enjoy ideas that challenge convention. You see systems and patterns. Staying open to other views keeps you free.",
+   "Pisces": "You think in images, impressions and intuitions more than straight lines. Poetry, music and metaphor come naturally. Writing things down helps ideas land."
+  },
+  "Venus": {
+   "Aries": "You love boldly and directly, and you are drawn to excitement, independence and the thrill of pursuit. You value honesty in love. Patience lets attraction deepen into lasting bond.",
+   "Taurus": "You love through loyalty, touch and steady presence. You find beauty in the senses, in nature, food, fabric and craft. You value what lasts.",
+   "Gemini": "You love through conversation, wit and shared curiosity. A playful, interesting mind attracts you. Variety keeps love alive, and so does attention.",
+   "Cancer": "You love by caring, protecting and making a home together. You value emotional safety and loyalty. Your tenderness is a strength; so is asking for what you need.",
+   "Leo": "You love generously and want to be adored in return. Romance, play and grand gestures delight you. You value warmth, loyalty and creative joy.",
+   "Virgo": "You love through thoughtful acts of service and attention to the details that make someone feel cared for. You value competence and sincerity. Let love be imperfect.",
+   "Libra": "You love partnership, harmony and beauty in all its forms. You are graceful in relationships and value fairness and companionship. Your own preferences matter as much as the peace.",
+   "Scorpio": "You love intensely and all the way, and you want depth, loyalty and emotional truth. Superficial connection bores you. Trust grows slowly and runs deep.",
+   "Sagittarius": "You love freedom, adventure and laughter, and you are drawn to people who expand your world. You value honesty and room to grow. Love works best as a shared journey.",
+   "Capricorn": "You love seriously and show it through commitment, reliability and building something together. You value quality and endurance. Let yourself enjoy love, not only manage it.",
+   "Aquarius": "You love through friendship, freedom and shared ideals. You need a partner who respects your independence. You value the unusual and the authentic.",
+   "Pisces": "You love romantically, compassionately and without many conditions. You are drawn to beauty, music and soulful connection. Clear eyes protect your tender heart."
+  },
+  "Mars": {
+   "Aries": "Your drive is direct, energetic and competitive. You act fast and fight openly. Channel the heat into bold beginnings, and pace yourself for the long haul.",
+   "Taurus": "Your drive is steady and enduring. You may be slow to start but hard to stop, and very determined once committed. Anger builds slowly; notice it before it sets.",
+   "Gemini": "Your drive works through words, ideas and many projects at once. You argue well and move quickly. Finishing what you start focuses your energy.",
+   "Cancer": "Your drive is protective and emotional; you fight hardest for the people and places you love. Anger may come out indirectly. Naming it plainly helps.",
+   "Leo": "Your drive is confident, dramatic and generous. You act from the heart and like to lead. Pride can get in the way; courage looks good on you.",
+   "Virgo": "Your drive is precise and practical. You work hard, improve things and get the details right. Watch for frustration turning into criticism of yourself or others.",
+   "Libra": "Your drive works best through partnership and diplomacy. You fight for fairness, but may avoid direct conflict. Asserting your own wants is the practice.",
+   "Scorpio": "Your drive is intense, focused and persistent. You have great stamina and strategic power. Anger runs deep and quiet; transformation is your strength.",
+   "Sagittarius": "Your drive is adventurous and idealistic. You act on your beliefs and love a cause or a quest. Follow-through and tact keep your energy aimed well.",
+   "Capricorn": "Your drive is disciplined, ambitious and strategic. You work toward long-term goals with endurance. Allow rest and enjoyment along the way.",
+   "Aquarius": "Your drive is independent and inventive. You act for ideals and resist being told what to do. Your energy works well in groups and for change.",
+   "Pisces": "Your drive is subtle, flexible and inspired. You act from intuition and compassion. Direct confrontation may be hard; creative and spiritual work gives your energy shape."
+  },
+  "Jupiter": {
+   "Aries": "Growth comes through courage, initiative and trusting yourself to go first. Faith in yourself opens doors.",
+   "Taurus": "Growth comes through patience, the body and the physical world. Abundance builds slowly and steadily, and simple pleasures are a source of faith.",
+   "Gemini": "Growth comes through learning, writing, talking and connecting ideas. Curiosity is your luck.",
+   "Cancer": "Growth comes through care, family and creating a sense of home. Generosity of feeling is a gift you give and receive.",
+   "Leo": "Growth comes through creativity, generosity and joyful self-expression. When you share your light, life expands.",
+   "Virgo": "Growth comes through useful work, skill and service. Small improvements add up to something large.",
+   "Libra": "Growth comes through relationships, partnership, art and fairness. Others open doors for you, and you for them.",
+   "Scorpio": "Growth comes through depth, honesty and facing what others avoid. Transformation is where your faith lives.",
+   "Sagittarius": "Growth comes through travel, study, teaching and the search for meaning. Optimism is native to you.",
+   "Capricorn": "Growth comes through structure, responsibility and long-term effort. Faith is built step by step.",
+   "Aquarius": "Growth comes through community, friendship and new ideas. Belonging to something larger expands you.",
+   "Pisces": "Growth comes through compassion, imagination and spiritual life. Faith arrives through surrender and kindness."
+  },
+  "Saturn": {
+   "Aries": "The lesson is self-direction: learning to act and assert yourself without waiting for permission, and without forcing. Confidence is earned slowly here.",
+   "Taurus": "The lesson involves security, money and self-worth. You may have felt scarcity; over time you build real, lasting stability.",
+   "Gemini": "The lesson involves communication and learning. You may doubt your voice or your mind, then become a careful, credible thinker.",
+   "Cancer": "The lesson involves home, family and emotional security. You learn to build the safety you may have lacked, inside yourself first.",
+   "Leo": "The lesson involves self-expression and joy. Creativity and being seen may feel risky; with practice, they become strengths you have earned.",
+   "Virgo": "The lesson involves work, health and the pressure to be perfect. Mastery comes when discipline is joined with self-compassion.",
+   "Libra": "The lesson involves relationships and fairness. Commitment is taken seriously, and partnership becomes something you build with care.",
+   "Scorpio": "The lesson involves trust, intimacy and power. Facing fear in these areas slowly brings strength and depth.",
+   "Sagittarius": "The lesson involves belief and meaning. You test philosophies against experience and build a faith that can hold weight.",
+   "Capricorn": "The lesson involves ambition and responsibility. You can carry a great deal; learning what not to carry is part of mastery.",
+   "Aquarius": "The lesson involves belonging and individuality: how to be yourself within a group, and how to build communities that last.",
+   "Pisces": "The lesson involves boundaries, faith and sensitivity. Giving your imagination and compassion a structure makes them powerful."
+  },
+  "ASC": {
+   "Aries": "You meet the world directly and energetically. People see you as bold, quick and self-starting. You tend to begin things by jumping in.",
+   "Taurus": "You meet the world calmly and steadily. People see you as grounded, warm and unhurried. You begin things carefully and see them through.",
+   "Gemini": "You meet the world with curiosity and talk. People see you as quick, bright and sociable. You begin things by asking questions.",
+   "Cancer": "You meet the world with sensitivity and care, sometimes behind a protective shell. People see you as kind and approachable once trust is built.",
+   "Leo": "You meet the world with warmth and presence. People notice you and feel your generosity. You begin things with heart and flair.",
+   "Virgo": "You meet the world thoughtfully and modestly, with an eye for detail. People see you as capable and helpful. You begin things by preparing well.",
+   "Libra": "You meet the world gracefully and diplomatically. People see you as charming and fair. You begin things by considering everyone involved.",
+   "Scorpio": "You meet the world with reserve and intensity. People sense depth and may find you magnetic or hard to read. You begin things cautiously, then commit fully.",
+   "Sagittarius": "You meet the world with openness, humor and enthusiasm. People see you as adventurous and frank. You begin things with optimism.",
+   "Capricorn": "You meet the world seriously and capably. People see you as composed and responsible, often older than your years. You begin things with a plan.",
+   "Aquarius": "You meet the world as yourself, slightly apart from convention. People see you as friendly, original and independent. You begin things your own way.",
+   "Pisces": "You meet the world softly and intuitively. People see you as gentle, dreamy or hard to pin down. You begin things by sensing the mood first."
+  },
+  "MC": {
+   "Aries": "Your public path calls for initiative, leadership and courage, work where you can pioneer and act independently.",
+   "Taurus": "Your public path calls for steadiness, craft and building lasting value, work that is tangible, beautiful or grounded.",
+   "Gemini": "Your public path calls for communication, learning and connection, work with words, ideas, teaching or variety.",
+   "Cancer": "Your public path calls for care and nurture, work that protects, feeds, houses or holds people.",
+   "Leo": "Your public path calls for creativity and visible leadership, work where your warmth and self-expression can be seen.",
+   "Virgo": "Your public path calls for skill, service and improvement, work where precision and usefulness are valued.",
+   "Libra": "Your public path calls for partnership, beauty and fairness, work in collaboration, design, mediation or justice.",
+   "Scorpio": "Your public path calls for depth and transformation, work involving research, healing, crisis or what is hidden.",
+   "Sagittarius": "Your public path calls for teaching, exploring and meaning, work in learning, travel, writing or belief.",
+   "Capricorn": "Your public path calls for responsibility, structure and long-term achievement, work where you build something that lasts and earn authority over time.",
+   "Aquarius": "Your public path calls for innovation and community, work that serves groups, ideas, science or social change.",
+   "Pisces": "Your public path calls for compassion and imagination, work in the arts, healing, spirituality or care."
+  },
+  "Node": {
+   "Aries": "Growth lies in independence, courage and acting for yourself. The familiar South Node in Libra leans on others and on keeping the peace.",
+   "Taurus": "Growth lies in simplicity, steadiness and trusting your own values. The familiar South Node in Scorpio is drawn to crisis and intensity.",
+   "Gemini": "Growth lies in curiosity, listening and everyday conversation. The familiar South Node in Sagittarius already believes it knows the answers.",
+   "Cancer": "Growth lies in tenderness, home and letting your feelings show. The familiar South Node in Capricorn reaches for control and achievement.",
+   "Leo": "Growth lies in creativity, play and taking center stage. The familiar South Node in Aquarius hides in the group or behind detachment.",
+   "Virgo": "Growth lies in practical service, routine and attention to detail. The familiar South Node in Pisces drifts into escape or vagueness.",
+   "Libra": "Growth lies in partnership, cooperation and considering others. The familiar South Node in Aries goes it alone.",
+   "Scorpio": "Growth lies in depth, shared vulnerability and transformation. The familiar South Node in Taurus clings to comfort and what it already has.",
+   "Sagittarius": "Growth lies in faith, adventure and the bigger picture. The familiar South Node in Gemini gathers endless information without choosing a direction.",
+   "Capricorn": "Growth lies in responsibility, structure and taking your place in the world. The familiar South Node in Cancer stays in the safety of home.",
+   "Aquarius": "Growth lies in community, friendship and shared ideals. The familiar South Node in Leo seeks personal recognition.",
+   "Pisces": "Growth lies in surrender, compassion and spiritual trust. The familiar South Node in Virgo tries to analyze and fix everything."
+  }
+ },
+ "pairs": {
+  "Sun|Moon": "What you want and what you need: will and feeling, purpose and comfort.",
+  "Sun|Mercury": "Identity and mind: how closely your thoughts and words express who you are.",
+  "Sun|Venus": "Identity and love: charm, artistic sense and what you value in yourself.",
+  "Sun|Mars": "Identity and drive: vitality, confidence and how you assert yourself.",
+  "Sun|Jupiter": "Identity and growth: optimism, generosity and the urge for more.",
+  "Sun|Saturn": "Identity and responsibility: self-discipline, self-doubt and the slow building of authority.",
+  "Sun|Uranus": "Identity and freedom: the need to be original, independent and unpredictable.",
+  "Sun|Neptune": "Identity and imagination: sensitivity, idealism and blurred edges of self.",
+  "Sun|Pluto": "Identity and power: intensity, willpower and repeated self-reinvention.",
+  "Sun|ASC": "Your core self and the way you meet the world: how visibly your purpose shows.",
+  "Sun|MC": "Your core self and your public path: how your purpose meets your vocation.",
+  "Moon|Mercury": "Feeling and thinking: how easily you talk about and understand your emotions.",
+  "Moon|Venus": "Feeling and love: tenderness, the need for affection and comfort in beauty.",
+  "Moon|Mars": "Feeling and drive: quick emotional reactions, passion and protective anger.",
+  "Moon|Jupiter": "Feeling and growth: emotional generosity, optimism and big-heartedness.",
+  "Moon|Saturn": "Feeling and restraint: emotional self-control, caution and the need to feel secure.",
+  "Moon|Uranus": "Feeling and freedom: changeable moods and a need for emotional independence.",
+  "Moon|Neptune": "Feeling and imagination: great sensitivity, empathy and porous emotional boundaries.",
+  "Moon|Pluto": "Feeling and depth: emotional intensity, strong attachments and transformation through feeling.",
+  "Moon|ASC": "Feelings and first impressions: how openly your emotions show to others.",
+  "Moon|MC": "Feelings and public life: the need for work and a public role that feels emotionally true.",
+  "Mercury|Venus": "Mind and love: a graceful way with words and an eye for beauty in ideas.",
+  "Mercury|Mars": "Mind and drive: quick, sharp thinking and a taste for debate.",
+  "Mercury|Jupiter": "Mind and growth: broad thinking, big ideas and a love of learning.",
+  "Mercury|Saturn": "Mind and structure: careful, serious, disciplined thinking, sometimes self-doubt about speaking.",
+  "Mercury|Uranus": "Mind and freedom: original, inventive, fast thinking and sudden insight.",
+  "Mercury|Neptune": "Mind and imagination: poetic, intuitive thinking, and sometimes vagueness.",
+  "Mercury|Pluto": "Mind and depth: penetrating thought, research and persuasive power.",
+  "Mercury|ASC": "Mind and presence: how much your curiosity and voice show in how you come across.",
+  "Mercury|MC": "Mind and vocation: communication, learning or ideas as part of your public path.",
+  "Venus|Mars": "Love and desire: attraction, passion, and the balance of receiving and pursuing.",
+  "Venus|Jupiter": "Love and growth: warmth, generosity, enjoyment and sometimes excess.",
+  "Venus|Saturn": "Love and commitment: seriousness in love, loyalty, and caution about being hurt.",
+  "Venus|Uranus": "Love and freedom: attraction to the unusual and a need for space within closeness.",
+  "Venus|Neptune": "Love and imagination: romantic idealism, artistic sensitivity and longing.",
+  "Venus|Pluto": "Love and depth: intense, transforming attachments and powerful attraction.",
+  "Venus|ASC": "Love and presence: charm, grace and how your sense of beauty shows to others.",
+  "Venus|MC": "Love and vocation: beauty, art or relationships as part of your public path.",
+  "Mars|Jupiter": "Drive and growth: enthusiasm, big efforts and plenty of energy.",
+  "Mars|Saturn": "Drive and discipline: stamina and control, and learning when to push and when to wait.",
+  "Mars|Uranus": "Drive and freedom: sudden action, restlessness, courage and independence.",
+  "Mars|Neptune": "Drive and imagination: inspired action, and energy that can scatter or be channeled into art and care.",
+  "Mars|Pluto": "Drive and power: great intensity, endurance and force of will.",
+  "Mars|ASC": "Drive and presence: how energetic, direct or assertive you appear.",
+  "Mars|MC": "Drive and vocation: ambition and the energy you bring to your public path.",
+  "Jupiter|Saturn": "Growth and structure: the balance between expanding and consolidating, hope and realism.",
+  "Jupiter|Uranus": "Growth and freedom: sudden opportunities and a need for adventure and change.",
+  "Jupiter|Neptune": "Growth and imagination: idealism, spirituality and a generous, sometimes boundless faith.",
+  "Jupiter|Pluto": "Growth and power: ambition, conviction and a drive for great transformation.",
+  "Jupiter|ASC": "Growth and presence: an expansive, warm or generous manner.",
+  "Jupiter|MC": "Growth and vocation: opportunities in public life and work that expands you.",
+  "Saturn|Uranus": "Structure and freedom: the pull between tradition and change, safety and revolution.",
+  "Saturn|Neptune": "Structure and imagination: giving dreams a form, or reality testing ideals.",
+  "Saturn|Pluto": "Structure and power: endurance under pressure and the strength to rebuild.",
+  "Saturn|ASC": "Structure and presence: a serious, reserved or responsible manner.",
+  "Saturn|MC": "Structure and vocation: slow, earned achievement and a strong sense of duty in public life.",
+  "Uranus|Neptune": "A generational link between freedom and imagination.",
+  "Uranus|Pluto": "A generational link between change and transformation.",
+  "Uranus|ASC": "Freedom and presence: an original, unconventional or surprising manner.",
+  "Uranus|MC": "Freedom and vocation: an unusual or changing career path, and a need for independence at work.",
+  "Neptune|Pluto": "A generational link between imagination and transformation that spans many decades.",
+  "Neptune|ASC": "Imagination and presence: a soft, elusive or artistic manner.",
+  "Neptune|MC": "Imagination and vocation: work connected with art, healing, spirit or care.",
+  "Pluto|ASC": "Power and presence: intensity and depth that others feel.",
+  "Pluto|MC": "Power and vocation: work that transforms, investigates or holds influence."
+ },
+ "generational": "{Planet} moves slowly, so everyone born within several years of you shares {Planet} in {Sign}. It speaks more about your generation than about you alone: a generation that approaches {gen} through {Sign}'s {kw}. Its house in your chart shows where you meet it personally."
+}

@@ -3,7 +3,7 @@
 // (stale-while-revalidate), so updates arrive on the next open.
 // Only the app's own public files are cached. Personal data lives in
 // IndexedDB and never passes through here.
-const VERSION = 'internal-tides-v1';
+const VERSION = 'internal-tides-v3';
 const PRECACHE = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/app.js', 'js/astro.js', 'js/art.js', 'js/content.js', 'js/dates.js', 'js/natal.js', 'js/store.js', 'js/tracker.js',
@@ -22,7 +22,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('internal-tides-') && k !== VERSION).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

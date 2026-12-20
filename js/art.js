@@ -244,3 +244,19 @@ export function signGlyph(name) {
   const s = SIGNS.find((x) => x.name === name);
   return s ? s.glyph : '';
 }
+
+// ---------- small line icons for the natural world ----------
+const NATURE_ICONS = {
+  leaf: '<path d="M5 19C5 11 10 5 19 5c0 9-6 14-14 14z"/><path d="M5 19L14 10"/><path d="M9 15h4M11 13V9"/>',
+  wave: '<path d="M3 14c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 3 3"/><path d="M3 18.5c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 3 3"/><path d="M8 7.5c1.5-2 4-2.5 5.5-1"/>',
+  tree: '<path d="M12 3L6.5 11h3L5 17h14l-4.5-6h3z"/><path d="M12 17v4"/>',
+  fern: '<path d="M12 21c0-7 1-12 5-17"/><path d="M12.4 16l-4-2M12.8 12.5l-3.6-2.3M13.6 9l-3-2.4M12.6 16l4-1.2M13 12.6l3.6-1.6M14 9.2l3-1.4"/>',
+  moonrise: '<path d="M3 17h18"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M5 20.5h14"/><path d="M12 5v2M6.5 7.5l1.2 1.2M17.5 7.5l-1.2 1.2"/>',
+};
+export function natureIcon(seed = '') {
+  const names = Object.keys(NATURE_ICONS);
+  let h = 0;
+  for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const n = names[h % names.length];
+  return `<svg class="nature-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NATURE_ICONS[n]}</svg>`;
+}

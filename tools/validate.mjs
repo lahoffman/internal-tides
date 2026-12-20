@@ -91,6 +91,29 @@ scan(L['rituals-moons'], 'moon rituals');
 scan(L['rituals-seasonal'], 'seasonal rituals');
 scan(L.practices, 'practices');
 
+// ---------- natal interpretation library ----------
+{
+  const I = await loadJSON('content/library/interpretations.json');
+  const SIGN_NAMES = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+  const PLANETS = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
+  for (const p of [...PLANETS, 'Node', 'ASC', 'MC']) {
+    if (!I.points[p]?.fn || !I.points[p]?.kw?.length) err(`interpretations: point ${p} needs fn and kw`);
+    if (!['ASC', 'MC'].includes(p) && !I.points[p]?.in) err(`interpretations: point ${p} needs an "in" lead`);
+  }
+  for (const sg of SIGN_NAMES) if (!I.signs[sg]?.kw?.length) err(`interpretations: sign ${sg} needs kw`);
+  for (let h = 1; h <= 12; h++) if (!I.houses[h]?.area || !I.houses[h]?.kw) err(`interpretations: house ${h} incomplete`);
+  for (const a of ['conjunction', 'sextile', 'square', 'trine', 'opposition']) if (!I.aspects[a]?.text) err(`interpretations: aspect ${a} missing`);
+  for (const p of ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'ASC', 'MC', 'Node']) {
+    for (const sg of SIGN_NAMES) if (!I.placements[p]?.[sg]) err(`interpretations: ${p} in ${sg} missing`);
+  }
+  const pts = [...PLANETS, 'ASC', 'MC'];
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    if (pts[i] === 'ASC' && pts[j] === 'MC') continue;
+    if (!I.pairs[`${pts[i]}|${pts[j]}`]) err(`interpretations: pair ${pts[i]}|${pts[j]} missing`);
+  }
+  if (/\b(she|her|he|his|him)\b/i.test(JSON.stringify(I.placements) + JSON.stringify(I.pairs))) warn('interpretations: gendered pronoun found');
+}
+
 // ---------- year files vs the calculated sky ----------
 for (const [year, file] of alm.years) {
   for (const [key, day] of Object.entries(file.days || {})) {

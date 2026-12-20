@@ -8,7 +8,8 @@ import { Almanac, scaffoldYear } from './content.js';
 import { computeChart, hasBirthData, transitsForDay, upcomingPersonal, nextSolarReturn, POINT_MEANINGS } from './natal.js';
 import * as store from './store.js';
 import * as T from './tracker.js';
-import { moonSVG, moonIcon, constellationSVG, sprigSVG, dividerSVG, natalWheelSVG, signGlyph } from './art.js';
+import { placementReading, aspectReading, chartText } from './interpret.js';
+import { moonSVG, moonIcon, constellationSVG, sprigSVG, dividerSVG, natalWheelSVG, signGlyph, natureIcon } from './art.js';
 
 const DEFAULT_SETTINGS = {
   tz: (Intl.DateTimeFormat().resolvedOptions().timeZone) || DEFAULT_TZ,
@@ -171,6 +172,14 @@ async function dayView(key) {
     <section class="section">
       <p class="label">Journal</p>
       ${renderPrompt(page.prompt)}
+    ${S.settings.writing ? `      <details class="more write-here" ${rec.journal ? 'open' : ''}>
+        <summary>Write here instead of on paper</summary>
+        <div style="padding-top:10px">
+          <textarea id="journal" class="lined" placeholder="Optional. Stays on this device only.">${esc(rec.journal || '')}</textarea>
+          <p class="tiny" style="margin-top:6px">Saved only in this browser on this device. Never uploaded. Back it up from Journal → Export.</p>
+        </div>
+      </details>
+` : ''}
     </section>
 
     <section class="section">
@@ -181,7 +190,7 @@ async function dayView(key) {
     ${page.affirmation ? `<section class="section"><p class="affirmation">${esc(page.affirmation)}</p></section>` : ''}
 
     <section class="section">
-      <p class="label">The natural world</p>
+      <p class="label label-icon">${natureIcon(key)}<span>The natural world</span></p>
       <p class="nature">${esc(page.nature)}</p>
       <p class="nature">${esc(page.seasonLine)}</p>
     </section>
@@ -199,15 +208,6 @@ async function dayView(key) {
       <input type="text" id="lunar-int" value="${esc(lunarIntention)}" placeholder="A direction, not a goal">
     </section>
 
-    ${S.settings.writing ? `<section class="section">
-      <details class="more" ${rec.journal ? 'open' : ''}>
-        <summary>Write here instead of on paper</summary>
-        <div style="padding-top:10px">
-          <textarea id="journal" class="lined" placeholder="Optional. Stays on this device only.">${esc(rec.journal || '')}</textarea>
-          <p class="tiny" style="margin-top:6px">Saved only in this browser on this device. Never uploaded. Back it up from Journal → Export.</p>
-        </div>
-      </details>
-    </section>` : ''}
   </article>
 
   <div class="footer"><span>${page.source === 'curated' ? 'Curated for this day' : 'From the recurring almanac'}</span><span class="o">— ○ —</span><span>${dayOfYear(key) + 1}</span></div>
@@ -678,6 +678,13 @@ function skyView() {
   const upcoming = upcomingPersonal(c, addDays(tk, 1), z, 120).slice(0, 14);
   const sr = nextSolarReturn(c, tk, z);
   const aspName = (a) => a.charAt(0).toUpperCase() + a.slice(1);
+  const nm = (id) => (id === 'ASC' ? 'Ascendant' : id === 'MC' ? 'Midheaven' : id);
+  if (!S.interp) {
+    fetch('content/library/interpretations.json').then((r) => r.json()).then((j) => { S.interp = j; if (location.hash.startsWith('#/sky')) skyView(); });
+    $view().innerHTML = `${topbar()}<h1 class="title">My <em>Sky</em></h1><p class="muted">Loading…</p>`;
+    return;
+  }
+  const I = S.interp;
   $view().innerHTML = `${topbar()}
     <h1 class="title">My <em>Sky</em></h1>
     <p class="muted">Tropical zodiac, whole-sign houses, calculated with Astronomy Engine from the birth data saved on this device.</p>
@@ -685,11 +692,27 @@ function skyView() {
     <p class="tiny" style="text-align:center">Small dots on the outer ring mark where the planets are today.</p>
     ${c.cuspWarning ? `<p class="privacy">${esc(c.cuspWarning)}</p>` : ''}
     <section class="section"><p class="label">Placements</p>
-      <table class="placements">${c.all.map((p) => `<tr><td class="g">${p.glyph.length > 2 ? '' : esc(p.glyph)}</td><td>${esc(p.name)}</td><td>${fmtDeg(p.lon)}${p.retro ? ' <span class="tiny">Rx</span>' : ''}</td><td class="h">${p.house ? 'house ' + p.house : ''}</td></tr>`).join('')}</table>
+      <p class="tiny" style="margin-bottom:8px">Tap a placement to read it.</p>
+      <div class="placements">${c.all.map((p) => { const r = placementReading(I, p); return `<details class="pl">
+        <summary><span class="g">${p.glyph.length > 2 ? '' : esc(p.glyph)}</span><span class="n">${esc(p.name)}</span><span class="d">${fmtDeg(p.lon)}${p.retro ? ' <span class="tiny">Rx</span>' : ''}</span><span class="h">${p.house ? 'house ' + p.house : ''}</span></summary>
+        <div class="pl-body">
+          <p class="r-sub">${esc(r.title)}</p>
+          <p class="small muted">${esc(r.fn)}</p>
+          ${r.signText ? `<p>${esc(r.signText)}</p>` : ''}
+          ${r.houseText ? `<p>${esc(r.houseText)}</p>` : ''}
+          <p class="kw">${r.keywords.map(esc).join('<br>')}</p>
+        </div></details>`; }).join('')}</div>
       <p class="tiny" style="margin-top:8px">Big three: Sun in ${c.points[0] ? signOf(c.points[0].lon).name : ''}, Moon in ${signOf(c.points[1].lon).name}, ${c.ascSign.name} rising. The North Node is the mean node. Chiron is not included (not supported by the calculation library).</p>
     </section>
     <section class="section"><p class="label">Major aspects</p>
-      ${c.aspects.filter((a) => a.orb <= 6).slice(0, 18).map((a) => `<div class="small" style="padding:3px 0;border-bottom:1px solid var(--line-2)">${esc(a.a === 'ASC' ? 'Ascendant' : a.a === 'MC' ? 'Midheaven' : a.a)} <span class="glyph">${a.glyph}</span> ${esc(a.b === 'ASC' ? 'Ascendant' : a.b === 'MC' ? 'Midheaven' : a.b)} · ${esc(aspName(a.aspect))} <span class="tiny">orb ${a.orb.toFixed(1)}°</span></div>`).join('')}
+      ${c.aspects.filter((a) => a.orb <= 6).slice(0, 18).map((a) => { const r = aspectReading(I, a); return `<details class="pl">
+        <summary><span class="n">${esc(nm(a.a))} <span class="glyph">${a.glyph}</span> ${esc(nm(a.b))} · ${esc(aspName(a.aspect))}</span><span class="h">orb ${a.orb.toFixed(1)}°</span></summary>
+        <div class="pl-body"><p>${esc(r.pair)}</p><p class="small muted">${esc(r.text)}</p><p class="kw">${esc(r.keywords)}</p></div></details>`; }).join('')}
+    </section>
+    <section class="section"><p class="label">Go deeper</p>
+      <p class="small">These readings come from one shared library written for this app, following common modern astrology meanings. The keywords under each one are the traditional associations, so you can compare them with any book you trust. For a reading of how everything fits together, copy your chart and paste it into a conversation with Claude or another assistant.</p>
+      <div class="btn-row"><button class="btn" id="copy-chart">Copy my chart</button></div>
+      <p class="tiny" style="margin-top:6px">Copies your placements and aspects only, not your birth date, time or place. Nothing leaves this device unless you paste it somewhere.</p>
     </section>
     <section class="section"><p class="label">Today</p>
       ${active.length ? active.map((t) => `<div class="note" style="margin-bottom:10px"><b>${esc(t.title)}</b>${esc(t.text)}</div>`).join('') : '<p class="muted small">No major personal transits are exact today. The sky is simply the sky.</p>'}
@@ -699,6 +722,10 @@ function skyView() {
       ${upcoming.filter((u) => u.kind !== 'solar-return').map((u) => `<a href="#/day/${u.key}" class="note" style="display:block;margin-bottom:8px;color:inherit;text-decoration:none"><b>${esc(shortDate(u.key))} · ${esc(u.title)}</b><span class="small muted">${esc(POINT_MEANINGS[u.target] ? 'Your ' + (u.target === 'ASC' ? 'Ascendant' : u.target === 'MC' ? 'Midheaven' : u.target) + ': ' + POINT_MEANINGS[u.target] : '')}</span></a>`).join('')}
     </section>
     <p class="tiny">Astrology here is a reflective, symbolic language. Positions are astronomical facts; their meanings are invitations, not predictions.</p>`;
+  $view().querySelector('#copy-chart')?.addEventListener('click', async () => {
+    const txt = chartText(c);
+    try { await navigator.clipboard.writeText(txt); toast('Chart copied'); } catch { download('my-chart.txt', txt, 'text/plain'); }
+  });
 }
 
 // ---------- settings ----------

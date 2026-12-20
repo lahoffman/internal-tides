@@ -305,3 +305,20 @@ table.placements td.h { font-family: var(--sans); font-size: 12px; color: var(--
 @media (min-width: 560px) { .sky { gap: 28px; } }
 @media (max-width: 380px) { .fields { grid-template-columns: 1fr 1fr; } .totals .v { font-size: 22px; } }
 .banner .label { display: block; margin-bottom: 4px; }
+.label-icon { display: flex; align-items: center; gap: 9px; }
+.nature-icon { color: var(--gold); flex: none; opacity: 0.9; }
+.write-here { margin-top: 14px; }
+
+.placements details.pl { border-bottom: 1px solid var(--line-2); }
+details.pl summary { list-style: none; display: flex; align-items: baseline; gap: 8px; padding: 7px 2px; cursor: pointer; font-size: 16px; }
+details.pl summary::-webkit-details-marker { display: none; }
+details.pl summary .g { font-family: var(--glyph); color: var(--gold); width: 24px; flex: none; }
+details.pl summary .n { flex: 1; }
+details.pl summary .d { white-space: nowrap; }
+details.pl summary .h { font-family: var(--sans); font-size: 12px; color: var(--text-3); white-space: nowrap; min-width: 54px; text-align: right; }
+details.pl[open] summary .n { color: var(--gold); }
+.pl-body { padding: 2px 2px 14px 32px; }
+.pl-body p { margin: 0 0 8px; font-size: 16.5px; }
+.pl-body .r-sub { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--accent, var(--gold)); }
+.pl-body .kw { font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.04em; color: var(--text-3); line-height: 1.6; }
+section .pl { border-bottom: 1px solid var(--line-2); }
