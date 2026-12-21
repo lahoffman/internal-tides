@@ -16,9 +16,10 @@ It is a static Progressive Web App: plain HTML, CSS and JavaScript, no build ste
 ## Using it
 
 - **Today**: the daily page. The log row at the top accepts your notes-app shorthand: `2000. 2 climb [5] -8-` means 2,000 calories, 2 hours climbing, 5 miles walked, 8 hours worked. Several trainings: `2 climb, 1 yoga`. Any part can be left out. Prefer boxes? Settings → The tracker → Boxes.
-- **Week**: Monday to Sunday in your format (M T W R F S S), the sums, and calories against the weekly goal (14,000 by default, change it in Settings). "Copy week as text" gives you the summary line for your notes.
-- **Almanac**: month calendar with moon phases, quarters, eclipses, festivals, your birthday, and dots for bleeding, photos and writing.
+- **Almanac → Week** (the Month | Week switch at the top of Almanac; the tab remembers which you used last): Monday to Sunday in your format (M T W R F S S), the sums, and calories against the weekly goal (14,000 by default, change it in Settings). "Copy week as text" gives you the summary line for your notes.
+- **Almanac → Month**: month calendar with moon phases, quarters, eclipses, festivals, your birthday, and dots for bleeding, photos and writing.
 - **Journal**: export/import, the year flow, lunar-cycle intentions and any days with something saved.
+- **Breath**: the Breath Center, a breathing timer with gentle cues at each phase change and background music. See below.
 - **Sky**: your natal chart and wheel, aspects, and upcoming personal transits, once birth data is entered in Settings.
 
 Install on iPhone: open the site in Safari → Share → Add to Home Screen. It works offline after the first visit. There are no notifications (iOS web apps make them unreliable, and the app does not need them).
@@ -86,12 +87,23 @@ Add new files to the `PRECACHE` list in `sw.js` and bump `VERSION`. Extending th
 - No streaks, scores or gamification. The daily log is plain data you asked for, with no judgment attached.
 - Shadow-work prompts can be shown gentle first, as written, or turned off in Settings.
 
+## Breath Center
+
+Pick a technique, adjust the rhythm, choose a sound and a length, and tap **Begin session**. A cue (soft click, wooden tap, bell, singing bowl, or none) sounds at every phase change, so you can breathe with your eyes closed. The orb grows on inhales, rests on holds, and shrinks on exhales. Tap the screen for minimal mode.
+
+- Your last setup is remembered. **Save this setup** keeps a named pattern (e.g. "5 min · circular breath · 8:4:8:4") as a one-tap chip at the top. Saved setups are part of the Journal backup; personal audio files are not.
+- **Techniques** live in `content/breath/techniques.json`. Add one by adding an entry there (phases of type `in`, `in2`, `out`, `out2`, `hold`, `rest`, `custom`); no code changes. Practices in `content/library/practices.json` with `"breath": "<technique id>"` get an *Open in Breath Center* button on the day page.
+- **Soundscapes**: see `audio/README.md`. Public tracks go in `audio/` and `audio/soundscapes.json`. Personal or purchased tracks (like an iTunes `.m4a`) go in through *Add a track from this phone*, are stored only on the device, and are never committed.
+- **Timing**: every cue is scheduled on the Web Audio clock, a couple of seconds ahead, and the orb and countdowns read the same clock, so nothing drifts over a long session. Pause freezes that clock, so resume continues exactly where you were. "Finish the last breath" (default) rounds the session up to whole breaths; "Exact time" stops on the minute.
+- **iPhone limits**: iOS suspends web apps when the screen locks or you switch apps, so cues and music stop then. The app keeps the screen awake during a session (Screen Wake Lock) and pauses cleanly if iOS interrupts it; tap Resume. Cues are set to play even with the ring/silent switch on silent (iOS 17+); on older iOS, turn the switch off. Audio only ever starts from a tap.
+
 ## Files
 
 ```
 index.html, manifest.webmanifest, sw.js   the app shell and offline support
 css/style.css                             all styles (dark and parchment themes)
 js/app.js                                 screens and routing
+js/breath.js, js/breath-engine.js         Breath Center page, and its timer and sounds
 js/astro.js                               sky calculations
 js/natal.js                               natal chart and transits
 js/content.js                             daily page composer
@@ -99,7 +111,8 @@ js/store.js                               IndexedDB storage, export and import
 js/tracker.js                             daily log parsing and weekly sums
 js/art.js                                 moon, constellation and chart drawings (SVG)
 js/dates.js                               timezone-aware dates
-content/                                  library and year files
+content/                                  library and year files (content/breath: breathing techniques)
+audio/                                    soundscapes for the Breath Center (public)
 tools/                                    validator and year-file maker
 vendor/astronomy.js                       Astronomy Engine (MIT)
 fonts/                                    Cormorant Garamond, EB Garamond, Jost (SIL Open Font Licence)

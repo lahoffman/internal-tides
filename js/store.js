@@ -4,7 +4,7 @@
 // you, so use Export regularly to keep a backup.
 
 const DB_NAME = 'internal-tides';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 let dbPromise = null;
 
 function open() {
@@ -16,6 +16,7 @@ function open() {
       if (!db.objectStoreNames.contains('days')) db.createObjectStore('days', { keyPath: 'key' });
       if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'key' });
       if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv', { keyPath: 'k' });
+      if (!db.objectStoreNames.contains('audio')) db.createObjectStore('audio', { keyPath: 'id' });
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -123,6 +124,23 @@ export async function kvPrefix(prefix) {
   return tx('kv', 'readonly', (s) => reqP(s.getAll(IDBKeyRange.bound(prefix, prefix + '\uffff'))));
 }
 
+// ---------- personal soundscapes (audio files picked from this device) ----------
+// Kept out of backups: they can be large, and you still have the original file.
+export async function audioList() {
+  const all = await tx('audio', 'readonly', (s) => reqP(s.getAll()));
+  return all.map(({ id, name, type, added }) => ({ id, name, type, added }));
+}
+export async function audioGet(id) {
+  return tx('audio', 'readonly', (s) => reqP(s.get(id)));
+}
+export async function audioPut(rec) {
+  askPersist();
+  return tx('audio', 'readwrite', (s) => reqP(s.put(rec)));
+}
+export async function audioDelete(id) {
+  return tx('audio', 'readwrite', (s) => reqP(s.delete(id)));
+}
+
 // ---------- backup ----------
 const blobToDataURL = (blob) => new Promise((res, rej) => {
   const r = new FileReader();
@@ -157,7 +175,7 @@ export async function importAll(data) {
 }
 
 export async function wipeAll() {
-  for (const s of ['days', 'photos', 'kv']) await tx(s, 'readwrite', (st) => reqP(st.clear()));
+  for (const s of ['days', 'photos', 'kv', 'audio']) await tx(s, 'readwrite', (st) => reqP(st.clear()));
 }
 
 export async function storageEstimate() {

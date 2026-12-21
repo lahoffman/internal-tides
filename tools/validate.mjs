@@ -91,6 +91,30 @@ scan(L['rituals-moons'], 'moon rituals');
 scan(L['rituals-seasonal'], 'seasonal rituals');
 scan(L.practices, 'practices');
 
+// ---------- breath center: techniques and soundscapes ----------
+{
+  const { existsSync } = await import('node:fs');
+  const { preparePhases, cycleLength } = await import('../js/breath-engine.js');
+  const B = await loadJSON('content/breath/techniques.json');
+  const ids = new Set();
+  for (const t of B.techniques || []) {
+    if (!t.id || !t.name || !t.summary || !Array.isArray(t.how) || !Array.isArray(t.phases)) { err(`breath: technique ${t.id || '?'} needs id, name, summary, how and phases`); continue; }
+    if (ids.has(t.id)) err(`breath: duplicate technique id ${t.id}`);
+    ids.add(t.id);
+    for (const p of t.phases) if (!B.phaseTypes[p.type]) err(`breath: ${t.id} has unknown phase type ${p.type}`);
+    if (!(cycleLength(preparePhases(t.phases, B.phaseTypes)) >= 1)) err(`breath: ${t.id} default cycle is shorter than 1 second`);
+  }
+  for (const p of L.practices) if (p.breath && !ids.has(p.breath)) err(`Practice ${p.id} links to unknown breath technique ${p.breath}`);
+  const S = await loadJSON('audio/soundscapes.json');
+  const tids = new Set();
+  for (const tr of S.tracks || []) {
+    if (!tr.id || !tr.name || !tr.file) { err(`soundscapes: each track needs id, name and file: ${JSON.stringify(tr)}`); continue; }
+    if (tids.has(tr.id)) err(`soundscapes: duplicate id ${tr.id}`);
+    tids.add(tr.id);
+    if (!existsSync(path.join(root, 'audio', tr.file))) err(`soundscapes: audio/${tr.file} not found`);
+  }
+}
+
 // ---------- natal interpretation library ----------
 {
   const I = await loadJSON('content/library/interpretations.json');

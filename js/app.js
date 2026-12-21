@@ -9,6 +9,7 @@ import { computeChart, hasBirthData, transitsForDay, upcomingPersonal, nextSolar
 import * as store from './store.js';
 import * as T from './tracker.js';
 import { placementReading, aspectReading, chartText } from './interpret.js';
+import * as Breath from './breath.js';
 import { moonSVG, moonIcon, constellationSVG, sprigSVG, dividerSVG, natalWheelSVG, signGlyph, natureIcon } from './art.js';
 
 const DEFAULT_SETTINGS = {
@@ -18,7 +19,7 @@ const DEFAULT_SETTINGS = {
   goal: T.DEFAULT_GOAL, trackerStyle: 'shorthand', writing: true,
 };
 
-const S = { settings: { ...DEFAULT_SETTINGS }, almanac: null, chart: null, renderedToday: null };
+const S = { settings: { ...DEFAULT_SETTINGS }, almanac: null, chart: null, renderedToday: null, almanacTab: '#/almanac' };
 const $view = () => document.getElementById('view');
 
 // ---------- utilities ----------
@@ -50,7 +51,7 @@ function readFileText(file) { return new Promise((res, rej) => { const r = new F
 const ICONS = {
   today: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 0 0 15 5 7.5 0 0 1 0-15z" fill="currentColor" stroke="none" opacity=".35"/></svg>',
   almanac: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/><circle cx="12" cy="14.5" r="2.2"/></svg>',
-  week: '<svg viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h14M5 18h9"/></svg>',
+  breath: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="6.6" opacity=".6"/><circle cx="12" cy="12" r="9.6" opacity=".3"/></svg>',
   journal: '<svg viewBox="0 0 24 24"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M5 18a2 2 0 0 1 2-2h11"/><path d="M9 8h6"/></svg>',
   sky: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><path d="M12 4v16M4 12h16" opacity=".6"/></svg>',
   gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>',
@@ -84,7 +85,13 @@ function applyAppearance() {
 function shell(active) {
   const tab = (id, label, href) => `<a href="${href}" class="${active === id ? 'on' : ''}" ${active === id ? 'aria-current="page"' : ''}>${ICONS[id]}<span>${label}</span></a>`;
   document.getElementById('tabs').innerHTML = `<div class="inner">
-    ${tab('today', 'Today', '#/today')}${tab('almanac', 'Almanac', '#/almanac')}${tab('week', 'Week', '#/week')}${tab('journal', 'Journal', '#/journal')}${tab('sky', 'Sky', '#/sky')}</div>`;
+    ${tab('today', 'Today', '#/today')}${tab('almanac', 'Almanac', S.almanacTab)}${tab('breath', 'Breath', '#/breath')}${tab('journal', 'Journal', '#/journal')}${tab('sky', 'Sky', '#/sky')}</div>`;
+}
+// Month and Week share the Almanac tab; the tab remembers which one you used last.
+function almanacSwitch(which) {
+  S.almanacTab = which === 'week' ? '#/week' : '#/almanac';
+  const a = (id, label, href) => `<a href="${href}" class="${which === id ? 'on' : ''}" ${which === id ? 'aria-current="page"' : ''}>${label}</a>`;
+  return `<nav class="seg almanac-switch" aria-label="Almanac view">${a('month', 'Month', '#/almanac')}${a('week', 'Week', '#/week')}</nav>`;
 }
 function topbar(extra = '') {
   return `<header class="topbar"><a class="brand" href="#/today">Internal Tides</a><div class="right">${extra}<a class="icon-btn" href="#/settings" aria-label="Settings">${ICONS.gear}</a></div></header>`;
@@ -185,6 +192,7 @@ async function dayView(key) {
     <section class="section">
       <div class="practice-head"><p class="label">Practice · ${esc(page.practice.title)}</p><span class="tiny">${page.practice.min} min</span></div>
       <ol class="steps">${page.practice.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
+      ${page.practice.breath ? `<div class="btn-row"><a class="btn quiet" href="#/breath/${encodeURIComponent(page.practice.breath)}/${page.practice.min}">Open in Breath Center</a></div>` : ''}
     </section>
 
     ${page.affirmation ? `<section class="section"><p class="affirmation">${esc(page.affirmation)}</p></section>` : ''}
@@ -414,7 +422,7 @@ async function weekView(monday) {
       : `<input data-k="${k}" class="wk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${i === 0 ? '2000. 2 climb [5] -8-' : ''}" value="${esc(r.trackRaw ?? T.formatLine(t))}" aria-label="${WEEK_LETTERS[i]} ${k}">`;
     return `<div class="week-row ${k === tk ? 'today' : ''}"><span class="l">${WEEK_LETTERS[i]}.</span><a class="dt" href="#/day/${k}" style="text-decoration:none">${shortDate(k)}</a>${inner}</div>`;
   }).join('');
-  $view().innerHTML = `${topbar()}
+  $view().innerHTML = `${topbar()}${almanacSwitch('week')}
     <div class="week-head">
       <a class="arrow" href="#/week/${addDays(monday, -7)}" aria-label="Previous week" style="display:grid;place-items:center;text-decoration:none">‹</a>
       <div style="text-align:center"><div class="label" style="margin:0">Week of</div><h2 style="margin:0">${shortDate(monday)} – ${shortDate(days[6])}</h2>${mondayOf(tk) !== monday ? '<button class="back-today" data-go="#/week" style="font-family:var(--sans);font-size:11px;background:none;border:1px solid var(--line);color:var(--gold);border-radius:99px;padding:2px 10px;margin-top:4px">This week</button>' : ''}</div>
@@ -523,7 +531,7 @@ async function monthView(y, m) {
   const next = m === 12 ? [y + 1, 1] : [y, m + 1];
   const season = dayInfo(makeKey(y, m, 15), z).season;
   const seasonKw = S.almanac.lib.seasons.seasons[season.season].keyword;
-  $view().innerHTML = `${topbar()}
+  $view().innerHTML = `${topbar()}${almanacSwitch('month')}
     <div class="datenav" style="margin-bottom:6px">
       <a class="arrow" href="#/almanac/${prev[0]}-${String(prev[1]).padStart(2, '0')}" aria-label="Previous month" style="display:grid;place-items:center;text-decoration:none">‹</a>
       <div class="date"><div class="dow">The calendar · ${esc(tzAbbrev(new Date(), z))}</div></div>
@@ -823,12 +831,13 @@ async function route() {
   const h = location.hash.replace(/^#\/?/, '');
   const [p0, p1, p2] = h.split('/');
   window.scrollTo(0, 0);
+  Breath.leave(); // never leave a breath session or preview playing on another page
   try {
     if (!p0 || p0 === 'today') { shell('today'); S.renderedToday = today(); return await dayView(today()); }
     if (p0 === 'day' && /^\d{4}-\d\d-\d\d$/.test(p1)) { shell('today'); return await dayView(p1); }
-    if (p0 === 'week') { shell('week'); return await weekView(p1 && /^\d{4}-\d\d-\d\d$/.test(p1) ? mondayOf(p1) : mondayOf(today())); }
+    if (p0 === 'week') { S.almanacTab = '#/week'; shell('almanac'); return await weekView(p1 && /^\d{4}-\d\d-\d\d$/.test(p1) ? mondayOf(p1) : mondayOf(today())); }
     if (p0 === 'almanac') {
-      shell('almanac');
+      S.almanacTab = '#/almanac'; shell('almanac');
       const [yy, mm] = (p1 || today().slice(0, 7)).split('-').map(Number);
       return await monthView(yy, mm);
     }
@@ -836,6 +845,7 @@ async function route() {
     if (p0 === 'annual') { shell('journal'); return await annualView(+p1, p2); }
     if (p0 === 'year') { shell('journal'); return await yearView(+p1 || parseKey(today()).y); }
     if (p0 === 'sky') { shell('sky'); return skyView(); }
+    if (p0 === 'breath') { shell('breath'); return await Breath.view($view(), { topbar: topbar(), technique: p1, minutes: p2 }); }
     if (p0 === 'settings') { shell(''); return settingsView(); }
     location.hash = '#/today';
   } catch (e) {

@@ -1,0 +1,119 @@
+{
+  "about": "Breathing techniques for the Breath Center. Each technique is an ordered list of phases; the same timer runs all of them. Phase types: in (inhale, the orb grows), in2 (continue inhaling), out (exhale, the orb shrinks), out2 (continue exhaling), hold (orb stays still), rest (orb stays still), custom (your own label; choose how the orb moves). Durations are in seconds; a phase of 0 seconds is skipped. To add a technique, add an entry here: no code changes needed.",
+  "phaseTypes": {
+    "in": {"label": "Inhale", "motion": "in"},
+    "in2": {"label": "Continue inhaling", "motion": "in"},
+    "out": {"label": "Exhale", "motion": "out"},
+    "out2": {"label": "Continue exhaling", "motion": "out"},
+    "hold": {"label": "Hold", "motion": "still"},
+    "rest": {"label": "Rest", "motion": "still"},
+    "custom": {"label": "Custom", "motion": "still"}
+  },
+  "techniques": [
+    {
+      "id": "box",
+      "name": "Box breathing",
+      "summary": "A steady, four-part rhythm that invites attention and grounding.",
+      "how": [
+        "Breathe in through the nose, pause, breathe out, pause: four sides of a square.",
+        "Each click marks a new side. Change what you are doing at the click, and keep it easy until the next one.",
+        "The holds are soft pauses, not clenched ones. Shorten them or set them to 0 if they feel effortful."
+      ],
+      "phases": [
+        {"type": "in", "dur": 4},
+        {"type": "hold", "dur": 4},
+        {"type": "out", "dur": 4},
+        {"type": "hold", "dur": 4}
+      ]
+    },
+    {
+      "id": "three-part",
+      "name": "Three-part breath",
+      "summary": "One slow inhale that fills the belly, then the ribs, then the upper chest, followed by a relaxed exhale.",
+      "how": [
+        "The three inhale stages are one continuous breath, not three separate breaths. Keep the air moving in.",
+        "At the first click, let the belly soften and fill. At the next, feel the ribs widen. At the third, let the breath rise gently into the upper chest.",
+        "At the last click, let it all go in one easy exhale. Nothing needs to be full to the brim."
+      ],
+      "phases": [
+        {"type": "in", "label": "Inhale into belly", "dur": 2},
+        {"type": "in2", "label": "Into ribs", "dur": 2},
+        {"type": "in2", "label": "Into chest", "dur": 2},
+        {"type": "out", "dur": 6}
+      ]
+    },
+    {
+      "id": "sigh",
+      "name": "Physiological sigh",
+      "summary": "A comfortable inhale, a small second sip of air on top, and a long, relaxed exhale.",
+      "how": [
+        "Breathe in through the nose comfortably. At the click, take a small extra sip of air on top, without straining.",
+        "At the next click, let the breath out slowly, like a long sigh.",
+        "Short sessions are plenty. Take ordinary breaths in between whenever you like; this is never about filling the lungs as much as possible."
+      ],
+      "phases": [
+        {"type": "in", "dur": 2},
+        {"type": "in2", "label": "Second inhale", "dur": 1},
+        {"type": "out", "dur": 6}
+      ]
+    },
+    {
+      "id": "circular",
+      "name": "Circular breath",
+      "summary": "A gentle, continuous rhythm with no deliberate pause between breathing in and breathing out.",
+      "how": [
+        "Let the inhale turn into the exhale, and the exhale into the inhale, like a wheel turning slowly.",
+        "Each click marks the turn. Keep the breath soft and quiet, through the nose if that is comfortable.",
+        "This is an unhurried practice, not fast or forceful breathing. If you feel lightheaded, slow down or breathe normally."
+      ],
+      "phases": [
+        {"type": "in", "dur": 5},
+        {"type": "out", "dur": 5}
+      ]
+    },
+    {
+      "id": "extended",
+      "name": "Extended exhale",
+      "summary": "A simple rhythm where the exhale is a little longer than the inhale.",
+      "how": [
+        "Breathe in comfortably at the first click.",
+        "At the next click, breathe out slowly, as if fogging a cold window, until the next click arrives.",
+        "If the exhale feels too long, shorten it. Comfort matters more than the numbers."
+      ],
+      "phases": [
+        {"type": "in", "dur": 4},
+        {"type": "out", "dur": 6}
+      ]
+    },
+    {
+      "id": "vase",
+      "name": "Gentle vase-inspired breath",
+      "summary": "A gentle belly breath inspired by vase breathing, without muscular locks or long retention.",
+      "how": [
+        "Breathe in slowly and let the lower belly round outward, like a vase filling from the bottom.",
+        "If you like, add a short, comfortable pause at the top. It starts at 0 seconds and is skipped until you add time.",
+        "Let the breath out slowly. This is a simple, softened practice and not a complete teaching of traditional Tibetan vase breathing."
+      ],
+      "phases": [
+        {"type": "in", "label": "Inhale into the belly", "dur": 4},
+        {"type": "hold", "label": "Comfortable pause", "dur": 0},
+        {"type": "out", "dur": 6}
+      ]
+    },
+    {
+      "id": "custom",
+      "name": "Custom breath",
+      "summary": "Build your own pattern from inhales, exhales, holds and rests.",
+      "how": [
+        "Add, remove and reorder phases below, and give each one the time that feels right today.",
+        "A click marks the start of every phase. Phases set to 0 seconds are skipped.",
+        "Keep everything comfortable. Holds and rests are optional."
+      ],
+      "custom": true,
+      "phases": [
+        {"type": "in", "dur": 4},
+        {"type": "out", "dur": 6}
+      ]
+    }
+  ]
+}

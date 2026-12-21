@@ -1,0 +1,4 @@
+{
+  "about": "Soundscapes for the Breath Center. Put an audio file (mp3 or m4a) in this audio/ folder and add an entry below: id (short, unique, no spaces), name (shown in the app), file (the file name in this folder), and optional credit. Everything in this folder is public on GitHub Pages, so only add music you made or are licensed to share. Personal or purchased tracks go in through 'Add a track from this phone' in the app instead; they stay on your device.",
+  "tracks": []
+}
