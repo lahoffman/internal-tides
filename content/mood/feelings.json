@@ -1,0 +1,14 @@
+{
+  "about": "Feelings for the Mood section of the day's ledger. A simple reflective vocabulary, not a clinical or complete classification of emotions. Edit freely: each family has an id (short, unique, never change it once used, since saved days refer to it), a name, a color, and feelings. Feeling ids must be unique across the whole file. 'others' are offered outside the wheel.",
+  "families": [
+    {"id": "joy", "name": "Joy", "color": "#C9A25A", "feelings": ["Playful", "Delighted", "Excited", "Hopeful", "Inspired"]},
+    {"id": "peace", "name": "Peace", "color": "#8FA58E", "feelings": ["Calm", "Grounded", "Content", "Safe", "Relieved"]},
+    {"id": "love", "name": "Love", "color": "#C08C8E", "feelings": ["Connected", "Affectionate", "Grateful", "Tender", "Compassionate"]},
+    {"id": "sadness", "name": "Sadness", "color": "#7F93AE", "feelings": ["Lonely", "Disappointed", "Grieving", "Discouraged", "Melancholy"]},
+    {"id": "fear", "name": "Fear", "color": "#9C93B8", "feelings": ["Anxious", "Uncertain", "Overwhelmed", "Insecure", "Vulnerable"]},
+    {"id": "anger", "name": "Anger", "color": "#B87457", "feelings": ["Frustrated", "Irritated", "Resentful", "Hurt", "Indignant"]},
+    {"id": "shame", "name": "Shame", "color": "#A6849A", "feelings": ["Embarrassed", "Guilty", "Inadequate", "Self-conscious", "Exposed"]},
+    {"id": "disconnection", "name": "Disconnection", "color": "#9A958C", "feelings": ["Numb", "Detached", "Bored", "Indifferent", "Empty"]}
+  ],
+  "others": ["Neutral", "Mixed", "Unsure"]
+}

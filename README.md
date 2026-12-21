@@ -15,7 +15,7 @@ It is a static Progressive Web App: plain HTML, CSS and JavaScript, no build ste
 
 ## Using it
 
-- **Today**: the daily page. The log row at the top accepts your notes-app shorthand: `2000. 2 climb [5] -8-` means 2,000 calories, 2 hours climbing, 5 miles walked, 8 hours worked. Several trainings: `2 climb, 1 yoga`. Any part can be left out. Prefer boxes? Settings → The tracker → Boxes.
+- **Today**: the daily page. The log row at the top accepts your notes-app shorthand: `2000. 2 climb [5] -8-` means 2,000 calories, 2 hours climbing, 5 miles walked, 8 hours worked. Several trainings: `2 climb, 1 yoga`. Any part can be left out. Prefer boxes? Settings → The tracker → Boxes. Below it, **Mood** opens a small feelings wheel (choose any number of feelings, or none, plus an optional line about what is present), and **Gratitude** holds up to three short notes. Both are saved with the day, show up in Almanac → Week and the Journal, and are part of the backup. The feelings live in `content/mood/feelings.json` if you want to change or add any.
 - **Almanac → Week** (the Month | Week switch at the top of Almanac; the tab remembers which you used last): Monday to Sunday in your format (M T W R F S S), the sums, and calories against the weekly goal (14,000 by default, change it in Settings). "Copy week as text" gives you the summary line for your notes.
 - **Almanac → Month**: month calendar with moon phases, quarters, eclipses, festivals, your birthday, and dots for bleeding, photos and writing.
 - **Journal**: export/import, the year flow, lunar-cycle intentions and any days with something saved.
@@ -104,6 +104,7 @@ index.html, manifest.webmanifest, sw.js   the app shell and offline support
 css/style.css                             all styles (dark and parchment themes)
 js/app.js                                 screens and routing
 js/breath.js, js/breath-engine.js         Breath Center page, and its timer and sounds
+js/mood.js                                mood (feelings wheel) and gratitude in the day's ledger
 js/astro.js                               sky calculations
 js/natal.js                               natal chart and transits
 js/content.js                             daily page composer

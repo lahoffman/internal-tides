@@ -115,6 +115,20 @@ scan(L.practices, 'practices');
   }
 }
 
+// ---------- mood: feelings wheel ----------
+{
+  const { slug } = await import('../js/mood.js');
+  const M = await loadJSON('content/mood/feelings.json');
+  const seen = new Set();
+  const add = (id, where) => { if (!id) err(`feelings: empty id in ${where}`); else if (seen.has(id)) err(`feelings: "${id}" appears twice (${where}); every family and feeling needs its own name`); seen.add(id); };
+  for (const f of M.families || []) {
+    if (!f.id || !f.name || !f.color || !Array.isArray(f.feelings)) { err(`feelings: family ${f.id || '?'} needs id, name, color and feelings`); continue; }
+    add(f.id, f.name);
+    for (const n of f.feelings) add(slug(n), f.name);
+  }
+  for (const n of M.others || []) add(slug(n), 'others');
+}
+
 // ---------- natal interpretation library ----------
 {
   const I = await loadJSON('content/library/interpretations.json');

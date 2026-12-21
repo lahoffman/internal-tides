@@ -10,6 +10,7 @@ import * as store from './store.js';
 import * as T from './tracker.js';
 import { placementReading, aspectReading, chartText } from './interpret.js';
 import * as Breath from './breath.js';
+import * as Mood from './mood.js';
 import { moonSVG, moonIcon, constellationSVG, sprigSVG, dividerSVG, natalWheelSVG, signGlyph, natureIcon } from './art.js';
 
 const DEFAULT_SETTINGS = {
@@ -19,7 +20,7 @@ const DEFAULT_SETTINGS = {
   goal: T.DEFAULT_GOAL, trackerStyle: 'shorthand', writing: true,
 };
 
-const S = { settings: { ...DEFAULT_SETTINGS }, almanac: null, chart: null, renderedToday: null, almanacTab: '#/almanac' };
+const S = { settings: { ...DEFAULT_SETTINGS }, almanac: null, chart: null, renderedToday: null, almanacTab: '#/almanac', feelings: null };
 const $view = () => document.getElementById('view');
 
 // ---------- utilities ----------
@@ -310,6 +311,7 @@ function renderLog(key, rec, photo, cycleDay) {
       <label class="chip file-btn">${photo ? 'Change photo' : 'Add a photo'}<input type="file" id="photo-in" accept="image/*"></label>
     </div>
     ${photo ? `<div class="photo"><img id="photo-img" alt="Photo for ${esc(longDate(key))}"><div class="btn-row"><button class="chip" id="photo-rm">Remove photo</button></div></div>` : ''}
+    ${S.feelings ? Mood.ledgerHTML(rec, key === today()) : ''}
   </section>`;
 }
 
@@ -380,6 +382,7 @@ function wireDay(key, page, annualKey) {
   });
   const img = v.querySelector('#photo-img');
   if (img) store.getPhoto(key).then((p) => { if (p) img.src = URL.createObjectURL(p.blob); });
+  wireMood(key);
   // writing
   const j = v.querySelector('#journal');
   if (j) j.addEventListener('input', debounce(() => store.patchDay(key, { journal: j.value.trim() ? j.value : undefined })));
@@ -388,6 +391,43 @@ function wireDay(key, page, annualKey) {
   if (li && page.sky.lunation) li.addEventListener('input', debounce(() => store.kvSet(`lunar:${page.sky.lunation}`, li.value)));
   // annual answers
   v.querySelectorAll('.annual').forEach((box) => wireAnnual(box));
+}
+
+// mood (bottom sheet) and gratitude (three small fields), redrawn in place
+function wireMood(key) {
+  const v = $view();
+  const rows = v.querySelector('.m-rows');
+  if (!rows) return;
+  const redraw = async (openGrat = false) => {
+    const rec = await store.getDay(key);
+    const el = v.querySelector('.m-rows');
+    el.outerHTML = Mood.ledgerHTML(rec, key === today());
+    if (openGrat) v.querySelector('.m-grat').open = true;
+    wireMood(key);
+  };
+  rows.querySelector('#mood-open').addEventListener('click', async () => {
+    const rec = await store.getDay(key);
+    Mood.openMoodSheet(rec, {
+      isToday: key === today(),
+      onSave: async ({ moods, moodNote }) => {
+        await store.patchDay(key, { moods: moods.length ? moods : undefined, moodNote: moodNote || undefined });
+        await redraw();
+      },
+    });
+  });
+  const det = rows.querySelector('.m-grat');
+  const ins = [...rows.querySelectorAll('.m-gin')];
+  const save = debounce(async () => {
+    const g = ins.map((t) => t.value.trim());
+    await store.patchDay(key, { gratitude: g.some(Boolean) ? g : undefined });
+  }, 400);
+  ins.forEach((t) => t.addEventListener('input', () => { Mood.autoGrow(t); save(); }));
+  det.addEventListener('toggle', async () => {
+    if (det.open) { ins.forEach(Mood.autoGrow); return; }
+    const g = ins.map((t) => t.value.trim());
+    await store.patchDay(key, { gratitude: g.some(Boolean) ? g : undefined });
+    redraw();
+  });
 }
 
 function wireAnnual(box) {
@@ -401,6 +441,20 @@ function wireAnnual(box) {
 }
 
 // ---------- week ----------
+// A quiet look back at the week: how it felt and what was appreciated. No scores.
+function weekFeelings(days, byKey) {
+  const rows = days.map((k, i) => {
+    const r = byKey[k] || {};
+    const ids = Mood.normalize(r.moods);
+    const g = Mood.gratitudeList(r.gratitude);
+    if (!ids.length && !r.moodNote && !g.length) return '';
+    return `<a class="wf-row" href="#/day/${k}"><span class="l">${WEEK_LETTERS[i]}.</span><span>
+      ${ids.length ? `<span class="m-tags">${Mood.tagsHTML(ids)}</span>` : ''}${r.moodNote ? `<span class="m-note">${esc(r.moodNote)}</span>` : ''}
+      ${g.length ? `<span class="m-glist">${g.map((x) => `<span>${esc(x)}</span>`).join('')}</span>` : ''}</span></a>`;
+  }).join('');
+  return rows && S.feelings ? `<section class="week-feel"><p class="label">How the week felt</p>${rows}</section>` : '';
+}
+
 async function weekView(monday) {
   const days = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
   const recs = await store.daysBetween(days[0], days[6]);
@@ -431,6 +485,7 @@ async function weekView(monday) {
     <p class="tiny" style="text-align:center">${style === 'fields' ? 'cals · training · miles walked · hours worked' : 'cals. hrs + type [miles walked] -hrs worked-'}</p>
     <div id="rows">${rows}</div>
     <div class="summary" id="summary"></div>
+    ${weekFeelings(days, byKey)}
     <div class="btn-row"><button class="btn" id="copy">Copy week as text</button><a class="btn quiet" href="#/settings">Goal: ${T.fmtCal(goal)}</a></div>
     <p class="tiny" style="margin-top:14px">Stored only on this device. Weeks start on Monday.</p>`;
   const v = $view();
@@ -549,7 +604,7 @@ async function monthView(y, m) {
 async function journalView() {
   const all = (await store.allDays()).sort((a, b) => (a.key < b.key ? 1 : -1));
   const photos = new Set(await store.photoKeys());
-  const entries = all.filter((r) => r.journal || photos.has(r.key));
+  const entries = all.filter((r) => r.journal || photos.has(r.key) || (r.moods && r.moods.length) || r.moodNote || Mood.gratitudeList(r.gratitude).length);
   for (const k of photos) if (!entries.find((e) => e.key === k)) entries.push({ key: k });
   entries.sort((a, b) => (a.key < b.key ? 1 : -1));
   const lunar = (await store.kvPrefix('lunar:')).filter((x) => x.v).sort((a, b) => (a.k < b.k ? 1 : -1));
@@ -573,8 +628,8 @@ async function journalView() {
     </section>
 
     <section class="section">
-      <p class="label">Days with words or photos</p>
-      ${entries.length ? entries.map((e) => `<a class="entry" href="#/day/${e.key}">${photos.has(e.key) ? `<img class="thumb" data-photo="${e.key}" alt="">` : `<span class="thumb empty">${moonIcon(phaseForDay(e.key, tz()).angle, 34)}</span>`}<span><span class="tiny">${esc(longDate(e.key))}</span><br>${esc((e.journal || '').slice(0, 140))}${(e.journal || '').length > 140 ? '…' : ''}</span></a>`).join('') : '<p class="muted small">Nothing here yet, which is perfectly fine.</p>'}
+      <p class="label">Days with words, feelings or photos</p>
+      ${entries.length ? entries.map((e) => `<a class="entry" href="#/day/${e.key}">${photos.has(e.key) ? `<img class="thumb" data-photo="${e.key}" alt="">` : `<span class="thumb empty">${moonIcon(phaseForDay(e.key, tz()).angle, 34)}</span>`}<span><span class="tiny">${esc(longDate(e.key))}</span><br>${esc((e.journal || '').slice(0, 140))}${(e.journal || '').length > 140 ? '…' : ''}${S.feelings && ((e.moods && e.moods.length) || e.moodNote) ? `<span class="m-tags j-mood">${Mood.tagsHTML(e.moods)}${e.moodNote ? `<span class="m-note">${esc(e.moodNote)}</span>` : ''}</span>` : ''}${Mood.gratitudeList(e.gratitude).length ? `<span class="j-grat">Grateful for ${esc(Mood.gratitudeList(e.gratitude).join('; '))}</span>` : ''}</span></a>`).join('') : '<p class="muted small">Nothing here yet, which is perfectly fine.</p>'}
     </section>`;
   const v = $view();
   v.querySelectorAll('img[data-photo]').forEach(async (img) => { const p = await store.getPhoto(img.dataset.photo); if (p) img.src = URL.createObjectURL(p.blob); });
@@ -858,6 +913,7 @@ async function boot() {
   await loadSettings();
   const localYears = (await store.kvPrefix('year:')).map((r) => r.v);
   S.almanac = await new Almanac((url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); })).init(localYears);
+  S.feelings = await Mood.loadFeelings().catch((e) => { console.warn(e); return null; });
   window.addEventListener('hashchange', route);
   // If the app stays open past midnight, or reopens on a new day, show the new day.
   document.addEventListener('visibilitychange', () => {
