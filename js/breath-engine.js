@@ -59,7 +59,18 @@ export function planSession(phases, seconds, mode = 'finish') {
       if (t < total - 1e-6) cues.push({ t, accent: i === 0, phase: i });
     });
   }
-  return { phases, cycle, total, starts, seg, cues, requested: seconds, mode };
+  // Optional one-second pulses, counted from the start of each phase. None lands
+  // on (or just before) a phase change: the transition cue takes that moment.
+  const pulses = [];
+  for (let c = 0; c * cycle < total - 1e-6; c++) {
+    phases.forEach((p, i) => {
+      for (let k = 1; k < p.dur - 0.25; k++) {
+        const t = c * cycle + starts[i] + k;
+        if (t < total - 0.25) pulses.push(t);
+      }
+    });
+  }
+  return { phases, cycle, total, starts, seg, cues, pulses, requested: seconds, mode };
 }
 
 const ease = (x) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, x)));
@@ -93,7 +104,7 @@ export const CUE_STYLES = [
 let ctx = null;
 let noise = null;
 let musicEl = null, musicNode = null, musicGain = null;
-let cueGain = null, cueBus = null;
+let cueGain = null, cueBus = null, pulseGain = null;
 let hum = null;
 
 // Must be called from a tap (iOS only allows audio to start from one).
@@ -103,6 +114,7 @@ export function unlock() {
     const AC = window.AudioContext || window.webkitAudioContext;
     ctx = new AC({ latencyHint: 'interactive' });
     cueGain = ctx.createGain(); cueGain.connect(ctx.destination);
+    pulseGain = ctx.createGain(); pulseGain.gain.value = 0.16;
     musicGain = ctx.createGain(); musicGain.gain.value = 0; musicGain.connect(ctx.destination);
     musicEl = new Audio();
     musicEl.loop = true; musicEl.preload = 'auto'; musicEl.setAttribute('playsinline', '');
@@ -122,11 +134,23 @@ export const audioContext = () => ctx;
 function newCueBus() {
   if (cueBus) try { cueBus.disconnect(); } catch { /* ignore */ }
   cueBus = ctx.createGain(); cueBus.connect(cueGain);
+  // pulses share the cue bus (so stopping a session silences both) but have their own level
+  try { pulseGain.disconnect(); } catch { /* first time */ }
+  pulseGain.connect(cueBus);
 }
 // Silence every cue already scheduled.
 export function cancelCues() { if (ctx) newCueBus(); }
 
 export function setCueVolume(v) { if (cueGain) cueGain.gain.setTargetAtTime(0.9 * v * v, ctx.currentTime, 0.02); }
+// Pulse level is relative to the cue volume, so the pulse always stays softer than the cue.
+export function setPulseVolume(v) { if (pulseGain) pulseGain.gain.setTargetAtTime(0.32 * v * v, ctx.currentTime, 0.02); }
+
+// The one-second pulse: a short, low, muted tick, quieter and duller than any cue.
+export function pulse(t) {
+  if (!ctx) return;
+  tone(t, 440, 0.5, 0.002, 0.045, 'sine', pulseGain);
+  tick(t, 900, 0.9, 0.25, 0.012, pulseGain);
+}
 
 function env(g, t, peak, attack, decay) {
   g.gain.setValueAtTime(0, t);
@@ -250,8 +274,8 @@ function startHum() {
 export class Session {
   constructor(plan, opts) {
     this.plan = plan;
-    this.o = opts; // { cueStyle, accent, closing, onFrame, onEnd, onAutoPause }
-    this.next = 0; this.endScheduled = false; this.ended = false; this.paused = false;
+    this.o = opts; // { cueStyle, accent, closing, pulse, onFrame, onEnd, onAutoPause }
+    this.next = 0; this.nextPulse = 0; this.endScheduled = false; this.ended = false; this.paused = false;
   }
   start() {
     unlock();
@@ -281,6 +305,10 @@ export class Session {
     while (this.next < cues.length && cues[this.next].t < horizon) {
       const c = cues[this.next++];
       cue(this.o.cueStyle, this.t0 + c.t, this.o.accent && c.accent);
+    }
+    if (this.o.pulse) {
+      const ps = this.plan.pulses;
+      while (this.nextPulse < ps.length && ps[this.nextPulse] < horizon) pulse(this.t0 + ps[this.nextPulse++]);
     }
     if (!this.endScheduled && this.plan.total < horizon) {
       this.endScheduled = true;

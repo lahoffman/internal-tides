@@ -5,12 +5,15 @@ import {
 } from './dates.js';
 import { dayInfo, yearEvents, festivalsFor, phaseForDay, SIGNS, fmtDeg, longitude, signOf } from './astro.js';
 import { Almanac, scaffoldYear } from './content.js';
-import { computeChart, hasBirthData, transitsForDay, upcomingPersonal, nextSolarReturn, POINT_MEANINGS } from './natal.js';
+import { computeChart, hasBirthData, transitsForDay, transitWindow, upcomingPersonal, nextSolarReturn, POINT_MEANINGS, ASPECTS } from './natal.js';
 import * as store from './store.js';
 import * as T from './tracker.js';
 import { placementReading, aspectReading, chartText } from './interpret.js';
 import * as Breath from './breath.js';
 import * as Mood from './mood.js';
+import * as Tr from './trends.js';
+import * as Goals from './goals.js';
+import { anatomy, lookUp, LONGER_SHOWN } from './anatomy.js';
 import { moonSVG, moonIcon, constellationSVG, sprigSVG, dividerSVG, natalWheelSVG, signGlyph, natureIcon } from './art.js';
 
 const DEFAULT_SETTINGS = {
@@ -104,7 +107,14 @@ async function dayView(key) {
   const isToday = key === today();
   const transits = S.chart ? transitsForDay(S.chart, key, z) : [];
   const page = S.almanac.page(key, { tz: z, settings: S.settings, chart: S.chart, transits });
+  // Keep the day's quote once it has been shown, even if the library changes later.
+  if (page.quote && page.quote.id && key <= today()) {
+    const pinned = await store.kvGet(`quote:${key}`, null);
+    const q = pinned && S.almanac.lib.quotes.find((x) => x.id === pinned);
+    if (q) page.quote = q; else store.kvSet(`quote:${key}`, page.quote.id);
+  }
   const d = page.sky;
+  const I = await loadInterp();
   const rec = await store.getDay(key);
   const photo = await store.getPhoto(key);
   const lunarIntention = d.lunation ? await store.kvGet(`lunar:${d.lunation}`, '') : '';
@@ -121,9 +131,11 @@ async function dayView(key) {
     return `${what} in ${days} day${days === 1 ? '' : 's'} · ${shortDate(nm.key)}, ${timeIn(nm.date, z)}`;
   })() : '';
   const moonSignName = page.moonSign;
+  // Both positions are taken at local noon, so the note speaks of today rather than tonight.
   const constNote = d.moon.constellation && d.moon.constellation !== moonSignName
-    ? `In the tropical zodiac the Moon is in ${moonSignName}; against the actual stars tonight it sits in front of ${d.moon.constellation}.`
-    : `The Moon is in ${moonSignName}, and tonight it also sits in front of the stars of ${moonSignName}.`;
+    ? `In the tropical zodiac the Moon is in ${moonSignName}; against the actual stars today it sits in front of ${d.moon.constellation}.`
+    : `The Moon is in ${moonSignName}, and today it also sits in front of the stars of ${moonSignName}.`;
+  const moonChangeTxt = moonChangeText(d, moonSignName, z);
   const showYearTurn = parseKey(key).m === 12 && parseKey(key).d >= 15;
 
   const html = `
@@ -144,7 +156,7 @@ async function dayView(key) {
       <div class="eyebrow">${esc(page.eyebrow)}</div>
       <dl style="margin-top:8px">
         <dt>Phase</dt><dd>${esc(d.phase.name)} · ${Math.round(d.moon.illum * 100)}% lit, ${d.moon.waxing ? 'waxing' : 'waning'}</dd>
-        <dt>Moon</dt><dd><span class="glyph">${signGlyph(moonSignName)}</span> ${esc(moonSignName)}${d.principal ? '' : ` · ${fmtDeg(d.moon.lon, false)}`}</dd>
+        <dt>Moon</dt><dd><span class="glyph">${signGlyph(moonSignName)}</span> ${esc(moonSignName)}${d.principal ? '' : ` · ${fmtDeg(d.moon.lon, false)}`}${moonChangeTxt ? `<span class="moon-change">${esc(moonChangeTxt)}</span>` : ''}</dd>
         <dt>Sun</dt><dd><span class="glyph">${d.sunSign.glyph}</span> ${esc(d.sunSign.name)} season</dd>
         <dt>Season</dt><dd>${esc(cap(d.season.label))}</dd>
       </dl>
@@ -165,6 +177,7 @@ async function dayView(key) {
     <h1 class="title">${splitTitle(page.title)}</h1>
     ${page.subtitle ? `<p class="subtitle">${esc(page.subtitle)}</p>` : ''}
     <p class="paragraph">${esc(page.paragraph)}</p>
+    ${renderAnatomy(anatomy(page, { tz: z, chart: S.chart }), page, I, z)}
 
     ${page.rituals.map(renderRitual).join('')}
     ${page.annual ? renderAnnual(page.annual, annualKey, annualAns) : ''}
@@ -173,8 +186,9 @@ async function dayView(key) {
 
     <section class="section quote">
       <p class="label">Today's reflection</p>
-      <blockquote>${esc(page.quote.text)}</blockquote>
-      <cite>${page.quote.status === 'original' ? 'An original reflection' : `${esc(page.quote.by)} · ${esc(page.quote.source)}`}</cite>
+      <blockquote>${esc(page.quote.text).split(' / ').join('<br>')}</blockquote>
+      <cite>${page.quote.kind === 'reflection' || page.quote.status === 'original' ? 'A reflection written for Internal Tides' : `${esc(page.quote.by)}${page.quote.source ? ` · ${page.quote.url && /^https:\/\//.test(page.quote.url) ? `<a href="${esc(page.quote.url)}" target="_blank" rel="noopener noreferrer">${esc(page.quote.source)}</a>` : esc(page.quote.source)}` : ''}`}</cite>
+      ${page.quote.ref && page.quote.kind === 'quotation' ? `<p class="tiny quote-ref">${esc(page.quote.ref.replace(/\s*Slash(es)? marks? (a )?line breaks?\.?/i, ''))}</p>` : ''}
     </section>
 
     <section class="section">
@@ -223,6 +237,85 @@ async function dayView(key) {
   `;
   $view().innerHTML = html;
   wireDay(key, page, annualKey);
+}
+
+// ---------- Anatomy of Today ----------
+async function loadInterp() {
+  if (S.interp) return S.interp;
+  try { S.interp = await (await fetch('content/library/interpretations.json')).json(); } catch { return null; }
+  return S.interp;
+}
+
+/** "until 1:12 pm, then Leo" when the Moon changes sign during the day. */
+function moonChangeText(d, shownSign, z) {
+  const c = d.moonChange;
+  if (!c) return '';
+  return c.to === shownSign ? `since ${timeIn(c.date, z)}, after ${c.from}` : `until ${timeIn(c.date, z)}, then ${c.to}`;
+}
+
+const ordinalN = (n) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`;
+
+function anatomyFact(it, page, z) {
+  const d = page.sky;
+  switch (it.id) {
+    case 'phase': return `${it.phaseName} · ${Math.round(it.illum * 100)}% lit, ${it.waxing ? 'waxing' : 'waning'}${it.exact ? ` · exact at ${timeIn(it.exact, z)}${it.overnight ? ', in the night before this morning' : ''}` : ''}`;
+    case 'moon-sign': {
+      const at = d.principal ? `at the ${d.phase.name.toLowerCase()}` : 'at noon';
+      return `${it.sign} ${at}${it.change ? ` · ${moonChangeText(d, it.sign, z)}` : ''}`;
+    }
+    case 'moon-house': {
+      const c = it.change;
+      const tail = c ? (c.to === it.house ? ` · since ${timeIn(c.date, z)}, after the ${ordinalN(c.from)}` : ` · until ${timeIn(c.date, z)}, then the ${ordinalN(c.to)}`) : '';
+      return `${ordinalN(it.house)} house (whole-sign)${tail}`;
+    }
+    case 'season': return `${cap(it.seasonLabel)}${it.blend.length ? ` · near the edge of ${it.blend.join(' and ')}, so the season sentence can come from either` : ''}`;
+    case 'sun-sign': return `${it.sign}`;
+    case 'lunar-cycle': return `Day ${it.day} of the cycle that began ${shortDate(it.began)} with the new moon in ${it.newMoonSign}`;
+    case 'next-turning': {
+      const when = (x) => (x.days === 0 ? `today, ${timeIn(x.date, z)}` : `${shortDate(x.key)} (${x.days} day${x.days === 1 ? '' : 's'})`);
+      return [
+        it.season && [it.season.days, `${it.season.name}: ${when(it.season)}`],
+        it.eclipse && [it.eclipse.days, `${cap(it.eclipse.kind)} ${it.eclipse.type} eclipse in ${it.eclipse.sign}: ${when(it.eclipse)}`],
+      ].filter(Boolean).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join(' · ');
+    }
+    default: return '';
+  }
+}
+
+function windowText(w) {
+  if (!w) return '';
+  const span = `${shortDate(w.start)} to ${shortDate(w.end)}`;
+  return `Within 1° ${span} · ${w.exact ? 'exact' : 'closest'} ${shortDate(w.closest)}${w.exact ? '' : ` (${w.closestOrb.toFixed(1)}°)`}`;
+}
+
+function renderAnatomy(A, page, I, z) {
+  const L = S.almanac.lib;
+  const means = (it) => it.meanings.map((r) => lookUp(r, I, L)).filter(Boolean)
+    .map((m) => `<span class="m"><b>${esc(m.name)}</b> ${esc(m.words)}</span>`).join('');
+  const badge = (it) => it.usedInReading
+    ? `<span class="an-tag in">in today's reading</span>`
+    : '<span class="an-tag">also in the sky</span>';
+  const row = (it, fact) => `<li class="an-item">
+      <div class="an-head"><span class="an-label">${esc(it.label)}</span>${badge(it)}</div>
+      <div class="an-fact">${esc(fact)}</div>
+      ${it.usedFor.length ? `<div class="tiny an-used">Used for: ${esc(it.usedFor.join(', '))}</div>` : ''}
+      ${it.meanings.length ? `<div class="an-mean">${means(it)}</div>` : ''}
+    </li>`;
+  const group = (title, items) => items.length ? `<p class="label an-group">${title}</p><ul class="an-list">${items.join('')}</ul>` : '';
+  const longer = A.longer.map((it) => row(it, `orb ${it.orb.toFixed(2)}° today · ${windowText(it.window)}`));
+  const longerHTML = !S.chart ? '' : longer.length
+    ? group('Longer currents · your chart', longer.slice(0, LONGER_SHOWN))
+      + (longer.length > LONGER_SHOWN ? `<details class="more an-rest"><summary>${longer.length - LONGER_SHOWN} more</summary><ul class="an-list">${longer.slice(LONGER_SHOWN).join('')}</ul></details>` : '')
+    : '<p class="label an-group">Longer currents · your chart</p><p class="tiny">No slow planet is within 1° of a point in your chart today.</p>';
+  return `<details class="anatomy">
+    <summary>Anatomy of today</summary>
+    <div class="an-body">
+      <p class="tiny">What was calculated for this day, and which parts shaped the words above. The sky is calculated on this device; the meanings are keywords from the app's own symbolic library, offered for reflection, not prediction.${page.source === 'curated' && page.uses && !page.uses.phaseLine ? ' Today\'s paragraph was written by hand for this date.' : ''}</p>
+      ${group('Daily', A.daily.map((it) => row(it, anatomyFact(it, page, z))))}
+      ${group('Seasonal', A.seasonal.map((it) => row(it, anatomyFact(it, page, z))))}
+      ${longerHTML}
+    </div>
+  </details>`;
 }
 
 function renderPrompt(p) {
@@ -282,26 +375,13 @@ function renderAnnual(a, storeKey, answers, heading) {
   </div>`;
 }
 
+// The day's ledger on Today: reflective only. Calories, training, miles and
+// work hours are logged on Almanac → Week.
 function renderLog(key, rec, photo, cycleDay) {
-  const t = rec.track || null;
-  const letter = WEEK_LETTERS[(weekday(key) + 6) % 7];
   const bleed = rec.bleed || null;
-  const style = S.settings.trackerStyle;
-  const trainText = t && t.train ? t.train.map((x) => `${T.fmtN(x.h)} ${x.type}`).join(', ') : '';
-  return `<section class="log" aria-label="Daily log">
-    <div class="label" style="display:flex;justify-content:space-between"><span>The day's ledger</span><a href="#/week/${mondayOf(key)}" class="tiny" style="color:var(--gold);text-decoration:none">Week →</a></div>
-    ${style === 'fields' ? `<div class="fields">
-        <div><label for="f-cal">Cals</label><input id="f-cal" inputmode="numeric" value="${t && t.cal != null ? t.cal : ''}"></div>
-        <div><label for="f-train">Training</label><input id="f-train" placeholder="2 climb" value="${esc(trainText)}"></div>
-        <div><label for="f-miles">Miles</label><input id="f-miles" inputmode="decimal" value="${t && t.miles != null ? t.miles : ''}"></div>
-        <div><label for="f-work">Worked</label><input id="f-work" inputmode="decimal" value="${t && t.work != null ? t.work : ''}"></div>
-      </div>`
-    : `<div class="log-row"><span class="log-letter">${letter}.</span>
-        <input class="shorthand" id="shorthand" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-          placeholder="2000. 2 climb [5] -8-" value="${esc(rec.trackRaw ?? T.formatLine(t))}" aria-label="Calories, training hours and type, [miles walked], -hours worked-">
-      </div>
-      <div class="parsed" id="parsed">${parsedText(t)}</div>`}
-    <div class="tools">
+  return `<section class="log" aria-label="The day's ledger">
+    <div class="label" style="display:flex;justify-content:space-between"><span>The day's ledger</span><a href="#/week/${mondayOf(key)}" class="tiny" style="color:var(--gold);text-decoration:none">Week log →</a></div>
+    <div class="tools" style="margin-top:4px">
       <div class="yn" role="group" aria-label="Bleeding today">
         <span class="lab">Bleeding</span>
         <button class="y ${bleed === 'Y' ? 'on' : ''}" data-bleed="Y" aria-pressed="${bleed === 'Y'}">Y</button>
@@ -311,18 +391,8 @@ function renderLog(key, rec, photo, cycleDay) {
       <label class="chip file-btn">${photo ? 'Change photo' : 'Add a photo'}<input type="file" id="photo-in" accept="image/*"></label>
     </div>
     ${photo ? `<div class="photo"><img id="photo-img" alt="Photo for ${esc(longDate(key))}"><div class="btn-row"><button class="chip" id="photo-rm">Remove photo</button></div></div>` : ''}
-    ${S.feelings ? Mood.ledgerHTML(rec, key === today()) : ''}
+    ${S.feelings ? Mood.ledgerHTML(rec, key === today(), tz()) : ''}
   </section>`;
-}
-
-function parsedText(t) {
-  if (!t || T.isEmpty(t)) return '<span>cals. hrs + type [miles walked] -hrs worked-</span>';
-  const parts = [];
-  if (t.cal != null) parts.push(`${T.fmtCal(t.cal)} cal`);
-  if (t.train && t.train.length) parts.push(t.train.map((x) => `${T.fmtN(x.h)} h ${x.type}`).join(' + '));
-  if (t.miles != null) parts.push(`${T.fmtN(t.miles)} mi`);
-  if (t.work != null) parts.push(`${T.fmtN(t.work)} h worked`);
-  return esc(parts.join(' · '));
 }
 
 async function cycleDayFor(key) {
@@ -340,24 +410,6 @@ async function cycleDayFor(key) {
 function wireDay(key, page, annualKey) {
   const v = $view();
   v.querySelector('[data-go]')?.addEventListener('click', (e) => { location.hash = e.currentTarget.dataset.go; });
-  // tracker
-  const sh = v.querySelector('#shorthand');
-  if (sh) {
-    const save = debounce(async () => {
-      const t = T.parseLine(sh.value);
-      await store.patchDay(key, { track: T.isEmpty(t) ? undefined : t, trackRaw: sh.value.trim() || undefined });
-    }, 400);
-    sh.addEventListener('input', () => { v.querySelector('#parsed').innerHTML = parsedText(T.parseLine(sh.value)); save(); });
-  }
-  const fields = ['f-cal', 'f-train', 'f-miles', 'f-work'].map((id) => v.querySelector('#' + id));
-  if (fields[0]) {
-    const save = debounce(async () => {
-      const [c, tr, mi, wk] = fields.map((f) => f.value.trim());
-      const t = T.parseLine(`${c ? c + '.' : ''} ${tr} ${mi ? `[${mi}]` : ''} ${wk ? `-${wk}-` : ''}`);
-      await store.patchDay(key, { track: T.isEmpty(t) ? undefined : t, trackRaw: undefined });
-    }, 400);
-    fields.forEach((f) => f.addEventListener('input', save));
-  }
   // bleeding Y/N (tap again to clear)
   v.querySelectorAll('[data-bleed]').forEach((b) => b.addEventListener('click', async () => {
     const cur = (await store.getDay(key)).bleed;
@@ -393,28 +445,43 @@ function wireDay(key, page, annualKey) {
   v.querySelectorAll('.annual').forEach((box) => wireAnnual(box));
 }
 
-// mood (bottom sheet) and gratitude (three small fields), redrawn in place
-function wireMood(key) {
+// mood check-ins (bottom sheet) and gratitude (three small fields), redrawn in place
+function wireMood(key, expanded = false) {
   const v = $view();
   const rows = v.querySelector('.m-rows');
   if (!rows) return;
-  const redraw = async (openGrat = false) => {
+  const isToday = key === today();
+  const redraw = async (exp = expanded) => {
     const rec = await store.getDay(key);
-    const el = v.querySelector('.m-rows');
-    el.outerHTML = Mood.ledgerHTML(rec, key === today());
-    if (openGrat) v.querySelector('.m-grat').open = true;
-    wireMood(key);
+    v.querySelector('.m-rows').outerHTML = Mood.ledgerHTML(rec, isToday, tz(), exp);
+    wireMood(key, exp);
   };
-  rows.querySelector('#mood-open').addEventListener('click', async () => {
+  const saveCheckins = async (fn) => {
     const rec = await store.getDay(key);
-    Mood.openMoodSheet(rec, {
-      isToday: key === today(),
-      onSave: async ({ moods, moodNote }) => {
-        await store.patchDay(key, { moods: moods.length ? moods : undefined, moodNote: moodNote || undefined });
-        await redraw();
-      },
+    const list = fn(Mood.checkinsOf(rec).map((c) => ({ ...c })));
+    await store.patchDay(key, { checkins: list.length ? list : undefined, moods: undefined, moodNote: undefined });
+    await redraw();
+  };
+  rows.querySelector('#mood-more')?.addEventListener('click', () => redraw(true));
+  rows.querySelector('#mood-add').addEventListener('click', () => {
+    // A check-in made today records the time; one added to another day is a whole-day entry.
+    const at = isToday ? new Date().toISOString() : null;
+    Mood.openMoodSheet({ moods: [], note: '' }, {
+      title: isToday ? 'How are you feeling?' : 'How were you feeling?',
+      sub: at ? timeIn(new Date(at), tz()) : shortDate(key),
+      onSave: ({ moods, note }) => (moods.length || note) && saveCheckins((l) => [...l, { id: Mood.newId(), at, moods, note }]),
     });
   });
+  rows.querySelectorAll('[data-ci]').forEach((b) => b.addEventListener('click', async () => {
+    const c = Mood.checkinsOf(await store.getDay(key)).find((x) => x.id === b.dataset.ci);
+    if (!c) return;
+    Mood.openMoodSheet(c, {
+      title: 'Edit check-in',
+      sub: c.at ? timeIn(new Date(c.at), tz()) : shortDate(key),
+      onSave: ({ moods, note }) => saveCheckins((l) => l.map((x) => (x.id === c.id ? { ...x, moods, note } : x)).filter((x) => x.moods.length || x.note)),
+      onDelete: () => saveCheckins((l) => l.filter((x) => x.id !== c.id)),
+    });
+  }));
   const det = rows.querySelector('.m-grat');
   const ins = [...rows.querySelectorAll('.m-gin')];
   const save = debounce(async () => {
@@ -441,15 +508,54 @@ function wireAnnual(box) {
 }
 
 // ---------- week ----------
+// ---------- trends (on the Week page) ----------
+const TR = { metric: 'cal', res: 'day', range: Tr.DEFAULT_RANGE.day, sel: null };
+async function drawTrends() {
+  const box = $view().querySelector('#trends');
+  if (!box) return;
+  const series = Tr.buildSeries(Tr.collect(await store.allDays(), TR.metric), TR.metric, TR.res, TR.range, today());
+  const chip = (attr, val, label, on) => `<button class="chip ${on ? 'sel' : ''}" data-${attr}="${val}" aria-pressed="${on}">${esc(label)}</button>`;
+  const incomplete = series.some((s) => s.partial && s.value != null);
+  box.innerHTML = `<p class="label">Trends</p>
+    <div class="tr-controls">
+      <div class="b-chips">${Object.entries(Tr.METRICS).map(([k, m]) => chip('tm', k, m.name, TR.metric === k)).join('')}</div>
+      <div class="seg">${[['day', 'Daily'], ['week', 'Weekly'], ['month', 'Monthly']].map(([k, l]) => `<button data-tres="${k}" class="${TR.res === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="b-chips">${Tr.RANGES[TR.res].map(([k, l]) => chip('trange', k, l, TR.range === k)).join('')}</div>
+    </div>
+    <p class="tr-title">${esc(Tr.chartTitle(TR.metric, TR.res))}</p>
+    <p class="tr-read" aria-live="polite">${esc(Tr.summary(series, TR.metric, TR.res))}</p>
+    ${Tr.chartSVG(series, TR.metric)}
+    <p class="tiny">${TR.res === 'day' ? 'Gaps are days with nothing recorded; a recorded zero shows as a thin line.' : `Averages and totals use recorded days only${incomplete ? '. Fainter bars are periods with unrecorded days or still in progress' : ''}.`} Tap a bar for its value.</p>
+    <details class="more tr-table"><summary>Show as a table</summary><table class="placements"><tbody>${series.slice().reverse().map((s) => `<tr><td>${esc(Tr.describe(s, TR.metric, TR.res))}</td></tr>`).join('')}</tbody></table></details>`;
+  box.querySelectorAll('[data-tm]').forEach((b) => b.addEventListener('click', () => { TR.metric = b.dataset.tm; drawTrends(); }));
+  box.querySelectorAll('[data-tres]').forEach((b) => b.addEventListener('click', () => { TR.res = b.dataset.tres; TR.range = Tr.DEFAULT_RANGE[TR.res]; drawTrends(); }));
+  box.querySelectorAll('[data-trange]').forEach((b) => b.addEventListener('click', () => { TR.range = b.dataset.trange; drawTrends(); }));
+  const svg = box.querySelector('.tr-svg');
+  const read = box.querySelector('.tr-read');
+  const selRect = svg.querySelector('.tr-sel');
+  const pick = (e) => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const L = 38, pw = 340 - 38 - 6, slot = pw / Math.max(1, series.length);
+    const i = Math.max(0, Math.min(series.length - 1, Math.floor((p.x - L) / slot)));
+    if (!series[i]) return;
+    read.textContent = Tr.describe(series[i], TR.metric, TR.res);
+    selRect.setAttribute('x', (L + i * slot).toFixed(1)); selRect.setAttribute('width', slot.toFixed(1)); selRect.setAttribute('visibility', 'visible');
+  };
+  svg.addEventListener('pointerdown', pick);
+  svg.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) pick(e); });
+  svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { read.textContent = Tr.summary(series, TR.metric, TR.res); selRect.setAttribute('visibility', 'hidden'); } });
+}
+
 // A quiet look back at the week: how it felt and what was appreciated. No scores.
 function weekFeelings(days, byKey) {
   const rows = days.map((k, i) => {
     const r = byKey[k] || {};
-    const ids = Mood.normalize(r.moods);
+    const cs = Mood.checkinsOf(r);
     const g = Mood.gratitudeList(r.gratitude);
-    if (!ids.length && !r.moodNote && !g.length) return '';
+    if (!cs.length && !g.length) return '';
     return `<a class="wf-row" href="#/day/${k}"><span class="l">${WEEK_LETTERS[i]}.</span><span>
-      ${ids.length ? `<span class="m-tags">${Mood.tagsHTML(ids)}</span>` : ''}${r.moodNote ? `<span class="m-note">${esc(r.moodNote)}</span>` : ''}
+      ${cs.map((c) => Mood.checkinHTML(c, tz(), false)).join('')}
       ${g.length ? `<span class="m-glist">${g.map((x) => `<span>${esc(x)}</span>`).join('')}</span>` : ''}</span></a>`;
   }).join('');
   return rows && S.feelings ? `<section class="week-feel"><p class="label">How the week felt</p>${rows}</section>` : '';
@@ -465,7 +571,7 @@ async function weekView(monday) {
   const rows = days.map((k, i) => {
     const r = byKey[k] || {};
     const t = r.track;
-    const trainText = t && t.train ? t.train.map((x) => `${T.fmtN(x.h)} ${x.type}`).join(', ') : '';
+    const trainText = T.trainText(t);
     const inner = style === 'fields'
       ? `<div class="fields">
           <input data-f="cal" data-k="${k}" inputmode="numeric" placeholder="cals" value="${t && t.cal != null ? t.cal : ''}" aria-label="Calories">
@@ -474,7 +580,7 @@ async function weekView(monday) {
           <input data-f="work" data-k="${k}" inputmode="decimal" placeholder="work" value="${t && t.work != null ? t.work : ''}" aria-label="Hours worked">
         </div>`
       : `<input data-k="${k}" class="wk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${i === 0 ? '2000. 2 climb [5] -8-' : ''}" value="${esc(r.trackRaw ?? T.formatLine(t))}" aria-label="${WEEK_LETTERS[i]} ${k}">`;
-    return `<div class="week-row ${k === tk ? 'today' : ''}"><span class="l">${WEEK_LETTERS[i]}.</span><a class="dt" href="#/day/${k}" style="text-decoration:none">${shortDate(k)}</a>${inner}</div>`;
+    return `<div class="week-row ${k === tk ? 'today' : ''}"><span class="l">${WEEK_LETTERS[i]}.</span><a class="dt" href="#/day/${k}" style="text-decoration:none">${shortDate(k)}${k === tk ? '<span class="wk-today">today</span>' : ''}</a>${inner}</div>`;
   }).join('');
   $view().innerHTML = `${topbar()}${almanacSwitch('week')}
     <div class="week-head">
@@ -485,6 +591,7 @@ async function weekView(monday) {
     <p class="tiny" style="text-align:center">${style === 'fields' ? 'cals · training · miles walked · hours worked' : 'cals. hrs + type [miles walked] -hrs worked-'}</p>
     <div id="rows">${rows}</div>
     <div class="summary" id="summary"></div>
+    <section class="trends" id="trends" aria-label="Trends"></section>
     ${weekFeelings(days, byKey)}
     <div class="btn-row"><button class="btn" id="copy">Copy week as text</button><a class="btn quiet" href="#/settings">Goal: ${T.fmtCal(goal)}</a></div>
     <p class="tiny" style="margin-top:14px">Stored only on this device. Weeks start on Monday.</p>`;
@@ -517,11 +624,13 @@ async function weekView(monday) {
       <div class="line">${esc(T.summaryLine(tot))}</div>`;
   };
   paint();
+  drawTrends();
   const saveOne = debounce(async (k) => {
     const i = days.indexOf(k);
     const t = current()[i];
     const raw = style === 'fields' ? undefined : (v.querySelector(`input.wk[data-k="${k}"]`).value.trim() || undefined);
     await store.patchDay(k, { track: T.isEmpty(t) ? undefined : t, trackRaw: raw });
+    drawTrends();
   }, 400);
   v.querySelectorAll('[data-k]').forEach((inp) => inp.addEventListener('input', () => { paint(); saveOne(inp.dataset.k); }));
   v.querySelector('#copy').addEventListener('click', async () => {
@@ -604,13 +713,14 @@ async function monthView(y, m) {
 async function journalView() {
   const all = (await store.allDays()).sort((a, b) => (a.key < b.key ? 1 : -1));
   const photos = new Set(await store.photoKeys());
-  const entries = all.filter((r) => r.journal || photos.has(r.key) || (r.moods && r.moods.length) || r.moodNote || Mood.gratitudeList(r.gratitude).length);
+  const entries = all.filter((r) => r.journal || photos.has(r.key) || Mood.checkinsOf(r).length || Mood.gratitudeList(r.gratitude).length);
   for (const k of photos) if (!entries.find((e) => e.key === k)) entries.push({ key: k });
   entries.sort((a, b) => (a.key < b.key ? 1 : -1));
   const lunar = (await store.kvPrefix('lunar:')).filter((x) => x.v).sort((a, b) => (a.k < b.k ? 1 : -1));
   const y = parseKey(today()).y;
   $view().innerHTML = `${topbar()}
     <h1 class="title">My <em>Journal</em></h1>
+    <nav class="seg almanac-switch" aria-label="Journal view"><a href="#/journal" class="on" aria-current="page">Reflections</a><a href="#/goals">Goals & Intentions</a></nav>
     <p class="privacy">Your journal lives on paper. Anything you choose to type, photograph or log here stays in this browser on this device: it is never uploaded, and the website itself cannot see it. Browser storage is not encrypted and can be lost if site data is cleared, so export a backup now and then.</p>
     <div class="btn-row"><button class="btn" id="exp">Export backup</button><button class="btn quiet" id="exp-np">Export without photos</button><label class="btn quiet file-btn">Import backup<input type="file" id="imp" accept="application/json,.json"></label></div>
 
@@ -629,7 +739,7 @@ async function journalView() {
 
     <section class="section">
       <p class="label">Days with words, feelings or photos</p>
-      ${entries.length ? entries.map((e) => `<a class="entry" href="#/day/${e.key}">${photos.has(e.key) ? `<img class="thumb" data-photo="${e.key}" alt="">` : `<span class="thumb empty">${moonIcon(phaseForDay(e.key, tz()).angle, 34)}</span>`}<span><span class="tiny">${esc(longDate(e.key))}</span><br>${esc((e.journal || '').slice(0, 140))}${(e.journal || '').length > 140 ? '…' : ''}${S.feelings && ((e.moods && e.moods.length) || e.moodNote) ? `<span class="m-tags j-mood">${Mood.tagsHTML(e.moods)}${e.moodNote ? `<span class="m-note">${esc(e.moodNote)}</span>` : ''}</span>` : ''}${Mood.gratitudeList(e.gratitude).length ? `<span class="j-grat">Grateful for ${esc(Mood.gratitudeList(e.gratitude).join('; '))}</span>` : ''}</span></a>`).join('') : '<p class="muted small">Nothing here yet, which is perfectly fine.</p>'}
+      ${entries.length ? entries.map((e) => `<a class="entry" href="#/day/${e.key}">${photos.has(e.key) ? `<img class="thumb" data-photo="${e.key}" alt="">` : `<span class="thumb empty">${moonIcon(phaseForDay(e.key, tz()).angle, 34)}</span>`}<span><span class="tiny">${esc(longDate(e.key))}</span><br>${esc((e.journal || '').slice(0, 140))}${(e.journal || '').length > 140 ? '…' : ''}${S.feelings && Mood.checkinsOf(e).length ? `<span class="j-mood">${Mood.checkinsOf(e).map((c) => Mood.checkinHTML(c, tz(), false)).join('')}</span>` : ''}${Mood.gratitudeList(e.gratitude).length ? `<span class="j-grat">Grateful for ${esc(Mood.gratitudeList(e.gratitude).join('; '))}</span>` : ''}</span></a>`).join('') : '<p class="muted small">Nothing here yet, which is perfectly fine.</p>'}
     </section>`;
   const v = $view();
   v.querySelectorAll('img[data-photo]').forEach(async (img) => { const p = await store.getPhoto(img.dataset.photo); if (p) img.src = URL.createObjectURL(p.blob); });
@@ -648,6 +758,7 @@ async function doImport(e) {
     const data = JSON.parse(await readFileText(f));
     if (!confirm('Import this backup? Entries with the same date will be replaced by the backup\'s version.')) return;
     const n = await store.importAll(data);
+    await migrate(); // older backups: bring their records up to date too
     await loadSettings();
     toast(`Imported ${n} items`);
     route();
@@ -768,9 +879,17 @@ function skyView() {
       <p class="tiny" style="margin-top:8px">Big three: Sun in ${c.points[0] ? signOf(c.points[0].lon).name : ''}, Moon in ${signOf(c.points[1].lon).name}, ${c.ascSign.name} rising. The North Node is the mean node. Chiron is not included (not supported by the calculation library).</p>
     </section>
     <section class="section"><p class="label">Major aspects</p>
-      ${c.aspects.filter((a) => a.orb <= 6).slice(0, 18).map((a) => { const r = aspectReading(I, a); return `<details class="pl">
+      <p class="tiny" style="margin-bottom:8px">Tap an aspect to read it and see its ingredients.</p>
+      ${c.aspects.filter((a) => a.orb <= 6).slice(0, 18).map((a) => { const r = aspectReading(I, a, c, (ASPECTS.find((x) => x.id === a.aspect) || {}).angle); const P = r.parts; return `<details class="pl">
         <summary><span class="n">${esc(nm(a.a))} <span class="glyph">${a.glyph}</span> ${esc(nm(a.b))} · ${esc(aspName(a.aspect))}</span><span class="h">orb ${a.orb.toFixed(1)}°</span></summary>
-        <div class="pl-body"><p>${esc(r.pair)}</p><p class="small muted">${esc(r.text)}</p><p class="kw">${esc(r.keywords)}</p></div></details>`; }).join('')}
+        <div class="pl-body"><p>${esc(r.pair)}</p><p class="small muted">${esc(r.text)}</p>
+        ${P ? `<p class="label" style="margin:12px 0 4px">The components</p><dl class="parts">
+          <dt>${esc(P.a.point.name)}</dt><dd>${esc(P.a.point.text)}</dd>
+          <dt class="sub">${esc(P.a.where.name)}</dt><dd>${esc(P.a.where.text)}</dd>
+          <dt>${esc(P.aspect.name)}</dt><dd>${esc(P.aspect.text)} <span class="tiny">${esc(P.aspect.measure)}</span></dd>
+          <dt>${esc(P.b.point.name)}</dt><dd>${esc(P.b.point.text)}</dd>
+          <dt class="sub">${esc(P.b.where.name)}</dt><dd>${esc(P.b.where.text)}</dd>
+        </dl>` : `<p class="kw">${esc(r.keywords)}</p>`}</div></details>`; }).join('')}
     </section>
     <section class="section"><p class="label">Go deeper</p>
       <p class="small">These readings come from one shared library written for this app, following common modern astrology meanings. The keywords under each one are the traditional associations, so you can compare them with any book you trust. For a reading of how everything fits together, copy your chart and paste it into a conversation with Claude or another assistant.</p>
@@ -778,11 +897,12 @@ function skyView() {
       <p class="tiny" style="margin-top:6px">Copies your placements and aspects only, not your birth date, time or place. Nothing leaves this device unless you paste it somewhere.</p>
     </section>
     <section class="section"><p class="label">Today</p>
-      ${active.length ? active.map((t) => `<div class="note" style="margin-bottom:10px"><b>${esc(t.title)}</b>${esc(t.text)}</div>`).join('') : '<p class="muted small">No major personal transits are exact today. The sky is simply the sky.</p>'}
+      ${active.length ? active.map((t) => { const w = !t.kind && t.body !== 'Sun' ? transitWindow(c, t, tk, z) : null; return `<div class="note" style="margin-bottom:10px"><b>${esc(t.title)}</b>${esc(t.text)}${w ? `<span class="tiny" style="display:block;margin-top:6px">${esc(windowText(w))}</span>` : ''}</div>`; }).join('') : '<p class="muted small">No major personal transits are within orb today. The sky is simply the sky.</p>'}
     </section>
     <section class="section"><p class="label">Coming up</p>
+      <p class="tiny" style="margin-bottom:8px">Transits that begin after today. Each is dated by the day it comes within 1°; the closest day follows.</p>
       ${sr ? `<div class="note" style="margin-bottom:10px"><b>Solar return · ${esc(longDate(sr.key))}</b>The Sun returns to ${fmtDeg(c.points[0].lon)} at ${esc(timeIn(sr.date, z))}.</div>` : ''}
-      ${upcoming.filter((u) => u.kind !== 'solar-return').map((u) => `<a href="#/day/${u.key}" class="note" style="display:block;margin-bottom:8px;color:inherit;text-decoration:none"><b>${esc(shortDate(u.key))} · ${esc(u.title)}</b><span class="small muted">${esc(POINT_MEANINGS[u.target] ? 'Your ' + (u.target === 'ASC' ? 'Ascendant' : u.target === 'MC' ? 'Midheaven' : u.target) + ': ' + POINT_MEANINGS[u.target] : '')}</span></a>`).join('')}
+      ${upcoming.filter((u) => u.kind !== 'solar-return').map((u) => `<a href="#/day/${u.key}" class="note" style="display:block;margin-bottom:8px;color:inherit;text-decoration:none"><b>${esc(shortDate(u.key))} · ${esc(u.title)}</b>${u.window ? `<span class="tiny" style="display:block">${u.window.exact ? 'Exact' : 'Closest'} ${esc(shortDate(u.window.closest))} · within 1° until ${esc(shortDate(u.window.end))}</span>` : ''}<span class="small muted">${esc(POINT_MEANINGS[u.target] ? 'Your ' + (u.target === 'ASC' ? 'Ascendant' : u.target === 'MC' ? 'Midheaven' : u.target) + ': ' + POINT_MEANINGS[u.target] : '')}</span></a>`).join('')}
     </section>
     <p class="tiny">Astrology here is a reflective, symbolic language. Positions are astronomical facts; their meanings are invitations, not predictions.</p>`;
   $view().querySelector('#copy-chart')?.addEventListener('click', async () => {
@@ -897,6 +1017,7 @@ async function route() {
       return await monthView(yy, mm);
     }
     if (p0 === 'journal') { shell('journal'); return await journalView(); }
+    if (p0 === 'goals') { shell('journal'); return await Goals.view($view(), topbar(), today()); }
     if (p0 === 'annual') { shell('journal'); return await annualView(+p1, p2); }
     if (p0 === 'year') { shell('journal'); return await yearView(+p1 || parseKey(today()).y); }
     if (p0 === 'sky') { shell('sky'); return skyView(); }
@@ -909,8 +1030,24 @@ async function route() {
   }
 }
 
+// Bring older records up to date, without losing anything. Safe to run every start.
+//  - training activities that an earlier parser dropped are recovered from the text as typed
+//  - a single daily mood becomes the day's first check-in (with no invented time)
+async function migrate() {
+  for (const r of await store.allDays()) {
+    const patch = {};
+    if (r.trackRaw) {
+      const t = T.parseLine(r.trackRaw);
+      if ((t.train || []).length > ((r.track && r.track.train) || []).length) patch.track = { ...(r.track || {}), train: t.train };
+    }
+    Object.assign(patch, Mood.migratePatch(r) || {});
+    if (Object.keys(patch).length) await store.patchDay(r.key, patch);
+  }
+}
+
 async function boot() {
   await loadSettings();
+  await migrate().catch((e) => console.warn('migrate', e));
   const localYears = (await store.kvPrefix('year:')).map((r) => r.v);
   S.almanac = await new Almanac((url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); })).init(localYears);
   S.feelings = await Mood.loadFeelings().catch((e) => { console.warn(e); return null; });

@@ -15,10 +15,10 @@ It is a static Progressive Web App: plain HTML, CSS and JavaScript, no build ste
 
 ## Using it
 
-- **Today**: the daily page. The log row at the top accepts your notes-app shorthand: `2000. 2 climb [5] -8-` means 2,000 calories, 2 hours climbing, 5 miles walked, 8 hours worked. Several trainings: `2 climb, 1 yoga`. Any part can be left out. Prefer boxes? Settings → The tracker → Boxes. Below it, **Mood** opens a small feelings wheel (choose any number of feelings, or none, plus an optional line about what is present), and **Gratitude** holds up to three short notes. Both are saved with the day, show up in Almanac → Week and the Journal, and are part of the backup. The feelings live in `content/mood/feelings.json` if you want to change or add any.
-- **Almanac → Week** (the Month | Week switch at the top of Almanac; the tab remembers which you used last): Monday to Sunday in your format (M T W R F S S), the sums, and calories against the weekly goal (14,000 by default, change it in Settings). "Copy week as text" gives you the summary line for your notes.
+- **Today**: the daily page, kept reflective. The day's ledger holds bleeding Y/N, a photo, **Mood** check-ins (tap *+ Check in* as often as you like; each is timed, and can be edited or deleted) and **Gratitude** (up to three short notes). Feelings live in `content/mood/feelings.json`.
+- **Almanac → Week** (the Month | Week switch at the top of Almanac; the tab remembers which you used last): log each day in your shorthand, `2000. 2 climb, handstands [5] -8-` (calories. training [miles walked] -hours worked-; activities are comma-separated, with or without hours), or in boxes (Settings → The tracker). Then the sums, calories against the weekly goal, **Trends** (one metric at a time, daily / weekly / monthly; unrecorded days are never counted as zero), and how the week felt.
+- **Journal**: Reflections (export/import, the year flow, lunar intentions, days with words, feelings or photos) and **Goals & Intentions** (yearly goals with your own categories, monthly intentions, weekly focus).
 - **Almanac → Month**: month calendar with moon phases, quarters, eclipses, festivals, your birthday, and dots for bleeding, photos and writing.
-- **Journal**: export/import, the year flow, lunar-cycle intentions and any days with something saved.
 - **Breath**: the Breath Center, a breathing timer with gentle cues at each phase change and background music. See below.
 - **Sky**: your natal chart and wheel, aspects, and upcoming personal transits, once birth data is entered in Settings.
 
@@ -60,7 +60,9 @@ After changing files, bump `VERSION` in `sw.js` so phones pick up the new versio
 Nothing ends in 2027. Every date, in any year, gets a complete page.
 
 1. **The library** (`content/library/*.json`): themes, journal prompts (with a deeper follow-up and a gentler alternative), practices, verified quotes, affirmations, phase, sign and season lines, local Santa Cruz Mountains nature notes, moon rituals for every sign, eclipse rituals, the eight festivals and the annual pages (year start, midyear, year end, birthday, solar return).
-2. **The composer** (`js/content.js`) picks for each day from the library using the actual sky: the lunar arc (begin, build, illumine, release), the Moon's sign and element, and the season (blending into the next season near a solstice or equinox). Within a year nothing repeats until its pool is used up, and nothing repeats on consecutive days. Choices are deterministic, so a date always shows the same page.
+2. **The composer** (`js/content.js`) picks for each day from the library using the actual sky: the lunar arc (begin, build, illumine, release), the Moon's sign and element, and the season (blending into the next season near a solstice or equinox). Within a year nothing repeats until its pool is used up, and nothing repeats on consecutive days. Choices are deterministic: a date shows the same page as long as the library files stay the same. Adding or reordering library entries can move later picks, so the app pins each day's quote on the device once it has been shown. The blend between seasons affects only the season sentence; themes, prompts, practices and quotes switch on the solstice or equinox itself. A few phase sentences are skipped on days they would be wrong ("thin crescent" for a Moon more than 30% lit, "tonight" for a new or full moon before 5 am).
+
+   **Anatomy of today** (`js/anatomy.js`) is a collapsed panel under each day's reading. It lists the calculated ingredients of the day (phase, the Moon's sign and when it changes, the Moon's house in your chart, season, the Sun's sign, the lunar cycle, the next solstice, equinox or eclipse, and slow planets within 1° of your natal points with the dates each window begins, is closest and ends). Each is marked "in today's reading" or "also in the sky". It holds no meanings of its own: keywords come from `interpretations.json`, `phases.json` and `seasons.json`.
 3. **Year files** (`content/years/YYYY.json`, optional): hand-written overrides on top. They can set a full-moon release theme, a note for an eclipse, or replace a whole day. 2026 and 2027 include the release themes and eclipse notes from the 2027 almanac reference.
 
 ### Adding or refreshing a year
@@ -94,6 +96,7 @@ Pick a technique, adjust the rhythm, choose a sound and a length, and tap **Begi
 - Your last setup is remembered. **Save this setup** keeps a named pattern (e.g. "5 min · circular breath · 8:4:8:4") as a one-tap chip at the top. Saved setups are part of the Journal backup; personal audio files are not.
 - **Techniques** live in `content/breath/techniques.json`. Add one by adding an entry there (phases of type `in`, `in2`, `out`, `out2`, `hold`, `rest`, `custom`); no code changes. Practices in `content/library/practices.json` with `"breath": "<technique id>"` get an *Open in Breath Center* button on the day page.
 - **Soundscapes**: see `audio/README.md`. Public tracks go in `audio/` and `audio/soundscapes.json`. Personal or purchased tracks (like an iTunes `.m4a`) go in through *Add a track from this phone*, are stored only on the device, and are never committed.
+- **Second pulse** (optional): a soft, low tick every second within each phase, on the same clock as the cues. A phase change plays only its cue. It has its own level, always quieter than the cues.
 - **Timing**: every cue is scheduled on the Web Audio clock, a couple of seconds ahead, and the orb and countdowns read the same clock, so nothing drifts over a long session. Pause freezes that clock, so resume continues exactly where you were. "Finish the last breath" (default) rounds the session up to whole breaths; "Exact time" stops on the minute.
 - **iPhone limits**: iOS suspends web apps when the screen locks or you switch apps, so cues and music stop then. The app keeps the screen awake during a session (Screen Wake Lock) and pauses cleanly if iOS interrupts it; tap Resume. Cues are set to play even with the ring/silent switch on silent (iOS 17+); on older iOS, turn the switch off. Audio only ever starts from a tap.
 
@@ -104,7 +107,9 @@ index.html, manifest.webmanifest, sw.js   the app shell and offline support
 css/style.css                             all styles (dark and parchment themes)
 js/app.js                                 screens and routing
 js/breath.js, js/breath-engine.js         Breath Center page, and its timer and sounds
-js/mood.js                                mood (feelings wheel) and gratitude in the day's ledger
+js/mood.js                                mood check-ins (feelings wheel) and gratitude in the day's ledger
+js/trends.js                              Trends charts on the Week page
+js/goals.js                               Journal → Goals & Intentions
 js/astro.js                               sky calculations
 js/natal.js                               natal chart and transits
 js/content.js                             daily page composer

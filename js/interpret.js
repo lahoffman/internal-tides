@@ -37,13 +37,49 @@ export function placementReading(I, p) {
   };
 }
 
-export function aspectReading(I, a) {
-  const asp = I.aspects[a.aspect];
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const kwText = (kw) => cap(kw.join(', '));
+
+// The ingredients of a placement, from the same library the readings use:
+// what the point stands for, its sign, and its house.
+export function pointParts(I, p) {
+  const sign = signOf(p.lon).name;
+  const sg = I.signs[sign];
+  const hasHouse = p.house && p.id !== 'ASC';
   return {
+    point: { name: label(p.id), text: `${kwText(I.points[p.id].kw)}.` },
+    where: {
+      name: `${sign}${hasHouse ? `, ${ordinal(p.house)} house` : ''}`,
+      text: `${kwText(sg.kw)} (${sg.el}, ${sg.mo})${hasHouse ? `; ${I.houses[String(p.house)].kw.join(', ')}` : ''}.`,
+    },
+  };
+}
+
+// chart (optional) supplies both placements, for the component breakdown.
+export function aspectReading(I, a, chart = null, angle = null) {
+  const asp = I.aspects[a.aspect];
+  const out = {
     pair: I.pairs[`${a.a}|${a.b}`] || I.pairs[`${a.b}|${a.a}`] || '',
     text: asp.text,
     keywords: `${a.aspect}: ${asp.kw.join(', ')}`,
+    parts: null,
   };
+  if (chart) {
+    const pa = chart.all.find((p) => p.id === a.a), pb = chart.all.find((p) => p.id === a.b);
+    if (pa && pb) {
+      const sep = Math.abs(((pa.lon - pb.lon + 540) % 360) - 180);
+      out.parts = {
+        a: pointParts(I, pa),
+        b: pointParts(I, pb),
+        aspect: {
+          name: `${cap(a.aspect)}${angle != null ? ` · ${angle}°` : ''}`,
+          text: `${kwText(asp.kw)}. ${asp.text}`,
+          measure: `${fmtDeg(pa.lon)} and ${fmtDeg(pb.lon)} are ${sep.toFixed(1)}° apart${angle != null ? `, ${a.orb.toFixed(1)}° from an exact ${angle}°` : ''}.`,
+        },
+      };
+    }
+  }
+  return out;
 }
 
 /** Plain text of the chart for pasting into a conversation. Contains

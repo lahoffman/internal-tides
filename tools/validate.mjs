@@ -59,10 +59,21 @@ for (const p of L.practices) {
   if (!p.title || !p.min || !Array.isArray(p.steps) || p.steps.length < 2) err(`Practice ${p.id} incomplete`);
 }
 const STATUSES = ['public-domain', 'translation', 'short-quotation', 'original'];
+const PHASE_KEYS = Object.keys(L.phases);
+dupes(L.quotes, (x) => x.id, 'quote id');
 for (const q of L.quotes) {
   if (!STATUSES.includes(q.status)) err(`Quote has no valid status: "${q.text}"`);
-  if (q.status === 'original' && q.by) err(`Original reflection attributed to a person: "${q.text}"`);
-  if (q.status !== 'original' && (!q.by || !q.source)) err(`Quote without author and source: "${q.text}"`);
+  if (q.kind === 'reflection' && q.by) err(`Reflection attributed to a person: "${q.text}"`);
+  if (q.kind === 'quotation' && (!q.by || !q.source)) err(`Quote without author and source: "${q.text}"`);
+  if (q.kind === 'quotation' && q.status === 'original') err(`Quotation marked original: "${q.text}"`);
+  if (q.url && !/^https:\/\//.test(q.url)) err(`Quote url must be https: ${q.id}`);
+  for (const ph of q.phases || []) if (!PHASE_KEYS.includes(ph)) err(`Quote ${q.id} has unknown phase ${ph}`);
+  if (q.verified === 'legacy') warn(`Quote not yet checked against a source: ${q.id}`);
+}
+{
+  const raw = (await loadJSON('content/library/quotes.json')).quotes;
+  const shown = new Set(L.quotes.map((q) => q.text));
+  for (const q of raw) if (!shown.has(q.text)) warn(`Quote left out (verified: ${q.verified}): "${q.text.slice(0, 50)}"`);
 }
 const ritualFields = ['title', 'meaning', 'arrive', 'gather', 'alt', 'name', 'steps', 'journal', 'carry'];
 for (const kind of ['newMoon', 'fullMoon']) {
@@ -233,6 +244,39 @@ if (harvest && harvest.moonName !== 'Harvest Moon') err('2027-09-15 should be th
     if (claim && a <= 0) err(`${e.key}: note says visible from the West Coast, but Moon altitude is ${a.toFixed(1)}°`);
     if (!claim && a > 0) err(`${e.key}: note says not visible from California, but Moon altitude is ${a.toFixed(1)}°`);
   }
+}
+
+
+{
+  // Accuracy checks for the daily sky text, and Anatomy of Today.
+  // The chart here is made up for testing; it belongs to no one.
+  const { hourIn, timeIn } = await import('../js/dates.js');
+  const { computeChart, transitsForDay, upcomingPersonal } = await import('../js/natal.js');
+  const { anatomy } = await import('../js/anatomy.js');
+  const LA = 'America/Los_Angeles';
+  const ch = dayInfo('2026-12-25', LA).moonChange;
+  if (!ch || ch.from !== 'Cancer' || ch.to !== 'Leo' || timeIn(ch.date, LA) !== '1:12\u202fpm') err(`Moon sign change on 2026-12-25 should be Cancer to Leo at 1:12 pm, got ${ch && `${ch.from} to ${ch.to} at ${timeIn(ch.date, LA)}`}`);
+  const thin = /thin crescent|sliver|almost gone/i;
+  const tonight = /tonight/i;
+  let changes = 0;
+  for (let k = '2027-01-01'; k <= '2027-12-31'; k = addDays(k, 1)) {
+    const pg = alm.page(k, { tz: LA });
+    const d = pg.sky;
+    if (d.moonChange) changes++;
+    if (d.moon.illum > 0.3 && thin.test(pg.paragraph)) err(`${k}: "thin" wording for a Moon ${Math.round(d.moon.illum * 100)}% lit`);
+    if (d.principal && (d.principal.type === 'new' || d.principal.type === 'full') && hourIn(d.principal.date, LA) < 5 && tonight.test(pg.paragraph)) err(`${k}: "tonight" for a ${d.principal.type} moon at ${timeIn(d.principal.date, LA)}`);
+    const an = anatomy(pg, { tz: LA });
+    if (!an.daily.length || !an.seasonal.length) err(`${k}: Anatomy of Today is empty`);
+  }
+  if (changes < 150 || changes > 170) err(`Expected about 160 Moon sign changes in 2027, found ${changes}`);
+  const chart = computeChart({ birthDate: '1990-03-10', birthTime: '08:20', birthTz: 'UTC', birthLat: 51.5, birthLon: 0 });
+  const up = upcomingPersonal(chart, '2027-06-16', LA, 60);
+  const before = new Set(transitsForDay(chart, '2027-06-15', LA).map((t) => t.id));
+  if (!before.has('Uranus-square-Moon')) err('Test chart: Uranus square Moon should be active on 2027-06-15');
+  for (const u of up) if (u.key === '2027-06-16' && before.has(u.id)) err(`Coming up lists ${u.id}, which is already active`);
+  const an = anatomy(alm.page('2027-06-15', { tz: LA, chart }), { tz: LA, chart });
+  const ur = an.longer.find((x) => x.id === 'Uranus-square-Moon');
+  if (!ur || !ur.window || !(ur.window.start <= '2027-06-15' && ur.window.end >= '2027-06-15')) err('Anatomy: Uranus square Moon window missing on 2027-06-15');
 }
 
 // ---------- report ----------

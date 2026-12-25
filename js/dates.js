@@ -125,6 +125,11 @@ export function timeIn(date, tz = DEFAULT_TZ) {
     .format(date).replace(' ', '\u202f').toLowerCase();
 }
 
+/** Hours since local midnight at a moment (0 to 24, fractional). */
+export function hourIn(date, tz = DEFAULT_TZ) {
+  return (date - startOf(keyOf(date, tz), tz)) / 36e5;
+}
+
 export function tzAbbrev(date, tz = DEFAULT_TZ) {
   const p = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'short' })
     .formatToParts(date).find((x) => x.type === 'timeZoneName');

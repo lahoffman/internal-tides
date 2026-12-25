@@ -298,9 +298,11 @@ export function dayInfo(key, tz = DEFAULT_TZ) {
     .filter((e) => e.date > noon && (e.type === 'new' || e.type === 'full'))
     .sort((a, b) => a.date - b.date)[0];
   const nextQuarter = ev.lunar.filter((e) => e.date > noon).sort((a, b) => a.date - b.date)[0];
+  const moonChange = moonSignChange(key, tz);
   const info = {
     key, tz, noon, moon, phaseId, phase: phaseById(phaseId), principal,
     sunLon, sunSign: signOf(sunLon), season,
+    moonChange,
     lunation: lastNew ? lastNew.key : null, lunarDay, lastNew,
     nextMajor, nextQuarter,
     eclipses: ev.eclipses.filter((e) => e.key === key),
@@ -312,6 +314,24 @@ export function dayInfo(key, tz = DEFAULT_TZ) {
   };
   dayCache.set(ck, info);
   return info;
+}
+
+/**
+ * The moment the Moon enters a new sign during this local day, if it does.
+ * The Moon spends about 2.5 days in a sign, so this happens at most once a day.
+ */
+export function moonSignChange(key, tz = DEFAULT_TZ) {
+  const t0 = startOf(key, tz).getTime();
+  const t1 = startOf(addDays(key, 1), tz).getTime();
+  const si0 = signIndex(longitude('Moon', new Date(t0)));
+  const si1 = signIndex(longitude('Moon', new Date(t1)));
+  if (si0 === si1) return null;
+  let lo = t0, hi = t1;
+  while (hi - lo > 15000) {
+    const mid = (lo + hi) / 2;
+    if (signIndex(longitude('Moon', new Date(mid))) === si0) lo = mid; else hi = mid;
+  }
+  return { date: new Date(hi), from: SIGNS[si0].name, to: SIGNS[si1].name };
 }
 
 /** Quick phase lookup for calendars (no event detection beyond the year cache). */

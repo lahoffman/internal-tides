@@ -476,3 +476,89 @@ body.parchment .m-hub { fill: #f3ecdf; }
 .wf-row .l { font-family: var(--serif); font-size: 21px; color: var(--gold); line-height: 1.2; }
 .j-mood { margin-top: 6px; }
 .j-grat { display: block; font-size: 15px; color: var(--text-2); margin-top: 4px; }
+
+/* ---------- week: today, and mood check-ins ---------- */
+.week-row.today { background: linear-gradient(90deg, rgba(196, 164, 107, 0.10), transparent 70%); }
+.wk-today { display: block; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.m-mood { cursor: default; }
+.m-ci { display: grid; grid-template-columns: 58px 1fr; gap: 8px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; padding: 4px 0; color: inherit; cursor: pointer; }
+div.m-ci { cursor: default; }
+.m-time { font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.04em; color: var(--text-3); white-space: nowrap; }
+.m-add { align-self: flex-start; background: none; border: 1px dashed var(--line); color: var(--gold); border-radius: 999px; padding: 4px 12px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.06em; cursor: pointer; margin-top: 2px; }
+.m-more { align-self: flex-start; }
+.j-mood { display: block; margin-top: 4px; }
+
+/* ---------- week: trends ---------- */
+.trends { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.tr-controls { display: grid; gap: 10px; margin-bottom: 12px; }
+.tr-controls .seg { width: max-content; }
+.tr-title { font-family: var(--serif); font-size: 21px; margin: 0; }
+.tr-read { font-family: var(--sans); font-size: 13px; color: var(--text-2); margin: 2px 0 6px; min-height: 19px; }
+.tr-svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.tr-grid { stroke: var(--line-2); stroke-width: 1; }
+.tr-base { stroke: var(--line); stroke-width: 1; }
+.tr-ax { font-family: var(--sans); font-size: 9.5px; fill: var(--text-3); }
+.tr-bar { fill: var(--gold); }
+.tr-bar.part { fill: var(--gold); opacity: 0.45; }
+.tr-zero { fill: var(--gold); }
+.tr-sel { fill: var(--text); opacity: 0.06; }
+.tr-table table { margin-top: 6px; }
+.tr-table td { font-size: 14.5px; }
+
+/* ---------- sky: aspect components ---------- */
+dl.parts { display: grid; grid-template-columns: minmax(84px, auto) 1fr; gap: 4px 12px; margin: 0 0 6px; font-size: 15.5px; }
+dl.parts dt { font-family: var(--serif); font-size: 17px; color: var(--gold); }
+dl.parts dt.sub { font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.04em; color: var(--text-3); padding-left: 10px; padding-top: 3px; }
+dl.parts dd { margin: 0; color: var(--text-2); }
+
+/* ---------- journal: goals & intentions ---------- */
+.g-list { display: grid; }
+.g-item { border-bottom: 1px solid var(--line-2); padding: 6px 0; }
+.g-line { display: flex; align-items: center; gap: 10px; }
+.g-check { flex: none; width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--gold); font-size: 13px; line-height: 1; cursor: pointer; padding: 0; }
+.g-check.small { width: 20px; height: 20px; font-size: 11px; border-color: var(--line-2); }
+.g-item.done .g-check { border-color: var(--gold); background: rgba(196, 164, 107, 0.12); }
+.g-title { flex: 1; text-align: left; background: none; border: 0; color: inherit; padding: 4px 0; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.g-title span:first-child { font-family: var(--serif); font-size: 20px; }
+.g-cat { font-family: var(--sans); font-size: 11px; letter-spacing: 0.06em; color: var(--text-3); }
+.g-desc { margin: 0 0 4px 34px; font-size: 15.5px; color: var(--text-2); }
+.g-meta { margin: 0 0 2px 30px; font-family: var(--sans); font-size: 11px; color: var(--text-3); }
+.g-text { flex: 1; min-width: 0; background: transparent !important; border-bottom-color: transparent !important; font-size: 17px !important; padding: 6px 2px !important; }
+.g-text:focus { border-bottom-color: var(--gold) !important; }
+.g-edit { display: grid; gap: 8px; margin: 6px 0 6px 34px; }
+.g-edit.row { grid-template-columns: 1fr 1fr auto; margin-left: 30px; align-items: center; }
+.g-edit select, .g-edit input, .g-edit textarea { font-size: 15.5px; }
+.g-edit textarea { min-height: 0; background-image: none; }
+.g-edit .tiny input { width: auto; display: inline-block; }
+.g-tools { display: flex; gap: 8px; align-items: center; }
+.g-tools .b-link:last-child { margin-left: auto; }
+.g-add { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+.g-add input { flex: 1; }
+.g-cats { margin-top: 16px; }
+.g-catlist { display: grid; gap: 6px; padding-top: 8px; }
+.g-cat-row { display: flex; gap: 6px; align-items: center; }
+.g-cat-row input { flex: 1; font-size: 15.5px; padding: 6px 4px; }
+@media (max-width: 420px) { .g-edit.row { grid-template-columns: 1fr; } }
+.quote-ref { text-align: center; margin: 6px 0 0; }
+
+/* Anatomy of today */
+.moon-change { display: block; font-size: 13px; color: var(--text-3); margin-top: 2px; }
+details.anatomy { margin: 14px 0 4px; border-top: 1px solid var(--line, rgba(127,127,127,.25)); border-bottom: 1px solid var(--line, rgba(127,127,127,.25)); }
+details.anatomy > summary { cursor: pointer; list-style: none; padding: 12px 0; font-family: var(--sans); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+details.anatomy > summary::-webkit-details-marker { display: none; }
+details.anatomy > summary::before { content: '+ '; }
+details.anatomy[open] > summary::before { content: '– '; }
+.an-body { padding: 0 0 14px; }
+.an-group { margin: 16px 0 6px; }
+.an-list { list-style: none; margin: 0; padding: 0; }
+.an-item { padding: 10px 0; border-top: 1px dotted var(--line, rgba(127,127,127,.25)); }
+.an-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.an-label { font-family: var(--sans); font-size: 13px; font-weight: 600; }
+.an-tag { font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
+.an-tag.in { color: var(--gold); }
+.an-fact { font-size: 16.5px; margin-top: 2px; }
+.an-used { margin-top: 2px; }
+.an-mean { margin-top: 4px; font-family: var(--sans); font-size: 12px; color: var(--text-3); line-height: 1.55; }
+.an-mean .m { display: block; }
+.an-mean b { font-weight: 600; color: var(--text-2, inherit); }
+.an-rest { margin-top: 4px; }

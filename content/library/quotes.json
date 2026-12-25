@@ -1,106 +1,1163 @@
 {
- "_about": "status: public-domain (text and translation both public domain), translation (public-domain original, translated for Internal Tides), short-quotation (in copyright; a brief quotation with full attribution for personal use), original (written for Internal Tides, never attributed to a real person). Every non-original entry names its source so it can be checked.",
+ "_about": "Two kinds of entry. kind 'quotation' is someone else's words: 'url' is where the wording was seen, 'ref' says what kind of source that is, and 'checked' is when. kind 'reflection' is a line written for Internal Tides and is never attributed to a person. verified: 'confirmed' or 'original'; do not add a quotation you cannot confirm. status: public-domain, translation (made for Internal Tides from a public-domain original), short-quotation (in copyright; keep it brief and linked), original. themes: plain tags, plus prompt categories. a: lunar arc. s: seasons. phases: keys from phases.json. A slash marks a line break in verse; an ellipsis marks words left out. To add one, copy an entry, give it a new id, and never change an existing id.",
  "quotes": [
   {
-   "text": "I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach.",
-   "by": "Henry David Thoreau",
-   "source": "Walden (1854)",
-   "status": "public-domain",
+   "id": "whyte-alone-we-live-in-our-bodies",
+   "kind": "quotation",
+   "text": "Alone, we live in our bodies as a question rather than a statement.",
+   "by": "David Whyte",
+   "source": "Consolations, “Alone”",
+   "url": "https://cdn.waterstones.com/special/pdf/9781786897633.pdf",
+   "ref": "Read in the sample pages of the book hosted by Waterstones.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "solitude",
+    "embodiment",
+    "uncertainty",
+    "body",
+    "self"
+   ],
+   "a": [
+    "release"
+   ],
+   "phases": [
+    "waning-crescent",
+    "new"
+   ]
+  },
+  {
+   "id": "whyte-courage-is-the-measure-of-our",
+   "kind": "quotation",
+   "text": "Courage is the measure of our heartfelt participation with life, with another, with a community, a work; a future.",
+   "by": "David Whyte",
+   "source": "Consolations, “Courage”",
+   "url": "https://www.themarginalian.org/2016/11/16/david-whyte-consolations-courage-crisis/",
+   "ref": "Block-quoted from the book by The Marginalian.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "courage",
+    "love",
+    "belonging",
+    "devotion"
+   ],
+   "a": [
+    "build"
+   ]
+  },
+  {
+   "id": "whyte-all-friendships-of-any-length-are",
+   "kind": "quotation",
+   "text": "All friendships of any length are based on a continued, mutual forgiveness.",
+   "by": "David Whyte",
+   "source": "Consolations, “Friendship”",
+   "url": "https://www.themarginalian.org/2015/04/29/david-whyte-consolations-words/",
+   "ref": "Block-quoted from the book by The Marginalian.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "love",
+    "belonging",
+    "relate"
+   ],
+   "a": [
+    "release",
+    "illumine"
+   ]
+  },
+  {
+   "id": "whyte-the-only-choice-we-have-as",
+   "kind": "quotation",
+   "text": "The only choice we have as we mature is how we inhabit our vulnerability…",
+   "by": "David Whyte",
+   "source": "Consolations, “Vulnerability”",
+   "url": "https://onbeing.org/?p=1340363",
+   "ref": "Excerpt from the book published by The On Being Project. The sentence continues.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "emotional-awareness",
+    "courage",
+    "becoming",
+    "shadow"
+   ],
+   "a": [
+    "illumine",
+    "build"
+   ]
+  },
+  {
+   "id": "whyte-thanksgiving-happens-when-our-sense-of",
+   "kind": "quotation",
+   "text": "Thanksgiving happens when our sense of presence meets all other presences.",
+   "by": "David Whyte",
+   "source": "Consolations, “Gratitude”",
+   "url": "https://davidwhyte.substack.com/p/gratitude-a37",
+   "ref": "Published by the author on his Substack.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "devotion",
+    "belonging",
+    "joy"
+   ],
+   "a": [
+    "illumine"
+   ],
+   "s": [
+    "autumn",
+    "winter"
+   ],
+   "phases": [
+    "full"
+   ]
+  },
+  {
+   "id": "whyte-anxiety-is-difficult-to-shed-because",
+   "kind": "quotation",
+   "text": "Anxiety is difficult to shed because anxiety always refuses rest and rest is where the answer to anxiety lies.",
+   "by": "David Whyte",
+   "source": "Consolations II, “Anxiety”",
+   "url": "https://davidwhyte.substack.com/p/anxiety",
+   "ref": "Published by the author on his Substack.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "rest",
+    "emotional-awareness",
+    "shadow"
+   ],
+   "a": [
+    "release"
+   ],
+   "phases": [
+    "waning-gibbous",
+    "last-quarter",
+    "waning-crescent"
+   ]
+  },
+  {
+   "id": "whyte-routine-is-disguised-ritual",
+   "kind": "quotation",
+   "text": "Routine is disguised ritual.",
+   "by": "David Whyte",
+   "source": "Consolations II, “Routine”",
+   "url": "https://davidwhyte.substack.com/p/routine-eb1",
+   "ref": "Published by the author on his Substack.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "devotion",
+    "seasonal-rhythms"
+   ],
+   "a": [
+    "build"
+   ],
+   "phases": [
+    "waxing-crescent",
+    "first-quarter"
+   ]
+  },
+  {
+   "id": "whyte-intimacy-is-the-art-and-practise",
+   "kind": "quotation",
+   "text": "Intimacy is the art and practise of living from the inside out.",
+   "by": "David Whyte",
+   "source": "Consolations II, “Intimacy”",
+   "url": "https://www.themarginalian.org/2024/12/03/david-whyte-consolations-intimacy/",
+   "ref": "Block-quoted from the book by The Marginalian. British spelling as printed.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "love",
+    "embodiment",
+    "intuition",
+    "relate"
+   ],
+   "a": [
+    "illumine"
+   ]
+  },
+  {
+   "id": "whyte-in-the-depths-of-real-absence",
+   "kind": "quotation",
+   "text": "In the depths of real absence the prisoner comes to realise how much they loved the sky…",
+   "by": "David Whyte",
+   "source": "“Absence” (essay)",
+   "url": "https://davidwhyte.substack.com/p/absence",
+   "ref": "Published by the author on his Substack. The sentence continues.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "grief",
+    "love",
+    "shadow"
+   ],
+   "a": [
+    "release"
+   ],
+   "phases": [
+    "waning-crescent"
+   ]
+  },
+  {
+   "id": "whyte-alertness-is-the-hidden-discipline-of",
+   "kind": "quotation",
+   "text": "Alertness is the hidden discipline of familiarity.",
+   "by": "David Whyte",
+   "source": "“Everything Is Waiting for You” (poem)",
+   "url": "https://onbeing.org/?p=1351366",
+   "ref": "Published by On Being with the poet’s permission, from River Flow (Many Rivers Press).",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "devotion",
+    "emotional-awareness",
+    "home"
+   ],
+   "a": [
+    "build"
+   ]
+  },
+  {
+   "id": "whyte-to-feel-abandoned-is-to-deny",
+   "kind": "quotation",
+   "text": "To feel abandoned is to deny / the intimacy of your surroundings.",
+   "by": "David Whyte",
+   "source": "“Everything Is Waiting for You” (poem)",
+   "url": "https://onbeing.org/?p=1336586",
+   "ref": "Read by the author, On Being transcript. Slash marks a line break.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "belonging",
+    "solitude",
+    "home"
+   ],
+   "a": [
+    "release"
+   ]
+  },
+  {
+   "id": "whyte-there-is-no-house-like-the",
+   "kind": "quotation",
+   "text": "There is no house / like the house of belonging.",
+   "by": "David Whyte",
+   "source": "“The House of Belonging” (poem)",
+   "url": "https://davidwhyte.com/poetry-prose",
+   "ref": "On the author’s own site. Slash marks a line break.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "belonging",
+    "home"
+   ],
+   "a": [
+    "illumine",
+    "build"
+   ]
+  },
+  {
+   "id": "whyte-you-are-not-leaving-even-as",
+   "kind": "quotation",
+   "text": "You are not leaving. / Even as the light fades quickly now, / you are arriving.",
+   "by": "David Whyte",
+   "source": "“The Journey,” in The House of Belonging",
+   "url": "https://davidwhyte.substack.com/p/the-journey-af5",
+   "ref": "Published by the author on his Substack. Slashes mark line breaks.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "becoming",
+    "grief",
+    "uncertainty",
+    "future"
+   ],
+   "a": [
+    "release"
+   ],
+   "s": [
+    "autumn",
+    "winter"
+   ],
+   "phases": [
+    "waning-gibbous",
+    "last-quarter",
+    "waning-crescent"
+   ]
+  },
+  {
+   "id": "whyte-give-up-all-the-other-worlds",
+   "kind": "quotation",
+   "text": "Give up all the other worlds / except the one to which you belong.",
+   "by": "David Whyte",
+   "source": "“Sweet Darkness” (poem)",
+   "url": "https://onbeing.org/?p=1336586",
+   "ref": "Read by the author, On Being transcript. Slash marks a line break.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "belonging",
+    "personal-autonomy",
+    "self"
+   ],
+   "a": [
+    "release",
+    "begin"
+   ],
+   "s": [
+    "winter"
+   ],
+   "phases": [
+    "waning-crescent",
+    "new"
+   ]
+  },
+  {
+   "id": "whyte-i-do-feel-if-you-can",
+   "kind": "quotation",
+   "text": "I do feel if you can touch that sense of aloneness, you can live with anyone.",
+   "by": "David Whyte",
+   "source": "On Being with Krista Tippett (interview)",
+   "url": "https://onbeing.org/?p=1336586",
+   "ref": "Spoken; On Being transcript.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "solitude",
+    "love",
+    "relate"
+   ],
+   "a": [
+    "release"
+   ]
+  },
+  {
+   "id": "whyte-holiness-is-the-star-we-did",
+   "kind": "quotation",
+   "text": "Holiness is the star we did not know we were following.",
+   "by": "David Whyte",
+   "source": "“Finding the Holy in the Holidays” (2026)",
+   "url": "https://davidwhyte.substack.com/p/finding-the-holy-in-the-holidays",
+   "ref": "Published by the author on his Substack.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "devotion",
+    "intuition",
+    "uncertainty"
+   ],
+   "a": [
+    "begin",
+    "illumine"
+   ],
+   "s": [
+    "winter"
+   ]
+  },
+  {
+   "id": "whyte-poetry-is-a-break-for-freedom",
+   "kind": "quotation",
+   "text": "Poetry is a break for freedom.",
+   "by": "David Whyte",
+   "source": "Introduction to “Poetry & Prose,” davidwhyte.com",
+   "url": "https://davidwhyte.com/poetry-prose",
+   "ref": "On the author’s own site.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "creativity",
+    "personal-autonomy",
+    "create"
+   ],
+   "a": [
+    "begin",
+    "build"
+   ]
+  },
+  {
+   "id": "oliver-tell-me-what-is-it-you",
+   "kind": "quotation",
+   "text": "Tell me, what is it you plan to do / with your one wild and precious life?",
+   "by": "Mary Oliver",
+   "source": "“The Summer Day” (poem)",
+   "url": "https://poets.org/poem/summer-day",
+   "ref": "Academy of American Poets, reprinted by permission of the author’s agent. Slash marks a line break.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "wildness",
+    "becoming",
+    "future"
+   ],
+   "a": [
+    "begin",
+    "illumine"
+   ],
+   "s": [
+    "summer"
+   ]
+  },
+  {
+   "id": "oliver-you-do-not-have-to-be",
+   "kind": "quotation",
+   "text": "You do not have to be good.",
+   "by": "Mary Oliver",
+   "source": "“Wild Geese” (poem)",
+   "url": "https://www.pbs.org/wnet/americanmasters/unpacking-the-meaning-behind-mary-olivers-wild-geese-oqyac4/38294/",
+   "ref": "Quoted by PBS American Masters.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "belonging",
+    "embodiment",
+    "personal-autonomy",
+    "self"
+   ],
+   "a": [
+    "release"
+   ]
+  },
+  {
+   "id": "oliver-i-was-a-bride-married-to",
+   "kind": "quotation",
+   "text": "I was a bride married to amazement.",
+   "by": "Mary Oliver",
+   "source": "“When Death Comes,” in New and Selected Poems (1992)",
+   "url": "https://poetryfoundation.org/poets/mary-oliver",
+   "ref": "Quoted in the Poetry Foundation’s biography.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "devotion",
+    "love",
+    "joy"
+   ],
+   "a": [
+    "illumine"
+   ],
+   "phases": [
+    "full"
+   ]
+  },
+  {
+   "id": "oliver-i-dont-know-where-prayers-go",
+   "kind": "quotation",
+   "text": "I don’t know where prayers go, / or what they do.",
+   "by": "Mary Oliver",
+   "source": "“I Happen to Be Standing,” in A Thousand Mornings",
+   "url": "https://dailygood.org/story/994/mary-oliver-listening-to-the-world-on-being",
+   "ref": "Read by the author, On Being transcript as republished by DailyGood. Slash marks a line break.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "uncertainty",
+    "devotion"
+   ],
+   "a": [
+    "begin",
+    "release"
+   ]
+  },
+  {
+   "id": "oliver-dont-you-imagine-the-leaves-dream",
+   "kind": "quotation",
+   "text": "Don’t you imagine the leaves dream now how comfortable it will be to touch the earth…",
+   "by": "Mary Oliver",
+   "source": "“Song for Autumn,” Poetry (May 2005)",
+   "url": "https://www.poetryfoundation.org/poetrymagazine/poems/42420/song-for-autumn",
+   "ref": "Poetry Foundation’s excerpt, shown there without line breaks. The sentence continues.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "rest",
+    "seasonal-rhythms"
+   ],
+   "a": [
+    "release"
+   ],
+   "s": [
+    "autumn"
+   ]
+  },
+  {
+   "id": "oliver-instructions-for-living-a-life-pay",
+   "kind": "quotation",
+   "text": "Instructions for living a life: / Pay attention. / Be astonished. / Tell about it.",
+   "by": "Mary Oliver",
+   "source": "“Sometimes,” in Red Bird (2008)",
+   "url": "https://www.cuanschutz.edu/graduate-programs/palliative-care/palliative-care-blog/blog/palliative-care-blog/instructions-for-living-a-life-a-tribute-to-mary-oliver",
+   "ref": "Quoted by the University of Colorado Anschutz; poem listed in the contents of Red Bird on the publisher’s site. Slashes mark line breaks.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "creativity",
+    "nature",
+    "create",
+    "joy"
+   ],
+   "a": [
+    "illumine",
+    "begin"
+   ]
+  },
+  {
+   "id": "oliver-for-me-the-door-to-the",
+   "kind": "quotation",
+   "text": "For me the door to the woods is the door to the temple.",
+   "by": "Mary Oliver",
+   "source": "Upstream: Selected Essays (2016)",
+   "url": "https://www.penguinrandomhouse.com/books/318638/upstream-by-mary-oliver/",
+   "ref": "Quoted by the publisher.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "devotion"
+   ],
+   "a": [
+    "build",
+    "illumine"
+   ]
+  },
+  {
+   "id": "oliver-in-the-beginning-i-was-so",
+   "kind": "quotation",
+   "text": "In the beginning I was so young and such a stranger to myself I hardly existed.",
+   "by": "Mary Oliver",
+   "source": "Upstream: Selected Essays (2016)",
+   "url": "https://www.penguinrandomhouse.com/books/318638/upstream-by-mary-oliver/",
+   "ref": "Quoted by the publisher.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "becoming",
+    "self"
+   ],
+   "a": [
+    "begin"
+   ],
+   "phases": [
+    "new",
+    "waxing-crescent"
+   ]
+  },
+  {
+   "id": "oliver-attention-is-the-beginning-of-devotion",
+   "kind": "quotation",
+   "text": "Attention is the beginning of devotion.",
+   "by": "Mary Oliver",
+   "source": "“Upstream,” in Upstream: Selected Essays (2016)",
+   "url": "https://csmonitor.com/Books/Book-Reviews/2016/1019/Upstream-places-poet-Mary-Oliver-in-her-arena-of-delight",
+   "ref": "Quoted from the title essay in The Christian Science Monitor; Oliver repeats the line in her On Being interview.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "devotion",
+    "nature"
+   ],
+   "a": [
+    "build"
+   ]
+  },
+  {
+   "id": "oliver-the-worlds-otherness-is-antidote-to",
+   "kind": "quotation",
+   "text": "…the world’s otherness is antidote to confusion…",
+   "by": "Mary Oliver",
+   "source": "“Staying Alive,” in Upstream: Selected Essays (2016)",
+   "url": "https://www.npr.org/2016/10/18/498386296/mary-oliver-issues-a-full-throated-spiritual-autobiography-in-upstream",
+   "ref": "Quoted in NPR’s review. Part of a longer sentence.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "uncertainty"
+   ],
+   "a": [
+    "release",
+    "build"
+   ]
+  },
+  {
+   "id": "oliver-i-got-saved-by-poetry-and",
+   "kind": "quotation",
+   "text": "I got saved by poetry. And I got saved by the beauty of the world.",
+   "by": "Mary Oliver",
+   "source": "On Being with Krista Tippett (interview)",
+   "url": "https://dailygood.org/story/994/mary-oliver-listening-to-the-world-on-being",
+   "ref": "Spoken; On Being transcript as republished by DailyGood.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "creativity",
+    "nature",
+    "joy",
+    "create"
+   ],
+   "a": [
+    "illumine"
+   ]
+  },
+  {
+   "id": "oliver-its-always-insufficient-but-the-question",
+   "kind": "quotation",
+   "text": "It’s always insufficient, but the question and the wonder is not unsatisfying.",
+   "by": "Mary Oliver",
+   "source": "On Being with Krista Tippett (interview)",
+   "url": "https://dailygood.org/story/994/mary-oliver-listening-to-the-world-on-being",
+   "ref": "Spoken; On Being transcript as republished by DailyGood.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "uncertainty"
+   ],
    "a": [
     "begin",
     "illumine"
    ]
   },
   {
+   "id": "estes-within-us-is-the-old-one",
+   "kind": "quotation",
+   "text": "Within us is the old one who collects bones.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, ch. 1, “The Howl”",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "intuition",
+    "wildness",
+    "shadow"
+   ],
+   "a": [
+    "release"
+   ],
+   "s": [
+    "winter"
+   ],
+   "phases": [
+    "waning-crescent",
+    "new"
+   ]
+  },
+  {
+   "id": "estes-our-work-is-to-apprehend-the",
+   "kind": "quotation",
+   "text": "Our work is to apprehend the timing of both; to allow what must die to die, and what must live to live.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, ch. 1, “The Howl”",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "seasonal-rhythms",
+    "grief",
+    "intuition"
+   ],
+   "a": [
+    "release"
+   ],
+   "phases": [
+    "last-quarter",
+    "waning-crescent"
+   ]
+  },
+  {
+   "id": "estes-she-is-what-she-is-and",
+   "kind": "quotation",
+   "text": "She is what she is and she is whole.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, Introduction",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample. Said of the Wild Woman.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "wildness",
+    "personal-autonomy",
+    "self"
+   ],
+   "a": [
+    "illumine"
+   ],
+   "phases": [
+    "full"
+   ]
+  },
+  {
+   "id": "estes-stories-are-medicine",
+   "kind": "quotation",
+   "text": "Stories are medicine.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, Introduction",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "creativity",
+    "create"
+   ],
+   "a": [
+    "build",
+    "illumine"
+   ]
+  },
+  {
+   "id": "estes-ego-is-but-a-small-island",
+   "kind": "quotation",
+   "text": "Ego is but a small island in the midst of the oceanic psyche.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Letter to readers of Women Who Run with the Wolves, Penguin UK",
+   "url": "https://www.penguin.co.uk/discover/articles/clarissa-pinkola-estes",
+   "ref": "On the publisher’s site.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "intuition",
+    "becoming",
+    "self",
+    "shadow"
+   ],
+   "a": [
+    "release",
+    "illumine"
+   ]
+  },
+  {
+   "id": "estes-there-is-no-one-way-nor",
+   "kind": "quotation",
+   "text": "…there is no one way, nor right way to understand your wild nature; there is your way.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Letter to readers of Women Who Run with the Wolves, Penguin UK",
+   "url": "https://www.penguin.co.uk/discover/articles/clarissa-pinkola-estes",
+   "ref": "On the publisher’s site. Part of a longer sentence.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "wildness",
+    "personal-autonomy",
+    "intuition",
+    "self"
+   ],
+   "a": [
+    "begin",
+    "build"
+   ]
+  },
+  {
+   "id": "estes-do-not-lose-heart-we-were",
+   "kind": "quotation",
+   "text": "Do not lose heart. We were made for these times.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "“Letter to a Young Activist During Troubled Times” (2001)",
+   "url": "https://www.dailygood.org/story/1538/do-not-lose-heart-we-were-made-for-these-times/",
+   "ref": "Republished with the author’s copyright line by DailyGood.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "courage"
+   ],
+   "a": [
+    "begin",
+    "build"
+   ]
+  },
+  {
+   "id": "estes-struggling-souls-catch-light-from-other",
+   "kind": "quotation",
+   "text": "Struggling souls catch light from other souls who are fully lit and willing to show it.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "“Letter to a Young Activist During Troubled Times” (2001)",
+   "url": "https://www.dailygood.org/story/1538/do-not-lose-heart-we-were-made-for-these-times/",
+   "ref": "Republished with the author’s copyright line by DailyGood.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "courage",
+    "belonging",
+    "relate"
+   ],
+   "a": [
+    "illumine"
+   ],
+   "s": [
+    "winter"
+   ],
+   "phases": [
+    "waxing-gibbous",
+    "full"
+   ]
+  },
+  {
+   "id": "estes-there-is-no-one-way-to",
+   "kind": "quotation",
+   "text": "There is no one way to be wise.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "The Dangerous Old Woman, Part One (interview, Sounds True)",
+   "url": "https://resources.soundstrue.com/transcript/clarissa-pinkola-estes-the-dangerous-old-woman-part-one/",
+   "ref": "Spoken; the publisher’s transcript.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "personal-autonomy",
+    "intuition"
+   ],
+   "a": [
+    "build"
+   ]
+  },
+  {
+   "id": "estes-true-wisdom-expands-our-way-of",
+   "kind": "quotation",
+   "text": "True wisdom expands our way of seeing and being.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "The Dangerous Old Woman, Part One (interview, Sounds True)",
+   "url": "https://resources.soundstrue.com/transcript/clarissa-pinkola-estes-the-dangerous-old-woman-part-one/",
+   "ref": "Spoken; the publisher’s transcript.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "becoming",
+    "intuition"
+   ],
+   "a": [
+    "illumine"
+   ]
+  },
+  {
+   "id": "rothschild-everybody-has-resources",
+   "kind": "quotation",
+   "text": "Everybody has resources.",
+   "by": "Babette Rothschild",
+   "source": "“The Body Remembers: an Interview,” Psychotherapy in Australia (2002)",
+   "url": "https://www.somatictraumatherapy.com/the-body-remembers-an-interview-with-babette-rothschild/",
+   "ref": "Spoken; reprinted on the author’s site.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "courage",
+    "embodiment",
+    "body",
+    "self"
+   ],
+   "a": [
+    "begin",
+    "build"
+   ]
+  },
+  {
+   "id": "rothschild-im-always-ready-to-be-surprised",
+   "kind": "quotation",
+   "text": "I’m always ready to be surprised because everybody’s different.",
+   "by": "Babette Rothschild",
+   "source": "“The Body Remembers: an Interview,” Psychotherapy in Australia (2002)",
+   "url": "https://www.somatictraumatherapy.com/the-body-remembers-an-interview-with-babette-rothschild/",
+   "ref": "Spoken; reprinted on the author’s site.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "uncertainty",
+    "personal-autonomy",
+    "relate"
+   ],
+   "a": [
+    "begin"
+   ]
+  },
+  {
+   "id": "rothschild-you-never-know-what-can-be",
+   "kind": "quotation",
+   "text": "You never know what can be a trigger, and you never know what can be of benefit.",
+   "by": "Babette Rothschild",
+   "source": "“The Body Remembers: an Interview,” Psychotherapy in Australia (2002)",
+   "url": "https://www.somatictraumatherapy.com/the-body-remembers-an-interview-with-babette-rothschild/",
+   "ref": "Spoken; reprinted on the author’s site.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "emotional-awareness",
+    "uncertainty",
+    "body"
+   ],
+   "a": [
+    "release"
+   ]
+  },
+  {
+   "id": "rothschild-once-they-know-theyre-in-the",
+   "kind": "quotation",
+   "text": "Once they know they’re in the driver’s seat and can stop the flow of distress at any time, they can dare to go deeper.",
+   "by": "Babette Rothschild",
+   "source": "“Applying the Brakes,” Psychotherapy Networker (2004)",
+   "url": "https://www.somatictraumatherapy.com/applying-the-brakes/",
+   "ref": "On the author’s site. Said of her therapy clients.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "courage",
+    "personal-autonomy",
+    "embodiment",
+    "body",
+    "shadow"
+   ],
+   "a": [
+    "build"
+   ]
+  },
+  {
+   "id": "thoreau-i-went-to-the-woods-because",
+   "kind": "quotation",
+   "text": "I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach…",
+   "by": "Henry David Thoreau",
+   "source": "Walden (1854)",
+   "url": "https://standardebooks.org/ebooks/henry-david-thoreau/walden/text/where-i-lived-and-what-i-lived-for",
+   "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "courage",
+    "future"
+   ],
+   "a": [
+    "begin",
+    "illumine"
+   ]
+  },
+  {
+   "id": "thoreau-time-is-but-the-stream-i",
+   "kind": "quotation",
    "text": "Time is but the stream I go a-fishing in.",
    "by": "Henry David Thoreau",
    "source": "Walden (1854)",
+   "url": "https://standardebooks.org/ebooks/henry-david-thoreau/walden/text/where-i-lived-and-what-i-lived-for",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "rest"
+   ],
    "a": [
     "release"
    ]
   },
   {
-   "text": "We need the tonic of wildness.",
+   "id": "thoreau-we-need-the-tonic-of-wildness",
+   "kind": "quotation",
+   "text": "We need the tonic of wildness…",
    "by": "Henry David Thoreau",
    "source": "Walden (1854)",
+   "url": "https://etc.usf.edu/lit2go/90/walden-or-life-in-the-woods/1696/spring/",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "wildness",
+    "nature"
+   ],
    "a": [
     "build",
     "illumine"
    ]
   },
   {
+   "id": "thoreau-heaven-is-under-our-feet-as",
+   "kind": "quotation",
    "text": "Heaven is under our feet as well as over our heads.",
    "by": "Henry David Thoreau",
    "source": "Walden (1854)",
+   "url": "https://hiltner.english.ucsb.edu/index.php/the-pond-in-winter/",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "home"
+   ],
    "a": [
     "illumine",
     "release"
    ]
   },
   {
-   "text": "In Wildness is the preservation of the World.",
+   "id": "thoreau-in-wildness-is-the-preservation-of",
+   "kind": "quotation",
+   "text": "…in Wildness is the preservation of the World.",
    "by": "Henry David Thoreau",
    "source": "Walking (1862)",
+   "url": "https://gutenberg.org/cache/epub/1022/pg1022-images.html",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "wildness",
+    "nature"
+   ],
    "a": [
     "build"
    ]
   },
   {
+   "id": "emerson-trust-thyself-every-heart-vibrates-to",
+   "kind": "quotation",
    "text": "Trust thyself: every heart vibrates to that iron string.",
    "by": "Ralph Waldo Emerson",
    "source": "Self-Reliance (1841)",
+   "url": "https://www.gutenberg.org/files/2944/2944-h/2944-h.htm",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "personal-autonomy",
+    "intuition",
+    "self"
+   ],
    "a": [
     "begin",
     "build"
    ]
   },
   {
+   "id": "emerson-in-the-woods-we-return-to",
+   "kind": "quotation",
    "text": "In the woods, we return to reason and faith.",
    "by": "Ralph Waldo Emerson",
    "source": "Nature (1836)",
+   "url": "https://gutenberg.org/files/29433/29433-h/29433-h.htm",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "rest"
+   ],
    "a": [
     "release"
    ]
   },
   {
+   "id": "emerson-nature-always-wears-the-colors-of",
+   "kind": "quotation",
    "text": "Nature always wears the colors of the spirit.",
    "by": "Ralph Waldo Emerson",
    "source": "Nature (1836)",
+   "url": "https://gutenberg.org/files/29433/29433-h/29433-h.htm",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "emotional-awareness"
+   ],
    "a": [
     "illumine"
    ]
   },
   {
-   "text": "I believe a leaf of grass is no less than the journey-work of the stars.",
+   "id": "whitman-i-believe-a-leaf-of-grass",
+   "kind": "quotation",
+   "text": "I believe a leaf of grass is no less than the journey-work of the stars…",
    "by": "Walt Whitman",
    "source": "Song of Myself, Leaves of Grass",
+   "url": "https://www.poetryfoundation.org/poems/45477/song-of-myself-1892-version",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "belonging"
+   ],
    "a": [
     "illumine"
    ]
   },
   {
-   "text": "Do I contradict myself? Very well then I contradict myself, (I am large, I contain multitudes.)",
+   "id": "whitman-do-i-contradict-myself-very-well",
+   "kind": "quotation",
+   "text": "Do I contradict myself? / Very well then I contradict myself, / (I am large, I contain multitudes.)",
    "by": "Walt Whitman",
    "source": "Song of Myself, Leaves of Grass",
+   "url": "https://www.poetryfoundation.org/poems/45477/song-of-myself-1892-version",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "becoming",
+    "personal-autonomy",
+    "self"
+   ],
    "a": [
     "illumine",
     "release"
    ]
   },
   {
-   "text": "I loafe and invite my soul, I lean and loafe at my ease observing a spear of summer grass.",
+   "id": "whitman-i-loafe-and-invite-my-soul",
+   "kind": "quotation",
+   "text": "I loafe and invite my soul, / I lean and loafe at my ease observing a spear of summer grass.",
    "by": "Walt Whitman",
    "source": "Song of Myself, Leaves of Grass",
+   "url": "https://www.poetryfoundation.org/poems/45477/song-of-myself-1892-version",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "rest",
+    "embodiment",
+    "body",
+    "joy"
+   ],
    "a": [
     "release"
    ],
@@ -109,86 +1166,163 @@
    ]
   },
   {
-   "text": "I dwell in Possibility – a fairer House than Prose –",
+   "id": "dickinson-i-dwell-in-possibility-a-fairer",
+   "kind": "quotation",
+   "text": "I dwell in Possibility – / A fairer House than Prose –",
    "by": "Emily Dickinson",
    "source": "Poem 466 (Franklin)",
+   "url": "https://www.poetryfoundation.org/poems/52197/i-dwell-in-possibility-466",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "creativity",
+    "create"
+   ],
    "a": [
     "begin"
    ]
   },
   {
-   "text": "“Hope” is the thing with feathers – that perches in the soul –",
+   "id": "dickinson-hope-is-the-thing-with-feathers",
+   "kind": "quotation",
+   "text": "“Hope” is the thing with feathers – / That perches in the soul –",
    "by": "Emily Dickinson",
    "source": "Poem 314 (Franklin)",
+   "url": "https://www.poetryfoundation.org/poems/42889/hope-is-the-thing-with-feathers-314",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "courage"
+   ],
    "a": [
     "begin",
     "build"
    ]
   },
   {
-   "text": "In every walk with nature one receives far more than he seeks.",
+   "id": "muir-in-every-walk-with-nature-one",
+   "kind": "quotation",
+   "text": "…in every walk with Nature one receives far more than he seeks.",
    "by": "John Muir",
    "source": "Steep Trails (1918)",
+   "url": "https://www.nps.gov/jomu/learn/historyculture/john-muir-quotes.htm",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature"
+   ],
    "a": [
     "build",
     "illumine"
    ]
   },
   {
+   "id": "muir-the-mountains-are-calling-and-i",
+   "kind": "quotation",
    "text": "The mountains are calling and I must go.",
    "by": "John Muir",
    "source": "Letter to Sarah Muir Galloway (1873)",
+   "url": "https://www.nps.gov/jomu/learn/historyculture/john-muir-quotes.htm",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "wildness",
+    "nature"
+   ],
    "a": [
     "begin"
    ]
   },
   {
+   "id": "keats-i-am-certain-of-nothing-but",
+   "kind": "quotation",
    "text": "I am certain of nothing but of the holiness of the Heart's affections and the truth of Imagination.",
    "by": "John Keats",
    "source": "Letter to Benjamin Bailey (1817)",
+   "url": "https://www.poetryfoundation.org/articles/69384/selections-from-keatss-letters",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "creativity",
+    "love",
+    "create"
+   ],
    "a": [
     "illumine"
    ]
   },
   {
-   "text": "...capable of being in uncertainties, Mysteries, doubts, without any irritable reaching after fact & reason.",
+   "id": "keats-capable-of-being-in-uncertainties-mysteries",
+   "kind": "quotation",
+   "text": "…capable of being in uncertainties, Mysteries, doubts, without any irritable reaching after fact & reason…",
    "by": "John Keats",
    "source": "Letter to George and Tom Keats (1817), on negative capability",
+   "url": "https://www.poetryfoundation.org/articles/69384/selections-from-keatss-letters",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "uncertainty",
+    "creativity"
+   ],
    "a": [
     "release",
     "begin"
    ]
   },
   {
-   "text": "To see a World in a Grain of Sand and a Heaven in a Wild Flower, hold Infinity in the palm of your hand and Eternity in an hour.",
+   "id": "blake-to-see-a-world-in-a",
+   "kind": "quotation",
+   "text": "To see a World in a Grain of Sand / And a Heaven in a Wild Flower / Hold Infinity in the palm of your hand / And Eternity in an hour",
    "by": "William Blake",
    "source": "Auguries of Innocence",
+   "url": "https://poets.org/poem/auguries-innocence",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature"
+   ],
    "a": [
     "illumine"
    ]
   },
   {
-   "text": "Come forth into the light of things, let Nature be your Teacher.",
+   "id": "wordsworth-come-forth-into-the-light-of",
+   "kind": "quotation",
+   "text": "Come forth into the light of things, / Let Nature be your teacher.",
    "by": "William Wordsworth",
    "source": "The Tables Turned (1798)",
+   "url": "https://www.poetryfoundation.org/poems/45557/the-tables-turned",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature"
+   ],
    "a": [
     "begin",
     "build"
    ]
   },
   {
-   "text": "There lives the dearest freshness deep down things.",
+   "id": "hopkins-there-lives-the-dearest-freshness-deep",
+   "kind": "quotation",
+   "text": "There lives the dearest freshness deep down things…",
    "by": "Gerard Manley Hopkins",
    "source": "God's Grandeur (1877)",
+   "url": "https://www.poetryfoundation.org/poems/44395/gods-grandeur",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature"
+   ],
    "a": [
     "begin",
     "release"
@@ -199,39 +1333,76 @@
    ]
   },
   {
+   "id": "ecclesiastes-to-every-thing-there-is-a",
+   "kind": "quotation",
    "text": "To every thing there is a season, and a time to every purpose under the heaven.",
    "by": "Ecclesiastes 3:1",
    "source": "King James Version",
+   "url": "https://biblehub.com/ecclesiastes/3-1.htm",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "seasonal-rhythms"
+   ],
    "a": [
     "release",
     "illumine"
    ]
   },
   {
-   "text": "All shall be well, and all shall be well, and all manner of thing shall be well.",
+   "id": "norwich-all-shall-be-well-and-all",
+   "kind": "quotation",
+   "text": "…all shall be well, and all shall be well, and all manner of thing shall be well.",
    "by": "Julian of Norwich",
-   "source": "Revelations of Divine Love (modernized)",
+   "source": "Revelations of Divine Love, ch. 27, ed. Warrack",
+   "url": "https://ccel.org/ccel/julian/revelations.xiv.i.html",
+   "ref": "The edition prints “manner [of] thing”; the bracketed word is its editor’s.",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "rest",
+    "grief"
+   ],
    "a": [
     "release"
    ]
   },
   {
-   "text": "Who has seen the wind? Neither I nor you: but when the leaves hang trembling, the wind is passing through.",
+   "id": "rossetti-who-has-seen-the-wind-neither",
+   "kind": "quotation",
+   "text": "Who has seen the wind? / Neither I nor you. / But when the leaves hang trembling, / The wind is passing through.",
    "by": "Christina Rossetti",
    "source": "Sing-Song (1872)",
+   "url": "https://poets.org/poem/who-has-seen-wind",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "intuition"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
-   "text": "That is happiness; to be dissolved into something complete and great.",
+   "id": "cather-that-is-happiness-to-be-dissolved",
+   "kind": "quotation",
+   "text": "…that is happiness; to be dissolved into something complete and great.",
    "by": "Willa Cather",
    "source": "My Ántonia (1918)",
+   "url": "https://www.gutenberg.org/cache/epub/242/pg242.txt",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "belonging",
+    "nature",
+    "joy"
+   ],
    "a": [
     "illumine"
    ],
@@ -241,38 +1412,76 @@
    ]
   },
   {
-   "text": "There are only two or three human stories, and they go on repeating themselves as fiercely as if they had never happened before.",
+   "id": "cather-there-are-only-two-or-three",
+   "kind": "quotation",
+   "text": "…there are only two or three human stories, and they go on repeating themselves as fiercely as if they had never happened before…",
    "by": "Willa Cather",
    "source": "O Pioneers! (1913)",
+   "url": "https://americanliterature.com/author/willa-cather/book/o-pioneers/part-ii-neighboring-fields-chapter-iv",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "relate",
+    "seasonal-rhythms"
+   ],
    "a": [
     "release",
     "illumine"
    ]
   },
   {
-   "text": "...the growing good of the world is partly dependent on unhistoric acts.",
+   "id": "eliot-the-growing-good-of-the-world",
+   "kind": "quotation",
+   "text": "…the growing good of the world is partly dependent on unhistoric acts…",
    "by": "George Eliot",
    "source": "Middlemarch (1871–72)",
+   "url": "https://standardebooks.org/ebooks/george-eliot/middlemarch/text/epilogue",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "devotion",
+    "belonging"
+   ],
    "a": [
     "build"
    ]
   },
   {
+   "id": "gibran-work-is-love-made-visible",
+   "kind": "quotation",
    "text": "Work is love made visible.",
    "by": "Kahlil Gibran",
    "source": "The Prophet (1923)",
+   "url": "https://www.gutenberg.org/files/58585/58585-h/58585-h.htm",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "devotion",
+    "love",
+    "create"
+   ],
    "a": [
     "build"
    ]
   },
   {
+   "id": "gibran-and-forget-not-that-the-earth",
+   "kind": "quotation",
    "text": "And forget not that the earth delights to feel your bare feet and the winds long to play with your hair.",
    "by": "Kahlil Gibran",
    "source": "The Prophet (1923)",
+   "url": "https://www.gutenberg.org/files/58585/58585-h/58585-h.htm",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "embodiment",
+    "nature",
+    "body"
+   ],
    "a": [
     "illumine",
     "build"
@@ -283,114 +1492,170 @@
    ]
   },
   {
+   "id": "gibran-say-not-i-have-found-the",
+   "kind": "quotation",
    "text": "Say not, ‘I have found the truth,’ but rather, ‘I have found a truth.’",
    "by": "Kahlil Gibran",
    "source": "The Prophet (1923)",
+   "url": "https://www.gutenberg.org/files/58585/58585-h/58585-h.htm",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "uncertainty"
+   ],
    "a": [
     "illumine"
    ]
   },
   {
+   "id": "woolf-lock-up-your-libraries-if-you",
+   "kind": "quotation",
    "text": "Lock up your libraries if you like; but there is no gate, no lock, no bolt that you can set upon the freedom of my mind.",
    "by": "Virginia Woolf",
    "source": "A Room of One's Own (1929)",
+   "url": "https://thedewdrop.org/2019/10/25/there-is-no-bolt-that-you-can-set-upon-the-freedom-of-my-mind-virginia-woolf/",
+   "ref": "Checked in an excerpt of the book published by The Dewdrop.",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "personal-autonomy",
+    "creativity",
+    "create"
+   ],
    "a": [
     "build",
     "begin"
    ]
   },
   {
-   "text": "The great revelation perhaps never did come. Instead, there were little daily miracles, illuminations, matches struck unexpectedly in the dark.",
+   "id": "woolf-the-great-revelation-perhaps-never-did",
+   "kind": "quotation",
+   "text": "The great revelation perhaps never did come. Instead there were little daily miracles, illuminations, matches struck unexpectedly in the dark…",
    "by": "Virginia Woolf",
    "source": "To the Lighthouse (1927)",
+   "url": "https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse/text/chapter-3-3",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "joy",
+    "uncertainty"
+   ],
    "a": [
     "illumine",
     "release"
    ]
   },
   {
+   "id": "stevenson-for-my-part-i-travel-not",
+   "kind": "quotation",
    "text": "For my part, I travel not to go anywhere, but to go. I travel for travel's sake. The great affair is to move.",
    "by": "Robert Louis Stevenson",
    "source": "Travels with a Donkey in the Cévennes (1879)",
+   "url": "https://www.gutenberg.org/files/535/535-h/535-h.htm",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "wildness",
+    "body"
+   ],
    "a": [
     "build",
     "begin"
    ]
   },
   {
-   "text": "The world today is sick to its thin blood for lack of elemental things, for fire before the hands, for water welling from the earth, for air, for the dear earth itself underfoot.",
+   "id": "beston-the-world-to-day-is-sick",
+   "kind": "quotation",
+   "text": "The world to-day is sick to its thin blood for lack of elemental things, for fire before the hands, for water welling from the earth, for air, for the dear earth itself underfoot.",
    "by": "Henry Beston",
    "source": "The Outermost House (1928)",
+   "url": "https://gutenberg.org/cache/epub/73328/pg73328-images.html",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "embodiment",
+    "body"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
-   "text": "Dig within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.",
+   "id": "aurelius-look-within-within-is-the-fountain",
+   "kind": "quotation",
+   "text": "Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.",
    "by": "Marcus Aurelius",
    "source": "Meditations VII.59, tr. George Long (1862)",
+   "url": "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long/text/book-7",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "intuition",
+    "self"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
-   "text": "Nowhere either with more quiet or more freedom from trouble does a man retire than into his own soul.",
+   "id": "aurelius-nowhere-either-with-more-quiet-or",
+   "kind": "quotation",
+   "text": "…nowhere either with more quiet or more freedom from trouble does a man retire than into his own soul…",
    "by": "Marcus Aurelius",
    "source": "Meditations IV.3, tr. George Long (1862)",
+   "url": "https://classics.mit.edu/Antoninus/meditations.4.four.html",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "solitude",
+    "rest"
+   ],
    "a": [
     "release"
    ]
   },
   {
-   "text": "If we had no winter, the spring would not be so pleasant.",
-   "by": "Anne Bradstreet",
-   "source": "Meditations Divine and Moral (1664)",
-   "status": "public-domain",
-   "a": [
-    "release",
-    "begin"
-   ],
-   "s": [
-    "winter"
-   ]
-  },
-  {
-   "text": "If you look the right way, you can see that the whole world is a garden.",
-   "by": "Frances Hodgson Burnett",
-   "source": "The Secret Garden (1911)",
-   "status": "public-domain",
-   "a": [
-    "build",
-    "illumine"
-   ],
-   "s": [
-    "spring",
-    "summer"
-   ]
-  },
-  {
-   "text": "Isn't it nice to think that tomorrow is a new day with no mistakes in it yet?",
+   "id": "montgomery-isnt-it-nice-to-think-that",
+   "kind": "quotation",
+   "text": "…isn’t it nice to think that tomorrow is a new day with no mistakes in it yet?",
    "by": "L. M. Montgomery",
    "source": "Anne of Green Gables (1908)",
+   "url": "https://etc.usf.edu/lit2go/53/anne-of-green-gables/1028/chapter-21-a-new-departure-in-flavorings/",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "becoming"
+   ],
    "a": [
     "begin"
    ]
   },
   {
+   "id": "montgomery-im-so-glad-i-live-in",
+   "kind": "quotation",
    "text": "I'm so glad I live in a world where there are Octobers.",
    "by": "L. M. Montgomery",
    "source": "Anne of Green Gables (1908)",
+   "url": "https://etc.usf.edu/lit2go/53/anne-of-green-gables/1022/chapter-16-diana-is-invited-to-tea-with-tragic-results/",
    "status": "public-domain",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "seasonal-rhythms",
+    "nature",
+    "joy"
+   ],
    "a": [
     "illumine"
    ],
@@ -399,189 +1664,344 @@
    ]
   },
   {
+   "id": "rilke-have-patience-with-everything-unresolved-in",
+   "kind": "quotation",
    "text": "Have patience with everything unresolved in your heart, and try to love the questions themselves, like locked rooms and like books written in a very foreign tongue.",
    "by": "Rainer Maria Rilke",
    "source": "Letters to a Young Poet (1903), translated for Internal Tides",
+   "url": "https://www.csus.edu/indiv/o/obriene/art206/Readings/rainer-maria-rilke-letters-to-a-young-poet.pdf",
+   "ref": "The app’s own translation, compared with a published English translation, not with the German. In the letter of July 16, 1903.",
    "status": "translation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "uncertainty"
+   ],
    "a": [
     "release",
     "begin"
    ]
   },
   {
+   "id": "rilke-live-the-questions-now",
+   "kind": "quotation",
    "text": "Live the questions now.",
    "by": "Rainer Maria Rilke",
    "source": "Letters to a Young Poet (1903), translated for Internal Tides",
+   "url": "https://www.csus.edu/indiv/o/obriene/art206/Readings/rainer-maria-rilke-letters-to-a-young-poet.pdf",
+   "ref": "The app’s own translation, compared with a published English translation, not with the German. In the letter of July 16, 1903.",
    "status": "translation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "uncertainty",
+    "becoming"
+   ],
    "a": [
     "begin",
     "build"
    ]
   },
   {
+   "id": "rilke-go-into-yourself",
+   "kind": "quotation",
    "text": "Go into yourself.",
    "by": "Rainer Maria Rilke",
    "source": "Letters to a Young Poet (1903), translated for Internal Tides",
+   "url": "https://www.csus.edu/indiv/o/obriene/art206/Readings/rainer-maria-rilke-letters-to-a-young-poet.pdf",
+   "ref": "The app’s own translation, compared with a published English translation, not with the German. In the letter of February 17, 1903.",
    "status": "translation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "solitude",
+    "intuition",
+    "self"
+   ],
    "a": [
     "release"
    ]
   },
   {
+   "id": "rilke-let-everything-happen-to-you-beauty",
+   "kind": "quotation",
    "text": "Let everything happen to you: beauty and terror. Just keep going. No feeling is the farthest.",
    "by": "Rainer Maria Rilke",
    "source": "The Book of Hours (1905), translated for Internal Tides",
+   "url": "https://projekt-gutenberg.org/authors/rainer-maria-rilke/books/das-stunden-buch/chapter/2",
+   "ref": "The app’s own translation, checked against the German: “Laß dir Alles geschehn: Schönheit und Schrecken. Man muß nur gehn: Kein Gefühl ist das fernste.”",
    "status": "translation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "courage",
+    "emotional-awareness",
+    "shadow"
+   ],
    "a": [
     "build",
     "release"
    ]
   },
   {
+   "id": "tzu-the-highest-good-is-like-water",
+   "kind": "quotation",
    "text": "The highest good is like water.",
    "by": "Lao Tzu",
    "source": "Tao Te Ching, ch. 8, translated for Internal Tides",
+   "url": "https://economics.uwo.ca/faculty/zheng/other_writings/bookLaoTzu.pdf",
+   "ref": "The app’s own translation; checked against the Chinese, printed there as 上善如水.",
    "status": "translation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature",
+    "rest"
+   ],
    "a": [
     "release"
    ]
   },
   {
+   "id": "tzu-a-journey-of-a-thousand-miles",
+   "kind": "quotation",
    "text": "A journey of a thousand miles begins beneath one's feet.",
    "by": "Lao Tzu",
    "source": "Tao Te Ching, ch. 64, translated for Internal Tides",
+   "url": "https://taoism.net/tao-te-ching-chapter-64/",
+   "ref": "The app’s own translation; checked against the Chinese: 千里之行，始於足下.",
    "status": "translation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "courage",
+    "becoming",
+    "future"
+   ],
    "a": [
     "begin"
    ]
   },
   {
+   "id": "seneca-everything-lucilius-belongs-to-others-time",
+   "kind": "quotation",
    "text": "Everything, Lucilius, belongs to others; time alone is ours.",
    "by": "Seneca",
    "source": "Letters to Lucilius 1, translated for Internal Tides",
+   "url": "https://www.uvm.edu/~jbailly/commentaries/letters/seneca1.html",
+   "ref": "The app’s own translation; Latin checked at the source.",
    "status": "translation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "personal-autonomy"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
+   "id": "seneca-claim-yourself-for-yourself",
+   "kind": "quotation",
    "text": "Claim yourself for yourself.",
    "by": "Seneca",
    "source": "Letters to Lucilius 1, translated for Internal Tides",
+   "url": "https://www.uvm.edu/~jbailly/commentaries/letters/seneca1.html",
+   "ref": "The app’s own translation; Latin checked at the source: “vindica te tibi.”",
    "status": "translation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "personal-autonomy",
+    "self"
+   ],
    "a": [
     "begin",
     "build"
    ]
   },
   {
+   "id": "epictetus-some-things-are-within-our-power",
+   "kind": "quotation",
    "text": "Some things are within our power, and some are not.",
    "by": "Epictetus",
    "source": "Enchiridion 1, translated for Internal Tides",
+   "url": "https://classics.mit.edu/Epictetus/epicench.1b.txt",
+   "ref": "The app’s own translation; compared with Elizabeth Carter’s English, not with the Greek.",
    "status": "translation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "personal-autonomy"
+   ],
    "a": [
     "release"
    ]
   },
   {
+   "id": "basho-the-old-pond-a-frog-jumps",
+   "kind": "quotation",
    "text": "The old pond; a frog jumps in, the sound of water.",
    "by": "Matsuo Bashō",
    "source": "haiku (1686), translated for Internal Tides",
+   "url": "https://www.bopsecrets.org/gateway/passages/basho-frog.htm",
+   "ref": "The app’s own translation; checked against the Japanese: furu ike ya / kawazu tobikomu / mizu no oto.",
    "status": "translation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature"
+   ],
    "a": [
     "release",
     "illumine"
    ]
   },
   {
+   "id": "issa-this-world-of-dew-is-a",
+   "kind": "quotation",
    "text": "This world of dew is a world of dew, and yet, and yet.",
    "by": "Kobayashi Issa",
-   "source": "haiku (1819), translated for Internal Tides",
+   "source": "haiku written after his daughter’s death, translated for Internal Tides",
+   "url": "https://www2.cs.arizona.edu/~kece/Personal/Poems/issa.html",
+   "ref": "The app’s own translation; checked against the Japanese: tsuyu no yo wa / tsuyu no yo nagara / sari nagara.",
    "status": "translation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "grief",
+    "love"
+   ],
    "a": [
     "release",
     "illumine"
    ]
   },
   {
-   "text": "Instructions for living a life: Pay attention. Be astonished. Tell about it.",
-   "by": "Mary Oliver",
-   "source": "Sometimes, in Red Bird (2008)",
-   "status": "short-quotation",
-   "a": [
-    "illumine",
-    "begin"
-   ]
-  },
-  {
-   "text": "Attention is the beginning of devotion.",
-   "by": "Mary Oliver",
-   "source": "Upstream: Selected Essays (2016)",
-   "status": "short-quotation",
-   "a": [
-    "build"
-   ]
-  },
-  {
-   "text": "It is good to have an end to journey toward; but it is the journey that matters, in the end.",
+   "id": "guin-it-is-good-to-have-an",
+   "kind": "quotation",
+   "text": "It is good to have an end to journey towards; but it is the journey that matters, in the end.",
    "by": "Ursula K. Le Guin",
    "source": "The Left Hand of Darkness (1969)",
+   "url": "https://quoteinvestigator.com/2021/07/29/journey-matters/",
+   "ref": "Quote Investigator checked it against scans of the Ace edition, ch. 15, p. 220.",
    "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "becoming",
+    "future"
+   ],
    "a": [
     "build",
     "release"
    ]
   },
   {
+   "id": "carson-those-who-contemplate-the-beauty-of",
+   "kind": "quotation",
    "text": "Those who contemplate the beauty of the earth find reserves of strength that will endure as long as life lasts.",
    "by": "Rachel Carson",
    "source": "The Sense of Wonder (1965)",
+   "url": "https://www.themarginalian.org/2013/12/23/rachel-carson-on-wonder/",
+   "ref": "Block-quoted from Carson by The Marginalian.",
    "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-25",
+   "themes": [
+    "nature"
+   ],
    "a": [
     "illumine",
     "release"
    ]
   },
   {
+   "id": "reflection-devotion-can-be-steady-without-being",
+   "kind": "reflection",
    "text": "Devotion can be steady without being relentless.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "devotion",
+    "rest"
+   ],
    "a": [
     "build"
    ]
   },
   {
+   "id": "reflection-the-tide-does-not-apologize-for",
+   "kind": "reflection",
    "text": "The tide does not apologize for going out.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "rest",
+    "seasonal-rhythms",
+    "nature"
+   ],
    "a": [
     "release"
    ]
   },
   {
+   "id": "reflection-a-seed-does-not-ask-whether",
+   "kind": "reflection",
    "text": "A seed does not ask whether it is ready. It waits for warmth, and then it begins.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "becoming",
+    "nature"
+   ],
    "a": [
     "begin"
    ]
   },
   {
+   "id": "reflection-curiosity-asks-what-is-here-evaluation",
+   "kind": "reflection",
    "text": "Curiosity asks what is here. Evaluation asks whether it is good enough. Only one of them lets you see.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "emotional-awareness",
+    "self"
+   ],
    "a": [
     "build",
     "illumine"
    ]
   },
   {
+   "id": "reflection-rest-is-not-the-opposite-of",
+   "kind": "reflection",
    "text": "Rest is not the opposite of the work. It is the dark half of the moon.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "rest",
+    "seasonal-rhythms"
+   ],
    "a": [
     "release"
+   ],
+   "phases": [
+    "waning-crescent"
    ]
   },
   {
+   "id": "reflection-the-redwoods-grew-tall-by-staying",
+   "kind": "reflection",
    "text": "The redwoods grew tall by staying where they were rooted.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "belonging"
+   ],
    "a": [
     "build"
    ],
@@ -591,22 +2011,43 @@
    ]
   },
   {
+   "id": "reflection-you-are-allowed-to-be-a",
+   "kind": "reflection",
    "text": "You are allowed to be a beginner for as long as it takes.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "becoming",
+    "self"
+   ],
    "a": [
     "begin"
    ]
   },
   {
+   "id": "reflection-what-you-tend-tends-you-back",
+   "kind": "reflection",
    "text": "What you tend, tends you back.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "devotion",
+    "love"
+   ],
    "a": [
     "build"
    ]
   },
   {
+   "id": "reflection-not-every-season-is-a-harvest",
+   "kind": "reflection",
    "text": "Not every season is a harvest. Some are for roots.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "rest",
+    "seasonal-rhythms"
+   ],
    "a": [
     "release",
     "begin"
@@ -616,38 +2057,63 @@
    ]
   },
   {
+   "id": "reflection-the-full-moon-does-not-try",
+   "kind": "reflection",
    "text": "The full moon does not try to shine. It simply turns its whole face toward the light.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "self"
+   ],
    "a": [
     "illumine"
+   ],
+   "phases": [
+    "full"
    ]
   },
   {
-   "text": "An intention is a direction, not a destination.",
-   "status": "original",
-   "a": [
-    "begin"
-   ]
-  },
-  {
+   "id": "reflection-enough-is-a-place-you-can",
+   "kind": "reflection",
    "text": "Enough is a place you can live, not a line you have to cross.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "rest",
+    "personal-autonomy"
+   ],
    "a": [
     "illumine",
     "release"
    ]
   },
   {
+   "id": "reflection-the-ocean-holds-its-warmth-longer",
+   "kind": "reflection",
    "text": "The ocean holds its warmth longer than the land. Some kinds of care are like that: slow to arrive, slow to leave.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "love",
+    "nature",
+    "relate"
+   ],
    "a": [
     "release",
     "illumine"
    ]
   },
   {
+   "id": "reflection-ice-records-every-winter-it-has",
+   "kind": "reflection",
    "text": "Ice records every winter it has known, layer by layer, without judging any of them.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "seasonal-rhythms"
+   ],
    "a": [
     "illumine",
     "release"
@@ -657,78 +2123,148 @@
    ]
   },
   {
+   "id": "reflection-sometimes-the-bravest-thing-is-to",
+   "kind": "reflection",
    "text": "Sometimes the bravest thing is to stay with what is true, gently, for one more breath.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "courage",
+    "emotional-awareness"
+   ],
    "a": [
     "build",
     "illumine"
    ]
   },
   {
+   "id": "reflection-fog-does-not-hide-the-forest",
+   "kind": "reflection",
    "text": "Fog does not hide the forest. It only asks you to walk closer.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "uncertainty",
+    "nature"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
+   "id": "reflection-your-worth-was-never-the-thing",
+   "kind": "reflection",
    "text": "Your worth was never the thing being measured.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "belonging",
+    "self"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
+   "id": "reflection-make-it-beautiful-or-make-it",
+   "kind": "reflection",
    "text": "Make it beautiful, or make it badly, but make it for the joy of making.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "creativity",
+    "create"
+   ],
    "a": [
     "build",
     "begin"
    ]
   },
   {
+   "id": "reflection-a-cycle-is-not-a-circle",
+   "kind": "reflection",
    "text": "A cycle is not a circle. Each time around, you return a little changed.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "becoming",
+    "seasonal-rhythms"
+   ],
    "a": [
     "release",
     "begin"
    ]
   },
   {
+   "id": "reflection-the-moon-is-always-whole-what",
+   "kind": "reflection",
    "text": "The Moon is always whole. What changes is how much of it we can see.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "becoming",
+    "nature"
+   ],
    "a": [
     "illumine",
     "release"
    ]
   },
   {
+   "id": "reflection-there-is-a-kind-of-strength",
+   "kind": "reflection",
    "text": "There is a kind of strength that looks, from the outside, exactly like softness.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "courage"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
+   "id": "reflection-the-trail-is-not-a-test",
+   "kind": "reflection",
    "text": "The trail is not a test. It is a way of being in the mountains.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "embodiment",
+    "body"
+   ],
    "a": [
     "build"
    ]
   },
   {
+   "id": "reflection-you-can-care-deeply-without-carrying",
+   "kind": "reflection",
    "text": "You can care deeply without carrying everything.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "love",
+    "rest",
+    "relate"
+   ],
    "a": [
     "release"
    ]
   },
   {
+   "id": "reflection-the-light-returns-a-minute-at",
+   "kind": "reflection",
    "text": "The light returns a minute at a time. So does almost everything.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "seasonal-rhythms"
+   ],
    "a": [
     "begin"
    ],
@@ -737,267 +2273,362 @@
    ]
   },
   {
+   "id": "reflection-play-is-how-the-wild-animals",
+   "kind": "reflection",
    "text": "Play is how the wild animals learn. It might be how we do, too.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "joy",
+    "wildness"
+   ],
    "a": [
     "begin",
     "build"
    ]
   },
   {
+   "id": "reflection-a-boundary-is-a-shoreline-the",
+   "kind": "reflection",
    "text": "A boundary is a shoreline: the place where you meet the sea and remain yourself.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "personal-autonomy",
+    "relate"
+   ],
    "a": [
     "build"
    ]
   },
   {
+   "id": "reflection-let-the-question-be-a-lantern",
+   "kind": "reflection",
    "text": "Let the question be a lantern, not a verdict.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "uncertainty",
+    "intuition"
+   ],
    "a": [
     "begin",
     "build"
    ]
   },
   {
+   "id": "reflection-every-ending-is-also-a-clearing",
+   "kind": "reflection",
    "text": "Every ending is also a clearing.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "grief",
+    "becoming"
+   ],
    "a": [
     "release"
    ]
   },
   {
+   "id": "reflection-the-slow-work-is-still-work",
+   "kind": "reflection",
    "text": "The slow work is still work.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "devotion",
+    "create"
+   ],
    "a": [
     "build"
    ]
   },
   {
+   "id": "reflection-wonder-is-just-attention-that-has",
+   "kind": "reflection",
    "text": "Wonder is just attention that has stopped being in a hurry.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "joy"
+   ],
    "a": [
     "illumine"
    ]
   },
   {
+   "id": "reflection-you-do-not-have-to-earn",
+   "kind": "reflection",
    "text": "You do not have to earn the sunset.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "rest",
+    "joy"
+   ],
    "a": [
     "illumine",
     "release"
    ]
   },
   {
+   "id": "reflection-roots-grow-in-the-dark-and",
+   "kind": "reflection",
    "text": "Roots grow in the dark and no one applauds them.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "becoming",
+    "nature"
+   ],
    "a": [
     "begin",
     "release"
    ]
   },
   {
+   "id": "reflection-ambition-can-be-a-fire-you",
+   "kind": "reflection",
    "text": "Ambition can be a fire you warm your hands at, or one that burns the house down. Choose the hearth.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "devotion",
+    "create"
+   ],
    "a": [
     "build"
    ]
   },
   {
+   "id": "reflection-the-body-keeps-a-quieter-older",
+   "kind": "reflection",
    "text": "The body keeps a quieter, older calendar than the one on the wall.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "embodiment",
+    "seasonal-rhythms",
+    "body"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
+   "id": "reflection-what-if-the-unfinished-thing-is",
+   "kind": "reflection",
    "text": "What if the unfinished thing is exactly where it should be?",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "uncertainty",
+    "rest"
+   ],
    "a": [
     "release"
    ]
   },
   {
-   "text": "Abundance is often just noticing.",
-   "status": "original",
-   "a": [
-    "illumine"
-   ]
-  },
-  {
+   "id": "reflection-let-your-life-be-a-rhythm",
+   "kind": "reflection",
    "text": "Let your life be a rhythm, not a ranking.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "seasonal-rhythms",
+    "rest"
+   ],
    "a": [
     "build",
     "release"
    ]
   },
   {
+   "id": "reflection-the-sea-is-never-finished-and",
+   "kind": "reflection",
    "text": "The sea is never finished, and it is never failing.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "rest"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
-   "text": "Begin small enough that you cannot say no.",
-   "status": "original",
-   "a": [
-    "begin"
-   ]
-  },
-  {
-   "text": "Some truths arrive like the tide: slowly, and then all at once.",
-   "status": "original",
-   "a": [
-    "illumine"
-   ]
-  },
-  {
+   "id": "reflection-a-day-without-achievement-can-still",
+   "kind": "reflection",
    "text": "A day without achievement can still be a day full of life.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "rest",
+    "joy"
+   ],
    "a": [
     "release",
     "illumine"
    ]
   },
   {
+   "id": "reflection-the-cats-do-not-wonder-whether",
+   "kind": "reflection",
    "text": "The cats do not wonder whether they deserve the sunny spot.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "rest",
+    "joy",
+    "home"
+   ],
    "a": [
     "release",
     "illumine"
    ]
   },
   {
-   "text": "Every expert was once delighted to be confused.",
-   "status": "original",
-   "a": [
-    "begin",
-    "build"
-   ]
-  },
-  {
+   "id": "reflection-the-mountain-does-not-care-how",
+   "kind": "reflection",
    "text": "The mountain does not care how fast you climb. It only asks that you pay attention.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "devotion"
+   ],
    "a": [
     "build"
    ]
   },
   {
-   "text": "Listening is a form of love that needs no words.",
-   "status": "original",
-   "a": [
-    "illumine",
-    "release"
-   ]
-  },
-  {
+   "id": "reflection-you-can-hold-a-dream-lightly",
+   "kind": "reflection",
    "text": "You can hold a dream lightly and still hold it close.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "future",
+    "devotion"
+   ],
    "a": [
     "begin",
     "build"
    ]
   },
   {
+   "id": "reflection-darkness-is-where-the-moon-goes",
+   "kind": "reflection",
    "text": "Darkness is where the Moon goes to begin again.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "seasonal-rhythms",
+    "rest"
+   ],
    "a": [
     "release",
     "begin"
+   ],
+   "phases": [
+    "waning-crescent",
+    "new"
    ]
   },
   {
-   "text": "Some days the practice is simply showing up as yourself.",
-   "status": "original",
-   "a": [
-    "build"
-   ]
-  },
-  {
-   "text": "The most honest compass is the thing that makes you lose track of time.",
-   "status": "original",
-   "a": [
-    "build",
-    "illumine"
-   ]
-  },
-  {
-   "text": "Grief and gratitude are often holding hands.",
-   "status": "original",
-   "a": [
-    "illumine",
-    "release"
-   ]
-  },
-  {
-   "text": "It is not too late. It is the right time for whatever you are able to do now.",
-   "status": "original",
-   "a": [
-    "begin"
-   ]
-  },
-  {
+   "id": "reflection-the-waning-moon-is-not-losing",
+   "kind": "reflection",
    "text": "The waning moon is not losing. It is letting go.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "seasonal-rhythms",
+    "rest"
+   ],
    "a": [
     "release"
+   ],
+   "phases": [
+    "waning-gibbous",
+    "last-quarter",
+    "waning-crescent"
    ]
   },
   {
-   "text": "A rhythm bends. A routine breaks. Choose what bends.",
-   "status": "original",
-   "a": [
-    "build"
-   ]
-  },
-  {
+   "id": "reflection-there-is-no-deadline-on-becoming",
+   "kind": "reflection",
    "text": "There is no deadline on becoming yourself.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "becoming",
+    "self"
+   ],
    "a": [
     "release",
     "begin"
    ]
   },
   {
+   "id": "reflection-the-quiet-is-not-empty-it",
+   "kind": "reflection",
    "text": "The quiet is not empty. It is full of things too soft to hear over the noise.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "solitude",
+    "rest"
+   ],
    "a": [
     "release"
    ]
   },
   {
+   "id": "reflection-meaning-is-made-in-ordinary-hours",
+   "kind": "reflection",
    "text": "Meaning is made in ordinary hours.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "home",
+    "joy"
+   ],
    "a": [
     "build",
     "illumine"
    ]
   },
   {
+   "id": "reflection-give-the-unfinished-thing-a-blessing",
+   "kind": "reflection",
    "text": "Give the unfinished thing a blessing instead of a deadline.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "rest",
+    "creativity",
+    "create"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
-   "text": "The wildflowers do not compete. They bloom in turn.",
-   "status": "original",
-   "a": [
-    "illumine"
-   ],
-   "s": [
-    "spring"
-   ]
-  },
-  {
+   "id": "reflection-in-summer-let-the-long-light",
+   "kind": "reflection",
    "text": "In summer, let the long light be enough reason to stay outside.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "joy",
+    "nature"
+   ],
    "a": [
     "illumine"
    ],
@@ -1006,8 +2637,16 @@
    ]
   },
   {
+   "id": "reflection-the-gold-hills-are-not-dying",
+   "kind": "reflection",
    "text": "The gold hills are not dying. They are resting in the sun.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "rest",
+    "seasonal-rhythms"
+   ],
    "a": [
     "release",
     "illumine"
@@ -1018,18 +2657,15 @@
    ]
   },
   {
-   "text": "Autumn teaches the art of letting go beautifully.",
-   "status": "original",
-   "a": [
-    "release"
-   ],
-   "s": [
-    "autumn"
-   ]
-  },
-  {
+   "id": "reflection-winter-rain-is-the-forest-drinking",
+   "kind": "reflection",
    "text": "Winter rain is the forest drinking deeply for the year ahead.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "seasonal-rhythms"
+   ],
    "a": [
     "release",
     "build"
@@ -1039,8 +2675,15 @@
    ]
   },
   {
+   "id": "reflection-spring-is-the-earth-saying-yes",
+   "kind": "reflection",
    "text": "Spring is the earth saying yes before it knows how.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "seasonal-rhythms"
+   ],
    "a": [
     "begin"
    ],
@@ -1049,239 +2692,303 @@
    ]
   },
   {
+   "id": "reflection-you-do-not-need-permission-to",
+   "kind": "reflection",
    "text": "You do not need permission to be curious.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "personal-autonomy"
+   ],
    "a": [
     "begin"
    ]
   },
   {
-   "text": "Your attention is a garden. Plant it with what you love.",
-   "status": "original",
-   "a": [
-    "build",
-    "begin"
-   ]
-  },
-  {
+   "id": "reflection-even-the-deepest-ocean-currents-take",
+   "kind": "reflection",
    "text": "Even the deepest ocean currents take a thousand years to come home.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "home"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
+   "id": "reflection-the-light-you-see-from-a",
+   "kind": "reflection",
    "text": "The light you see from a star left it long ago. Some gifts take time to arrive.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature"
+   ],
    "a": [
     "illumine"
    ]
   },
   {
-   "text": "Trust is a muscle that grows when you rest it on something.",
-   "status": "original",
-   "a": [
-    "build"
-   ]
-  },
-  {
+   "id": "reflection-every-handhold-is-a-small-decision",
+   "kind": "reflection",
    "text": "Every handhold is a small decision to keep going.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "courage",
+    "embodiment",
+    "body"
+   ],
    "a": [
     "build"
    ]
   },
   {
-   "text": "Practice is a love letter written over and over.",
-   "status": "original",
-   "a": [
-    "build"
-   ]
-  },
-  {
+   "id": "reflection-your-life-is-not-a-draft",
+   "kind": "reflection",
    "text": "Your life is not a draft for a better one.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "self",
+    "personal-autonomy"
+   ],
    "a": [
     "illumine",
     "release"
    ]
   },
   {
+   "id": "reflection-clarity-often-comes-after-you-stop",
+   "kind": "reflection",
    "text": "Clarity often comes after you stop squinting.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "intuition"
+   ],
    "a": [
     "illumine",
     "release"
    ]
   },
   {
+   "id": "reflection-being-seen-begins-with-seeing-yourself",
+   "kind": "reflection",
    "text": "Being seen begins with seeing yourself kindly.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "self"
+   ],
    "a": [
     "illumine"
    ]
   },
   {
+   "id": "reflection-the-swell-rises-and-falls-and",
+   "kind": "reflection",
    "text": "The swell rises and falls and is never less the ocean.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "emotional-awareness"
+   ],
    "a": [
     "release",
     "illumine"
    ]
   },
   {
-   "text": "Courage can be quiet enough that only you hear it.",
-   "status": "original",
-   "a": [
-    "build"
-   ]
-  },
-  {
+   "id": "reflection-there-is-always-one-more-beautiful",
+   "kind": "reflection",
    "text": "There is always one more beautiful thing than you have time to notice. Notice one.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "joy",
+    "nature"
+   ],
    "a": [
     "illumine"
    ]
   },
   {
+   "id": "reflection-a-song-sung-badly-is-still",
+   "kind": "reflection",
    "text": "A song sung badly is still a song.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "creativity",
+    "joy",
+    "create"
+   ],
    "a": [
     "begin",
     "build"
    ]
   },
   {
+   "id": "reflection-you-can-change-your-mind-and",
+   "kind": "reflection",
    "text": "You can change your mind and still be the same person. More so, perhaps.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "personal-autonomy",
+    "becoming",
+    "self"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
+   "id": "reflection-rooted-things-can-still-sway",
+   "kind": "reflection",
    "text": "Rooted things can still sway.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "belonging",
+    "embodiment",
+    "body"
+   ],
    "a": [
     "build",
     "release"
    ]
   },
   {
-   "text": "The night sky is the oldest book we have, and every page is still open.",
-   "status": "original",
-   "a": [
-    "illumine",
-    "begin"
-   ]
-  },
-  {
+   "id": "reflection-slow-down-enough-to-hear-what",
+   "kind": "reflection",
    "text": "Slow down enough to hear what you already know.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "intuition",
+    "rest"
+   ],
    "a": [
     "release"
    ]
   },
   {
+   "id": "reflection-a-home-is-a-place-where",
+   "kind": "reflection",
    "text": "A home is a place where you are allowed to be unfinished.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "home",
+    "belonging"
+   ],
    "a": [
     "build",
     "release"
    ]
   },
   {
-   "text": "Every new moon, the sky forgives everything.",
-   "status": "original",
-   "a": [
-    "begin"
-   ]
-  },
-  {
+   "id": "reflection-the-tide-returns-so-does-the",
+   "kind": "reflection",
    "text": "The tide returns. So does the light. So will you.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "seasonal-rhythms",
+    "grief"
+   ],
    "a": [
     "release",
     "begin"
    ]
   },
   {
-   "text": "What grows slowly grows deep.",
-   "status": "original",
-   "a": [
-    "build"
-   ]
-  },
-  {
-   "text": "Celebrate the small things; they are most of life.",
-   "status": "original",
-   "a": [
-    "illumine"
-   ]
-  },
-  {
+   "id": "reflection-let-rest-be-a-place-you",
+   "kind": "reflection",
    "text": "Let rest be a place you visit often, not a reward you rarely win.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "rest"
+   ],
    "a": [
     "release"
    ]
   },
   {
-   "text": "The question you keep asking may be the path itself.",
-   "status": "original",
-   "a": [
-    "begin",
-    "build"
-   ]
-  },
-  {
-   "text": "Nature is not in a hurry, and neither is your heart.",
-   "status": "original",
-   "a": [
-    "release"
-   ]
-  },
-  {
-   "text": "Peace is often just a smaller list.",
-   "status": "original",
-   "a": [
-    "release"
-   ]
-  },
-  {
+   "id": "reflection-look-up-the-sky-is-still",
+   "kind": "reflection",
    "text": "Look up: the sky is still doing its ancient, patient work.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature"
+   ],
    "a": [
     "illumine",
     "release"
    ]
   },
   {
+   "id": "reflection-joy-does-not-need-to-be",
+   "kind": "reflection",
    "text": "Joy does not need to be useful to be important.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "joy"
+   ],
    "a": [
     "illumine"
    ]
   },
   {
+   "id": "reflection-to-explore-is-to-love-the",
+   "kind": "reflection",
    "text": "To explore is to love the world without needing to own it.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "nature",
+    "wildness"
+   ],
    "a": [
     "begin",
     "build"
    ]
   },
   {
+   "id": "reflection-you-can-let-go-and-still",
+   "kind": "reflection",
    "text": "You can let go and still remember.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "grief",
+    "love"
+   ],
    "a": [
     "release"
    ]
   },
   {
+   "id": "reflection-a-small-light-in-a-dark",
+   "kind": "reflection",
    "text": "A small light in a dark season is not small at all.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "seasonal-rhythms",
+    "courage"
+   ],
    "a": [
     "begin"
    ],
@@ -1290,91 +2997,132 @@
    ]
   },
   {
-   "text": "Belonging begins where performing ends.",
-   "status": "original",
-   "a": [
-    "illumine"
-   ]
-  },
-  {
-   "text": "The most radical thing may be to enjoy your own life.",
-   "status": "original",
-   "a": [
-    "illumine"
-   ]
-  },
-  {
+   "id": "reflection-not-knowing-is-the-beginning-of",
+   "kind": "reflection",
    "text": "Not knowing is the beginning of every good expedition.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "uncertainty"
+   ],
    "a": [
     "begin"
    ]
   },
   {
+   "id": "reflection-sometimes-the-next-step-is-a",
+   "kind": "reflection",
    "text": "Sometimes the next step is a pause.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "rest",
+    "uncertainty"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
+   "id": "reflection-a-cycle-completes-a-new-one",
+   "kind": "reflection",
    "text": "A cycle completes. A new one begins. You are allowed to be both.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "becoming",
+    "seasonal-rhythms"
+   ],
    "a": [
     "release",
     "begin"
    ]
   },
   {
+   "id": "reflection-whatever-you-love-is-worth-protecting",
+   "kind": "reflection",
    "text": "Whatever you love is worth protecting from the need to prove it.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "love",
+    "creativity",
+    "create"
+   ],
    "a": [
     "build"
    ]
   },
   {
+   "id": "reflection-todays-moon-is-a-little-different",
+   "kind": "reflection",
    "text": "Today's moon is a little different from yesterday's. You are too.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "becoming"
+   ],
    "a": [
     "build",
     "release"
    ]
   },
   {
+   "id": "reflection-the-heart-keeps-time-like-the",
+   "kind": "reflection",
    "text": "The heart keeps time like the tide: in and out, never still, never lost.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "love",
+    "embodiment",
+    "body"
+   ],
    "a": [
     "release",
     "illumine"
    ]
   },
   {
+   "id": "reflection-wild-places-remember-who-you-were",
+   "kind": "reflection",
    "text": "Wild places remember who you were before you were busy.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "wildness",
+    "nature"
+   ],
    "a": [
     "release",
     "build"
    ]
   },
   {
-   "text": "Delight is a form of intelligence.",
-   "status": "original",
-   "a": [
-    "begin",
-    "illumine"
-   ]
-  },
-  {
+   "id": "reflection-let-what-you-love-take-as",
+   "kind": "reflection",
    "text": "Let what you love take as long as it takes.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "devotion",
+    "love"
+   ],
    "a": [
     "build"
    ]
   },
   {
+   "id": "reflection-the-space-you-clear-will-not",
+   "kind": "reflection",
    "text": "The space you clear will not stay empty for long. Choose what fills it.",
    "status": "original",
+   "verified": "original",
+   "themes": [
+    "future",
+    "rest"
+   ],
    "a": [
     "release",
     "begin"

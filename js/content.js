@@ -7,13 +7,41 @@
 //   2. The recurring almanac (content/library/*.json): pools of themes,
 //      prompts, practices and reflections, chosen deterministically from
 //      the lunar phase, Moon sign and season, without repeats until a
-//      pool is exhausted. The same date always produces the same page.
+//      pool is exhausted. A date produces the same page as long as the
+//      library files stay the same; adding or reordering entries can move
+//      later picks (the day's quote is pinned on this device once shown).
 
 import { dayInfo, yearEvents, SIGNS, phaseById, signOf, fmtDeg } from './astro.js';
-import { addDays, parseKey, makeKey, dayOfYear, hash, timeIn, daysInMonth } from './dates.js';
+import { addDays, parseKey, makeKey, dayOfYear, hash, timeIn, daysInMonth, hourIn } from './dates.js';
+
+// Phase lines (by index in phases.json) that only fit some days.
+// "Thin crescent", "sliver" and "almost gone" lines don't fit a Moon more than 30% lit.
+const THIN_LIMIT = 0.3;
+const THIN_LINES = { 'waxing-crescent': [0], 'waning-crescent': [0, 2, 3] };
+// "Tonight" lines don't fit a new or full moon that fell before 5 am local time.
+const OVERNIGHT_HOUR = 5;
+const TONIGHT_LINES = { new: [0, 2], full: [2] };
 
 const LIB_FILES = ['phases', 'signs', 'seasons', 'themes', 'prompts', 'practices', 'quotes',
   'affirmations', 'rituals-moons', 'rituals-seasonal'];
+
+// Quotes and reflections (content/library/quotes.json). Each entry:
+//   id        stable slug, never renamed (a day remembers the id it showed)
+//   kind      "quotation" (a real person's words) or "reflection" (written for Internal Tides)
+//   text, by (author; quotations only), source (book or work), url, ref (bibliographic note)
+//   status    public-domain | translation | short-quotation | original
+//   verified  "confirmed" | "original" (reflections); anything else is not shown
+//   themes    plain-word tags; prompt categories (body, nature, self…) help pairing
+//   a         lunar arcs (begin, build, illumine, release); s seasons; phases (phases.json keys)
+// Older entries without id/kind/verified are read as before.
+export const quoteSlug = (q) => `${(q.by || 'reflection').split(/\s+/).pop()}-${q.text.split(/\s+/).slice(0, 6).join(' ')}`
+  .toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export function normalizeQuotes(list) {
+  return (list || []).map((q) => {
+    const kind = q.kind || (q.status === 'original' || !q.by ? 'reflection' : 'quotation');
+    return { ...q, id: q.id || quoteSlug(q), kind, verified: q.verified || (kind === 'reflection' ? 'original' : 'legacy') };
+  }).filter((q) => ['confirmed', 'original', 'legacy'].includes(q.verified) && q.text);
+}
 
 export class Almanac {
   constructor(loadJSON) {
@@ -26,7 +54,7 @@ export class Almanac {
   async init(extraYears = []) {
     const lib = {};
     await Promise.all(LIB_FILES.map(async (f) => { lib[f] = await this.loadJSON(`content/library/${f}.json`); }));
-    lib.quotes = lib.quotes.quotes;
+    lib.quotes = normalizeQuotes(lib.quotes.quotes);
     this.lib = lib;
     let index = { years: [] };
     try { index = await this.loadJSON('content/years/index.json'); } catch { /* none */ }
@@ -55,11 +83,15 @@ export class Almanac {
   }
 
   // ---------- deterministic yearly plan ----------
-  planYear(year, tz, prefs = {}) {
-    const pk = `${year}|${tz}|${(prefs.interests || []).join(',')}|${prefs.shadow || ''}`;
+  planYear(year, tz, prefs = {}, carry = true) {
+    const pk = `${year}|${tz}|${(prefs.interests || []).join(',')}|${prefs.shadow || ''}|${carry}`;
     if (this.plans.has(pk)) return this.plans.get(pk);
     const { themes, prompts, practices, quotes, affirmations } = this.lib;
     const used = { th: new Map(), pr: new Map(), pa: new Map(), qu: new Map(), af: new Map() };
+    // Remember the quotes from the end of last year, so one doesn't return days after New Year.
+    if (carry) {
+      for (const p of this.planYear(year - 1, tz, prefs, false).values()) if (p.i >= 300) used.qu.set(p.qu, p.i - 366);
+    }
     const plan = new Map();
     const interests = (prefs.interests || []).map((s) => s.toLowerCase());
     let prevCat = null;
@@ -96,7 +128,8 @@ export class Almanac {
         const tags = p.tags || [];
         return interests.some((t) => tags.some((g) => g.includes(t) || t.includes(g))) ? 35 : 0;
       });
-      const qu = best(quotes, used.qu);
+      // Quotes also lean toward the exact phase and the day's prompt category.
+      const qu = best(quotes, used.qu, (q) => (q.phases && q.phases.includes(d.phaseId) ? 30 : 0) + (q.themes && q.themes.includes(prompts[pr].c) ? 20 : 0));
       const af = (h % 5) < 3 ? best(affirmations, used.af) : null;
       plan.set(k, { th, pr, pa, qu, af, i });
       k = addDays(k, 1);
@@ -123,7 +156,15 @@ export class Almanac {
 
     const eyebrow = [d.phase.name, `Moon in ${moonSign}`, cap(d.season.label)].join(' · ');
     const theme = L.themes[plan.th];
-    const phaseLine = phaseData.lines[doy % phaseData.lines.length];
+    // A few phase lines describe the sky too narrowly. Skip one only on a day it would be
+    // wrong, moving to the next line, so every other day keeps its usual sentence.
+    const overnight = !!(d.principal && hourIn(d.principal.date, tz) < OVERNIGHT_HOUR);
+    const avoid = new Set();
+    if (d.moon.illum > THIN_LIMIT) (THIN_LINES[d.phaseId] || []).forEach((i) => avoid.add(i));
+    if (overnight) (TONIGHT_LINES[d.phaseId] || []).forEach((i) => avoid.add(i));
+    let li = doy % phaseData.lines.length;
+    for (let n = 0; n < phaseData.lines.length && avoid.has(li); n++) li = (li + 1) % phaseData.lines.length;
+    const phaseLine = phaseData.lines[li];
     const signLine = signData.lines[(doy * 3 + 1) % signData.lines.length];
 
     const page = {
@@ -143,6 +184,16 @@ export class Almanac {
       thread: phaseData.thread,
       source: (cur.title || cur.prompt || cur.paragraph) ? 'curated' : 'almanac',
       curatedNote: cur.note || null,
+      overnight,
+      // Which calculated ingredients the words above actually used (for Anatomy of Today).
+      uses: {
+        phaseLine: !cur.paragraph,
+        signLine: !cur.paragraph,
+        theme: !cur.paragraph || !cur.title,
+        prompt: !cur.prompt,
+        quote: !cur.quote,
+        practice: !cur.practice,
+      },
       special: false,
     };
 
@@ -156,7 +207,7 @@ export class Almanac {
       page.rituals.push({
         kind: isNew ? 'new' : 'full',
         heading: `${isNew ? 'New Moon' : 'Full Moon'} in ${d.principal.sign}`,
-        when: `${timeIn(d.principal.date, tz)}`,
+        when: overnight ? `${timeIn(d.principal.date, tz)}, in the night before this morning` : `${timeIn(d.principal.date, tz)}`,
         moonName: d.principal.moonName || null,
         ...r,
       });

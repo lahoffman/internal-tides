@@ -13,7 +13,7 @@ const SAVED_MAX = 12;
 
 const DEFAULT_PREFS = {
   technique: 'box', rhythms: {}, track: 'hum', musicVol: 0.5, cueStyle: 'click', cueVol: 0.7,
-  accent: true, closing: true, minutes: 5, mode: 'finish', showOrb: true, showCounts: true,
+  accent: true, closing: true, pulse: false, pulseVol: 0.5, minutes: 5, mode: 'finish', showOrb: true, showCounts: true,
 };
 
 let lib = null;          // { types, techniques, tracks }
@@ -147,6 +147,8 @@ function render(root, topbar, locals) {
       <p class="label" style="margin-top:16px">Breath cue</p>
       <div class="b-chips">${E.CUE_STYLES.map((c) => `<button class="chip ${c.id === prefs.cueStyle ? 'sel' : ''}" data-cue="${c.id}">${esc(c.name)}</button>`).join('')}</div>
       <div class="b-slider"><label for="cvol">Cue</label><input type="range" id="cvol" min="0" max="1" step="0.05" value="${prefs.cueVol}"><button class="b-link" id="testCue">Listen</button></div>
+      <label class="b-check"><input type="checkbox" id="pulse" ${prefs.pulse ? 'checked' : ''}> Second pulse: a soft tick every second within each phase</label>
+      ${prefs.pulse ? `<div class="b-slider"><label for="pvol">Pulse</label><input type="range" id="pvol" min="0" max="1" step="0.05" value="${prefs.pulseVol}"><button class="b-link" id="testPulse">Listen</button></div>` : ''}
       <label class="b-check"><input type="checkbox" id="accent" ${prefs.accent ? 'checked' : ''}> A lower tone at the start of each breath</label>
       <label class="b-check"><input type="checkbox" id="closing" ${prefs.closing ? 'checked' : ''}> A soft chime at the end</label>
     </section>
@@ -254,6 +256,10 @@ function wire(root, topbar) {
   $('#cvol').addEventListener('change', () => testCue());
   $('#testCue').addEventListener('click', () => testCue());
   $$('[data-cue]').forEach((b) => b.addEventListener('click', () => { prefs.cueStyle = b.dataset.cue; savePrefs(); testCue(); rerender(); }));
+  $('#pulse').addEventListener('change', (e) => { prefs.pulse = e.target.checked; savePrefs(); rerender(); });
+  $('#pvol')?.addEventListener('input', (e) => { prefs.pulseVol = +e.target.value; E.setPulseVolume(prefs.pulseVol); savePrefs(); });
+  $('#pvol')?.addEventListener('change', () => testPulse());
+  $('#testPulse')?.addEventListener('click', () => testPulse());
   for (const k of ['accent', 'closing', 'showOrb', 'showCounts']) $(`#${k}`).addEventListener('change', (e) => { prefs[k] = e.target.checked; savePrefs(); });
 
   // length
@@ -274,7 +280,7 @@ function wire(root, topbar) {
   $('#saveFav').addEventListener('click', async () => {
     const name = prompt('Name this setup', suggestName());
     if (!name || !name.trim()) return;
-    const snap = { technique: prefs.technique, rhythms: { [prefs.technique]: clonePhases(phasesFor(prefs.technique)) }, track: prefs.track, musicVol: prefs.musicVol, cueStyle: prefs.cueStyle, cueVol: prefs.cueVol, accent: prefs.accent, closing: prefs.closing, minutes: prefs.minutes, mode: prefs.mode, showOrb: prefs.showOrb, showCounts: prefs.showCounts };
+    const snap = { technique: prefs.technique, rhythms: { [prefs.technique]: clonePhases(phasesFor(prefs.technique)) }, track: prefs.track, musicVol: prefs.musicVol, cueStyle: prefs.cueStyle, cueVol: prefs.cueVol, pulse: prefs.pulse, pulseVol: prefs.pulseVol, accent: prefs.accent, closing: prefs.closing, minutes: prefs.minutes, mode: prefs.mode, showOrb: prefs.showOrb, showCounts: prefs.showCounts };
     const i = saved.findIndex((s) => s.name === name.trim());
     if (i >= 0) saved[i].prefs = snap; else saved.push({ name: name.trim().slice(0, 50), prefs: snap });
     if (saved.length > SAVED_MAX) saved = saved.slice(-SAVED_MAX);
@@ -301,6 +307,15 @@ function testCue() {
   E.setCueVolume(prefs.cueVol);
   const t = ctx.currentTime + 0.05;
   E.cue(prefs.cueStyle, t, false);
+}
+
+function testPulse() {
+  const ctx = E.unlock();
+  E.setCueVolume(prefs.cueVol); E.setPulseVolume(prefs.pulseVol);
+  const t = ctx.currentTime + 0.05;
+  E.cue(prefs.cueStyle, t, false);
+  [1, 2, 3].forEach((k) => E.pulse(t + k));
+  E.cue(prefs.cueStyle, t + 4, false);
 }
 
 function stopPreview() {
@@ -345,6 +360,7 @@ async function begin(root, topbar) {
   // Everything that iOS needs a tap for happens before the first await.
   E.unlock();
   E.setCueVolume(prefs.cueVol);
+  E.setPulseVolume(prefs.pulseVol);
   E.setMusicVolume(prefs.musicVol);
   openOverlay(plan, root, topbar);
   // The track is normally ready already (prepared when the page drew), so music
@@ -357,7 +373,7 @@ async function begin(root, topbar) {
   E.setMusicSource(src);
   E.playMusic(2, true);
   session = new E.Session(plan, {
-    cueStyle: prefs.cueStyle, accent: prefs.accent, closing: prefs.closing,
+    cueStyle: prefs.cueStyle, accent: prefs.accent, closing: prefs.closing, pulse: prefs.pulse,
     onFrame: paint, onEnd: () => finish(), onAutoPause: () => setPausedUI(true),
   });
   session.start();

@@ -1,8 +1,11 @@
 // Mood and gratitude for the day's ledger.
 // Feelings come from content/mood/feelings.json. A day record stores
-//   moods: ['peace', 'hopeful', ...]   feeling ids (families or specific feelings)
-//   moodNote: 'short reflection'
+//   checkins: [{ id, at, moods: ['peace', 'hopeful'], note }]
+//       at = ISO time of the check-in, or null for a whole-day entry
+//       (entries from before check-ins existed have no time, and none is invented)
 //   gratitude: ['...', '...', '...']   up to three, blanks allowed
+// Older records stored one mood per day as moods/moodNote; checkinsOf() reads
+// both shapes, and the app migrates the old shape when it starts.
 // All of it stays in the same on-device day record as the rest of the ledger.
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -38,6 +41,26 @@ export function normalize(ids) {
   });
 }
 
+import { timeIn } from './dates.js';
+
+/** The day's check-ins, oldest first. Reads the old single-mood shape too. */
+export function checkinsOf(rec) {
+  if (rec && Array.isArray(rec.checkins)) {
+    return [...rec.checkins].sort((a, b) => (a.at && b.at ? (a.at < b.at ? -1 : 1) : a.at ? 1 : b.at ? -1 : 0));
+  }
+  if (rec && ((rec.moods && rec.moods.length) || rec.moodNote)) return [{ id: 'day', at: null, moods: rec.moods || [], note: rec.moodNote || '' }];
+  return [];
+}
+/** Patch that moves an old single mood into check-ins (or null if nothing to do). */
+export function migratePatch(rec) {
+  if (!rec || Array.isArray(rec.checkins) || !('moods' in rec || 'moodNote' in rec)) return null;
+  const c = checkinsOf(rec);
+  return { checkins: c.length ? c : undefined, moods: undefined, moodNote: undefined };
+}
+export const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+export const allMoods = (rec) => normalize(checkinsOf(rec).flatMap((c) => c.moods || []));
+const when = (c, tz) => (c.at ? timeIn(new Date(c.at), tz) : 'the day');
+
 const tag = (id, removable = false) => {
   const i = info(id);
   return `<span class="m-tag" ${i.color ? `style="--c:${i.color}"` : ''}><i></i>${esc(i.name)}${removable ? `<button type="button" data-rm="${esc(id)}" aria-label="Remove ${esc(i.name)}">×</button>` : ''}</span>`;
@@ -47,19 +70,28 @@ export const moodText = (ids) => normalize(ids).map((id) => info(id).name).join(
 export const gratitudeList = (g) => (Array.isArray(g) ? g : []).map((x) => String(x || '').trim()).filter(Boolean);
 
 // ---------- the ledger rows on the day page ----------
-export function ledgerHTML(rec, isToday) {
-  const ids = normalize(rec.moods);
-  const note = (rec.moodNote || '').trim();
+const SHOW = 3; // check-ins shown before "show earlier"
+export function checkinHTML(c, tz, button = true) {
+  const ids = normalize(c.moods);
+  const inner = `<span class="m-time">${esc(when(c, tz))}</span><span class="m-v">${ids.length ? `<span class="m-tags">${tagsHTML(ids)}</span>` : ''}${c.note ? `<span class="m-note">${esc(c.note)}</span>` : ''}</span>`;
+  return button ? `<button type="button" class="m-ci" data-ci="${esc(c.id)}" aria-label="Edit check-in from ${esc(when(c, tz))}">${inner}</button>` : `<div class="m-ci">${inner}</div>`;
+}
+export function ledgerHTML(rec, isToday, tz, expanded = false) {
+  const cs = checkinsOf(rec);
+  const hidden = expanded ? 0 : Math.max(0, cs.length - SHOW);
   const g = Array.isArray(rec.gratitude) ? rec.gratitude : [];
   const gl = gratitudeList(g);
   const ph = ['Something I appreciated…', 'Something that brought me joy…', 'Something I am thankful for…'];
   return `<div class="m-rows">
-    <button type="button" class="m-row" id="mood-open" aria-haspopup="dialog">
+    <div class="m-row m-mood">
       <span class="m-k">Mood</span>
-      <span class="m-v">${ids.length || note
-        ? `${ids.length ? `<span class="m-tags">${tagsHTML(ids)}</span>` : ''}${note ? `<span class="m-note">${esc(note)}</span>` : ''}`
-        : `<span class="m-invite">${isToday ? 'How are you feeling today?' : 'How were you feeling?'}</span>`}</span>
-    </button>
+      <div class="m-v">
+        ${hidden ? `<button type="button" class="b-link m-more" id="mood-more">Show ${hidden} earlier</button>` : ''}
+        ${cs.slice(hidden).map((c) => checkinHTML(c, tz)).join('')}
+        ${!cs.length ? `<span class="m-invite">${isToday ? 'How are you feeling today?' : 'How were you feeling?'}</span>` : ''}
+        <button type="button" class="m-add" id="mood-add" aria-haspopup="dialog">+ Check in</button>
+      </div>
+    </div>
     <details class="m-row m-grat">
       <summary><span class="m-k">Gratitude</span><span class="m-v">${gl.length
         ? `<span class="m-glist">${gl.map((x) => `<span>${esc(x)}</span>`).join('')}</span>`
@@ -86,9 +118,10 @@ function wedge(i, n) {
   return { d, lx, ly };
 }
 
-// Opens the sheet. onSave({ moods, moodNote }) is called on Save.
-export function openMoodSheet(rec, { isToday, onSave }) {
-  let sel = normalize(rec.moods);
+// Opens the sheet for one check-in. onSave({ moods, note }) on Save;
+// onDelete, if given, adds a Delete button (editing an existing check-in).
+export function openMoodSheet(entry, { title, sub, onSave, onDelete }) {
+  let sel = normalize(entry.moods);
   let focus = null;
   let list = false;
   const sheet = document.createElement('div');
@@ -96,12 +129,12 @@ export function openMoodSheet(rec, { isToday, onSave }) {
   sheet.innerHTML = `<div class="m-scrim"></div>
     <div class="m-sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
       <div class="m-grip" aria-hidden="true"></div>
-      <div class="m-head"><h3 id="m-title">${isToday ? 'How are you feeling today?' : 'How were you feeling?'}</h3><button type="button" class="m-close" aria-label="Close without saving">×</button></div>
-      <p class="tiny m-hint">Every feeling is welcome. Choose as many as fit, or none.</p>
+      <div class="m-head"><h3 id="m-title">${esc(title)}</h3><button type="button" class="m-close" aria-label="Close without saving">×</button></div>
+      <p class="tiny m-hint">${sub ? `${esc(sub)} · ` : ''}Every feeling is welcome. Choose as many as fit, or none.</p>
       <div class="m-body"></div>
       <label class="m-notelab" for="m-note">What is present for you today?</label>
-      <textarea id="m-note" rows="2" maxlength="400" placeholder="A sentence or two, if you like.">${esc(rec.moodNote || '')}</textarea>
-      <div class="m-actions"><button type="button" class="btn quiet" id="m-clear">Clear</button><button type="button" class="btn solid" id="m-save">Save</button></div>
+      <textarea id="m-note" rows="2" maxlength="400" placeholder="A sentence or two, if you like.">${esc(entry.note || '')}</textarea>
+      <div class="m-actions">${onDelete ? '<button type="button" class="btn quiet" id="m-del">Delete</button>' : '<button type="button" class="btn quiet" id="m-clear">Clear</button>'}<button type="button" class="btn solid" id="m-save">Save</button></div>
     </div>`;
   document.body.appendChild(sheet);
   document.body.classList.add('sheet-open');
@@ -159,9 +192,13 @@ export function openMoodSheet(rec, { isToday, onSave }) {
   document.addEventListener('keydown', onKey);
   sheet.querySelector('.m-scrim').addEventListener('click', close);
   sheet.querySelector('.m-close').addEventListener('click', close);
-  sheet.querySelector('#m-clear').addEventListener('click', () => { sel = []; note.value = ''; autoGrow(note); draw(); });
+  sheet.querySelector('#m-clear')?.addEventListener('click', () => { sel = []; note.value = ''; autoGrow(note); draw(); });
+  sheet.querySelector('#m-del')?.addEventListener('click', async () => {
+    if (!confirm('Delete this check-in?')) return;
+    await onDelete(); close();
+  });
   sheet.querySelector('#m-save').addEventListener('click', async () => {
-    await onSave({ moods: normalize(sel), moodNote: note.value.trim() });
+    await onSave({ moods: normalize(sel), note: note.value.trim() });
     close();
   });
 }

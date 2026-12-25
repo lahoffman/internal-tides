@@ -212,23 +212,64 @@ function crosses(a, b, target) {
   return span < 180 && d <= span;
 }
 
-/** Scan ahead for the next personal events (first day each transit is exact-ish). */
+/**
+ * Scan ahead for personal transits that begin after fromKey. A transit is listed
+ * on the first day it is within orb, and only if it was not already within orb
+ * the day before, so transits already underway are never shown as coming up.
+ * Slow-planet transits carry their window (see transitWindow).
+ */
 export function upcomingPersonal(chart, fromKey, tz, days = 120) {
   if (!chart) return [];
-  const seen = new Set();
   const out = [];
+  let prev = new Set(transitsForDay(chart, addDays(fromKey, -1), tz).map((t) => t.id));
   let k = fromKey;
   for (let i = 0; i < days; i++) {
-    for (const t of transitsForDay(chart, k, tz)) {
-      if (t.kind === 'lunar-return') continue;
-      const id = t.id;
-      if (seen.has(id)) continue;
-      seen.add(id);
-      out.push({ ...t, key: k });
+    const cur = transitsForDay(chart, k, tz);
+    for (const t of cur) {
+      if (t.kind === 'lunar-return' || prev.has(t.id)) continue;
+      const w = TRANSITING_SLOW.includes(t.body) && !t.kind ? transitWindow(chart, t, k, tz) : null;
+      out.push({ ...t, key: k, window: w });
     }
+    prev = new Set(cur.map((t) => t.id));
     k = addDays(k, 1);
   }
   return out;
+}
+
+// Signed distance (degrees) of a transiting longitude from exact aspect to a natal one.
+function aspectDev(l, natal, angle) {
+  const d = ((l - natal + 540) % 360) - 180;
+  return ((d - (d >= 0 ? angle : -angle) + 540) % 360) - 180;
+}
+
+/**
+ * The current window of a slow-planet transit around a day on which it is within
+ * orb (1°, at local noon, as in transitsForDay): the first and last days of this
+ * stretch, the closest day, and whether it becomes exact. A slow planet can turn
+ * around inside the orb without becoming exact, and it can leave and come back
+ * later; only the unbroken stretch containing `key` is reported.
+ */
+export function transitWindow(chart, t, key, tz, orb = 1, maxDays = 800) {
+  const natal = chart.all.find((p) => p.id === t.target);
+  const asp = ASPECTS.find((a) => a.id === t.aspect);
+  if (!natal || !asp) return null;
+  const dev = (k) => aspectDev(longitude(t.body, noonOf(k, tz)), natal.lon, asp.angle);
+  let start = key;
+  for (let i = 0; i < maxDays; i++) {
+    const k = addDays(start, -1);
+    if (Math.abs(dev(k)) > orb) break;
+    start = k;
+  }
+  let end = key, closest = key, best = Infinity, exact = false, last = null;
+  for (let k = start, i = 0; i < maxDays * 2; k = addDays(k, 1), i++) {
+    const v = dev(k);
+    if (Math.abs(v) > orb) break;
+    end = k;
+    if (Math.abs(v) < best) { best = Math.abs(v); closest = k; }
+    if (last !== null && Math.sign(last) !== Math.sign(v)) exact = true;
+    last = v;
+  }
+  return { start, end, closest, closestOrb: best, exact };
 }
 
 /** The next birthday-ish solar return moment after a key. */
