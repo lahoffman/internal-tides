@@ -122,6 +122,7 @@ async function dayView(key) {
   const annualAns = annualKey ? await store.kvGet(annualKey, {}) : {};
   const bdayAns = page.birthday ? await store.kvGet(`annual:${parseKey(key).y}:birthday`, {}) : {};
   const cycleDay = await cycleDayFor(key);
+  const goalsToday = await Goals.todayHTML(key).catch((e) => { console.warn('goals', e); return ''; });
 
   const nm = d.nextMajor;
   const nextTxt = nm ? (() => {
@@ -167,7 +168,7 @@ async function dayView(key) {
   <div class="constellation-note">${esc(constNote)}</div>
   ${page.notes.length ? `<div class="notes">${page.notes.map((n) => `<div class="note"><b>${esc(n.title)}</b>${esc(n.text)}</div>`).join('')}</div>` : ''}
 
-  ${renderLog(key, rec, photo, cycleDay)}
+  ${renderLog(key, rec, photo, cycleDay, goalsToday)}
 
   ${showYearTurn && isToday ? `<a class="banner" href="#/year/${parseKey(key).y}"><span class="label">The year is turning</span><b>Close ${parseKey(key).y} and open ${parseKey(key).y + 1} →</b></a>` : ''}
 
@@ -377,7 +378,7 @@ function renderAnnual(a, storeKey, answers, heading) {
 
 // The day's ledger on Today: reflective only. Calories, training, miles and
 // work hours are logged on Almanac → Week.
-function renderLog(key, rec, photo, cycleDay) {
+function renderLog(key, rec, photo, cycleDay, goalsToday = '') {
   const bleed = rec.bleed || null;
   return `<section class="log" aria-label="The day's ledger">
     <div class="label" style="display:flex;justify-content:space-between"><span>The day's ledger</span><a href="#/week/${mondayOf(key)}" class="tiny" style="color:var(--gold);text-decoration:none">Week log →</a></div>
@@ -392,6 +393,7 @@ function renderLog(key, rec, photo, cycleDay) {
     </div>
     ${photo ? `<div class="photo"><img id="photo-img" alt="Photo for ${esc(longDate(key))}"><div class="btn-row"><button class="chip" id="photo-rm">Remove photo</button></div></div>` : ''}
     ${S.feelings ? Mood.ledgerHTML(rec, key === today(), tz()) : ''}
+    ${goalsToday}
   </section>`;
 }
 
@@ -435,6 +437,7 @@ function wireDay(key, page, annualKey) {
   const img = v.querySelector('#photo-img');
   if (img) store.getPhoto(key).then((p) => { if (p) img.src = URL.createObjectURL(p.blob); });
   wireMood(key);
+  Goals.wireToday(v, key, () => { const y = window.scrollY; return route().then(() => window.scrollTo(0, y)); }, today());
   // writing
   const j = v.querySelector('#journal');
   if (j) j.addEventListener('input', debounce(() => store.patchDay(key, { journal: j.value.trim() ? j.value : undefined })));
@@ -1017,7 +1020,7 @@ async function route() {
       return await monthView(yy, mm);
     }
     if (p0 === 'journal') { shell('journal'); return await journalView(); }
-    if (p0 === 'goals') { shell('journal'); return await Goals.view($view(), topbar(), today()); }
+    if (p0 === 'goals') { shell('journal'); return await Goals.view($view(), topbar(), today(), p1); }
     if (p0 === 'annual') { shell('journal'); return await annualView(+p1, p2); }
     if (p0 === 'year') { shell('journal'); return await yearView(+p1 || parseKey(today()).y); }
     if (p0 === 'sky') { shell('sky'); return skyView(); }
@@ -1043,6 +1046,7 @@ async function migrate() {
     Object.assign(patch, Mood.migratePatch(r) || {});
     if (Object.keys(patch).length) await store.patchDay(r.key, patch);
   }
+  await Goals.migrate(today());
 }
 
 async function boot() {

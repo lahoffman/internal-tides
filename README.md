@@ -17,7 +17,7 @@ It is a static Progressive Web App: plain HTML, CSS and JavaScript, no build ste
 
 - **Today**: the daily page, kept reflective. The day's ledger holds bleeding Y/N, a photo, **Mood** check-ins (tap *+ Check in* as often as you like; each is timed, and can be edited or deleted) and **Gratitude** (up to three short notes). Feelings live in `content/mood/feelings.json`.
 - **Almanac → Week** (the Month | Week switch at the top of Almanac; the tab remembers which you used last): log each day in your shorthand, `2000. 2 climb, handstands [5] -8-` (calories. training [miles walked] -hours worked-; activities are comma-separated, with or without hours), or in boxes (Settings → The tracker). Then the sums, calories against the weekly goal, **Trends** (one metric at a time, daily / weekly / monthly; unrecorded days are never counted as zero), and how the week felt.
-- **Journal**: Reflections (export/import, the year flow, lunar intentions, days with words, feelings or photos) and **Goals & Intentions** (yearly goals with your own categories, monthly intentions, weekly focus).
+- **Journal**: Reflections (export/import, the year flow, lunar intentions, days with words, feelings or photos) and **Goals & Intentions**, with six views: Yearly (yearly intentions, goals by category and subcategory, their steps and practices), Monthly, Weekly, a Goal Calendar kept apart from the Almanac, a Timeline, and the Life Wheel. Goals hold micro-goals: unscheduled steps, one-time steps, deadlines, and daily, weekly or monthly practices. Each session of a practice is marked on its own (done, skipped, or moved), schedule and status changes apply from the day they are made so past weeks keep the plan they had, and nothing is scored, ranked or streaked. Today's practices and the year's intentions appear in the day's ledger, folded and without numbers.
 - **Almanac → Month**: month calendar with moon phases, quarters, eclipses, festivals, your birthday, and dots for bleeding, photos and writing.
 - **Breath**: the Breath Center, a breathing timer with gentle cues at each phase change and background music. See below.
 - **Sky**: your natal chart and wheel, aspects, and upcoming personal transits, once birth data is entered in Settings.
@@ -109,7 +109,10 @@ js/app.js                                 screens and routing
 js/breath.js, js/breath-engine.js         Breath Center page, and its timer and sounds
 js/mood.js                                mood check-ins (feelings wheel) and gratitude in the day's ledger
 js/trends.js                              Trends charts on the Week page
-js/goals.js                               Journal → Goals & Intentions
+js/goals.js                               Journal → Goals & Intentions (views, sheets, Today's practices)
+js/goal-model.js                          Goals data: records, schedules, occurrences, migration, progress
+js/goal-viz.js                            Life Wheel and timeline drawing
+tools/test-goals.mjs                      Checks the Goals model with made-up records
 js/astro.js                               sky calculations
 js/natal.js                               natal chart and transits
 js/content.js                             daily page composer
