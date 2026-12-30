@@ -347,3 +347,38 @@ export function describeSchedule(s, fmt = (k) => k) {
 }
 
 export { mondayOf, diffDays };
+
+// ---------- practice library and weekly plan ----------
+// gx:practices     [Practice]  your reusable practices (the library starts empty)
+//   Practice { id, name, cat, desc, items: [{ id, text, note }], freq, minutes, goals: [goalId], status, created, updated }
+// gx:plan:MONDAY   [Entry]     the week's plan: which practice on which day
+//   Entry { id, pid, date, done, snap }
+// A plan entry shows its practice as it is now, until the day has passed or the
+// entry is marked done: then it keeps a copy (snap) of the practice as it was,
+// so later edits to the practice never rewrite past days.
+// gx:actions:DATE  [{ id, text }]  up to three intentional actions for a day
+
+export const snapOf = (p) => ({ name: p.name, cat: p.cat || '', desc: p.desc || '', items: (p.items || []).map((x) => ({ ...x })), minutes: p.minutes ?? null });
+
+/** Freeze past or completed entries of this practice before it changes. Returns true if any changed. */
+export function freezeEntries(entries, practice, todayKey) {
+  let changed = false;
+  for (const e of entries) {
+    if (e.pid === practice.id && !e.snap && (e.date < todayKey || e.done)) { e.snap = snapOf(practice); changed = true; }
+  }
+  return changed;
+}
+
+/** How an entry reads: its frozen copy, else the practice as it is now. */
+export function entryView(e, practices) {
+  if (e.snap) return { ...e.snap, frozen: true };
+  const p = practices.find((x) => x.id === e.pid);
+  return p ? snapOf(p) : null;
+}
+
+/** A new week's entries copied from another week (same weekdays, nothing marked). */
+export function copyWeek(prevEntries, fromMonday, toMonday, practices) {
+  const shift = diffDays(fromMonday, toMonday);
+  const live = new Set(practices.filter((p) => p.status !== 'archived').map((p) => p.id));
+  return prevEntries.filter((e) => live.has(e.pid)).map((e) => ({ id: newId(), pid: e.pid, date: addDays(e.date, shift) }));
+}

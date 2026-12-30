@@ -110,7 +110,7 @@ async function dayView(key) {
   // Keep the day's quote once it has been shown, even if the library changes later.
   if (page.quote && page.quote.id && key <= today()) {
     const pinned = await store.kvGet(`quote:${key}`, null);
-    const q = pinned && S.almanac.lib.quotes.find((x) => x.id === pinned);
+    const q = pinned && [...S.almanac.lib.quotes, ...(S.almanac.pinOnly || [])].find((x) => x.id === pinned);
     if (q) page.quote = q; else store.kvSet(`quote:${key}`, page.quote.id);
   }
   const d = page.sky;
@@ -186,7 +186,7 @@ async function dayView(key) {
     ${page.solarReturn ? `<div class="ritual"><p class="r-head">Solar return</p><div class="r-when">${page.solarReturn.time ? 'Exact at ' + esc(page.solarReturn.time) : ''}</div><div class="r-title">${esc(page.solarReturn.title)}</div><p>${esc(page.solarReturn.intro)}</p>${page.solarReturn.questions.map((q) => `<p class="serif-i">${esc(q)}</p>`).join('')}</div>` : ''}
 
     <section class="section quote">
-      <p class="label">Today's reflection</p>
+      <p class="label">Today's quotation</p>
       <blockquote>${esc(page.quote.text).split(' / ').join('<br>')}</blockquote>
       <cite>${page.quote.kind === 'reflection' || page.quote.status === 'original' ? 'A reflection written for Internal Tides' : `${esc(page.quote.by)}${page.quote.source ? ` · ${page.quote.url && /^https:\/\//.test(page.quote.url) ? `<a href="${esc(page.quote.url)}" target="_blank" rel="noopener noreferrer">${esc(page.quote.source)}</a>` : esc(page.quote.source)}` : ''}`}</cite>
       ${page.quote.ref && page.quote.kind === 'quotation' ? `<p class="tiny quote-ref">${esc(page.quote.ref.replace(/\s*Slash(es)? marks? (a )?line breaks?\.?/i, ''))}</p>` : ''}
@@ -583,7 +583,14 @@ async function weekView(monday) {
           <input data-f="work" data-k="${k}" inputmode="decimal" placeholder="work" value="${t && t.work != null ? t.work : ''}" aria-label="Hours worked">
         </div>`
       : `<input data-k="${k}" class="wk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${i === 0 ? '2000. 2 climb [5] -8-' : ''}" value="${esc(r.trackRaw ?? T.formatLine(t))}" aria-label="${WEEK_LETTERS[i]} ${k}">`;
-    return `<div class="week-row ${k === tk ? 'today' : ''}"><span class="l">${WEEK_LETTERS[i]}.</span><a class="dt" href="#/day/${k}" style="text-decoration:none">${shortDate(k)}${k === tk ? '<span class="wk-today">today</span>' : ''}</a>${inner}</div>`;
+    const st = r.stretch || {};
+    const shortH = T.stretchHours(t, null);
+    const stretchRow = `<div class="st-row" role="group" aria-label="Stretching ${esc(shortDate(k))}">
+        <label class="st-c"><input type="checkbox" data-st="am" data-sk="${k}" ${st.am ? 'checked' : ''}><span>Morning stretch</span></label>
+        <label class="st-c"><input type="checkbox" data-st="pm" data-sk="${k}" ${st.pm ? 'checked' : ''}><span>Evening stretch</span></label>
+        <span class="st-h">(<input data-st="h" data-sk="${k}" inputmode="decimal" placeholder="${shortH != null ? T.fmtN(shortH) : '–'}" value="${st.h != null ? T.fmtN(st.h) : ''}" aria-label="Stretching hours, optional"> h)</span>
+      </div>`;
+    return `<div class="week-row ${k === tk ? 'today' : ''}"><span class="l">${WEEK_LETTERS[i]}.</span><a class="dt" href="#/day/${k}" style="text-decoration:none">${shortDate(k)}${k === tk ? '<span class="wk-today">today</span>' : ''}</a>${inner}${stretchRow}</div>`;
   }).join('');
   $view().innerHTML = `${topbar()}${almanacSwitch('week')}
     <div class="week-head">
@@ -591,7 +598,7 @@ async function weekView(monday) {
       <div style="text-align:center"><div class="label" style="margin:0">Week of</div><h2 style="margin:0">${shortDate(monday)} – ${shortDate(days[6])}</h2>${mondayOf(tk) !== monday ? '<button class="back-today" data-go="#/week" style="font-family:var(--sans);font-size:11px;background:none;border:1px solid var(--line);color:var(--gold);border-radius:99px;padding:2px 10px;margin-top:4px">This week</button>' : ''}</div>
       <a class="arrow" href="#/week/${addDays(monday, 7)}" aria-label="Next week" style="display:grid;place-items:center;text-decoration:none">›</a>
     </div>
-    <p class="tiny" style="text-align:center">${style === 'fields' ? 'cals · training · miles walked · hours worked' : 'cals. hrs + type [miles walked] -hrs worked-'}</p>
+    <p class="tiny" style="text-align:center">${style === 'fields' ? 'cals · training · miles walked · hours worked' : 'cals. hrs + type [miles walked] -hrs worked-'}<br>Stretching: morning, evening, and hours if you like. Stretching hours are kept apart from exercise.</p>
     <div id="rows">${rows}</div>
     <div class="summary" id="summary"></div>
     <section class="trends" id="trends" aria-label="Trends"></section>
@@ -607,22 +614,29 @@ async function weekView(monday) {
     }
     return T.parseLine(v.querySelector(`input.wk[data-k="${k}"]`).value);
   });
+  const stretches = () => days.map((k) => {
+    const g = (f) => v.querySelector(`[data-sk="${k}"][data-st="${f}"]`);
+    const h = g('h').value.trim();
+    return { am: g('am').checked, pm: g('pm').checked, h: h === '' ? null : (Number.isFinite(parseFloat(h)) ? parseFloat(h) : null) };
+  });
   const paint = () => {
     const recsNow = current();
-    const tot = T.sumWeek(recsNow, goal);
-    const pct = Math.min(1.3, tot.cal / goal);
-    const logged = recsNow.filter((t) => t.cal != null).length;
+    const tot = T.sumWeek(recsNow, goal, stretches());
+    const scale = Math.max(goal, tot.projected) * 1.08;
+    const projected = tot.unrecorded > 0;
     v.querySelector('#summary').innerHTML = `
-      <div class="label">Calories against the weekly goal</div>
-      <div class="big ${tot.diff > 0 ? 'over' : 'under'}">${esc(T.diffText(tot))}</div>
-      <div class="tiny">${T.fmtCal(tot.cal)} eaten${logged < 7 ? ` · ${logged} of 7 days logged` : ''}</div>
-      <div class="bar"><i style="width:${(pct / 1.3) * 100}%"></i><span class="goal" style="left:${(1 / 1.3) * 100}%"></span></div>
+      <div class="label">${projected ? 'Projected weekly calories' : 'Weekly calories'}</div>
+      <div class="big">${T.fmtCal(tot.projected)}</div>
+      <div class="cal-diff">${T.signed(tot.diff)} <span class="tiny">from the ${T.fmtCal(goal)} weekly reference</span></div>
+      <div class="tiny">${projected ? `${T.fmtCal(tot.cal)} recorded over ${tot.calDays} day${tot.calDays === 1 ? '' : 's'}, plus ${tot.unrecorded} unrecorded day${tot.unrecorded === 1 ? '' : 's'} counted at ${T.fmtCal(tot.daily)} each` : 'All seven days recorded'}</div>
+      <div class="bar" aria-hidden="true"><i style="width:${(tot.cal / scale) * 100}%"></i><b style="left:${(tot.cal / scale) * 100}%;width:${((tot.projected - tot.cal) / scale) * 100}%"></b><span class="goal" style="left:${(goal / scale) * 100}%"></span></div>
       <div class="totals">
-        <div><div class="v">${T.fmtCal(tot.cal)}</div><div class="k">cals</div></div>
+        <div><div class="v">${T.fmtCal(tot.cal)}</div><div class="k">cals recorded</div></div>
         <div><div class="v">${T.fmtN(tot.train)}</div><div class="k">hrs train</div></div>
         <div><div class="v">${T.fmtN(tot.miles)}</div><div class="k">miles</div></div>
         <div><div class="v">${T.fmtN(tot.work)}</div><div class="k">hrs work</div></div>
       </div>
+      ${tot.stretchDays ? `<p class="tiny" style="margin-top:8px;text-align:center">Stretching: ${T.fmtN(Math.round(tot.stretch * 100) / 100)} h recorded</p>` : ''}
       ${tot.types.size ? `<p class="tiny" style="margin-top:10px;text-align:center">${esc(T.typesText(tot))}</p>` : ''}
       <div class="line">${esc(T.summaryLine(tot))}</div>`;
   };
@@ -636,10 +650,15 @@ async function weekView(monday) {
     drawTrends();
   }, 400);
   v.querySelectorAll('[data-k]').forEach((inp) => inp.addEventListener('input', () => { paint(); saveOne(inp.dataset.k); }));
+  const saveStretch = debounce(async (k) => {
+    const st = stretches()[days.indexOf(k)];
+    await store.patchDay(k, { stretch: st.am || st.pm || st.h != null ? st : undefined });
+  }, 300);
+  v.querySelectorAll('[data-sk]').forEach((inp) => inp.addEventListener(inp.type === 'checkbox' ? 'change' : 'input', () => { paint(); saveStretch(inp.dataset.sk); }));
   v.querySelector('#copy').addEventListener('click', async () => {
     const recsNow = current();
     const lines = recsNow.map((t, i) => `${WEEK_LETTERS[i]}. ${T.formatLine(t)}`.trim());
-    lines.push(T.summaryLine(T.sumWeek(recsNow, goal)));
+    lines.push(T.summaryLine(T.sumWeek(recsNow, goal, stretches())));
     try { await navigator.clipboard.writeText(lines.join('\n')); toast('Copied'); } catch { download(`week-${monday}.txt`, lines.join('\n'), 'text/plain'); }
   });
 }
@@ -965,13 +984,15 @@ function settingsView() {
       <div class="btn-row"><a class="btn" href="#/year/${parseKey(today()).y}">Turn the year</a><label class="btn quiet file-btn">Import a year file<input type="file" id="yimp" accept="application/json,.json"></label></div>
     </section>
 
+    <section class="section" id="myq"><p class="label">Your quotations</p></section>
+
     <section class="section"><p class="label">Your data</p>
       <p class="small muted" id="usage"></p>
       <div class="btn-row"><button class="btn" id="exp">Export backup</button><label class="btn quiet file-btn">Import backup<input type="file" id="imp" accept="application/json,.json"></label><button class="btn quiet" id="wipe">Erase everything on this device</button></div>
     </section>
 
     <section class="section"><p class="label">About the sky and the words</p>
-      <p class="small">Moon phases, illumination, eclipses, solstices, equinoxes, planetary positions and your chart are calculated on this device with <a href="https://github.com/cosinekitty/astronomy" rel="noopener">Astronomy Engine</a> (MIT license), accurate to well within an arcminute. Zodiac positions are tropical, on the true ecliptic of date. Houses are whole-sign. Cross-quarter festivals (Imbolc, Beltane, Lughnasadh, Samhain) use their conventional dates. Reflections, rituals and prompts are symbolic: astrology is used here as a language for reflection, not as a scientific prediction of your feelings or your future. Quotations are public domain or short attributed quotations; unattributed lines are original to this almanac.</p>
+      <p class="small">Moon phases, illumination, eclipses, solstices, equinoxes, planetary positions and your chart are calculated on this device with <a href="https://github.com/cosinekitty/astronomy" rel="noopener">Astronomy Engine</a> (MIT license), accurate to well within an arcminute. Zodiac positions are tropical, on the true ecliptic of date. Houses are whole-sign. Cross-quarter festivals (Imbolc, Beltane, Lughnasadh, Samhain) use their conventional dates. Reflections, rituals and prompts are symbolic: astrology is used here as a language for reflection, not as a scientific prediction of your feelings or your future. Each day's quotation is a real one, checked against a published source and shown with its author and work. Quotations you add yourself are kept on this device.</p>
       <p class="tiny">Internal Tides · no accounts, no analytics, no tracking.</p>
     </section>`;
   const v = $view();
@@ -1001,7 +1022,39 @@ function settingsView() {
     if (!confirm('Erase all logs, writing, photos, intentions and settings stored on this device? This cannot be undone. Export a backup first if you want one.')) return;
     await store.wipeAll(); await loadSettings(); toast('Erased'); settingsView();
   });
+  renderMyQuotes(v.querySelector('#myq'));
   store.storageEstimate().then((e) => { if (e && e.usage != null) v.querySelector('#usage').textContent = `Using about ${(e.usage / 1048576).toFixed(1)} MB of browser storage on this device.`; });
+}
+
+// ---------- your own quotations ----------
+async function renderMyQuotes(el) {
+  const all = await store.kvGet('my-quotes', []);
+  const list = all.filter((q) => !q.removed);
+  el.innerHTML = `<p class="label">Your quotations</p>
+    <p class="small">Add quotations you have read yourself. They join the daily rotation from the next day that has not shown a quote yet. Please copy the words exactly from the book or poem.</p>
+    ${list.map((q) => `<div class="myq" data-qid="${esc(q.id)}"><blockquote>${esc(q.text).split(' / ').join('<br>')}</blockquote><p class="tiny">${esc([q.by, q.source, q.ref].filter(Boolean).join(' · '))} <button class="b-link" data-qdel>Remove</button></p></div>`).join('')}
+    <div class="myq-form">
+      <label class="tiny">Quotation<textarea id="q-text" rows="3" placeholder="Line breaks are kept"></textarea></label>
+      <label class="tiny">Author<input type="text" id="q-by"></label>
+      <label class="tiny">Book, poem or essay<input type="text" id="q-src" placeholder="Title, and collection if a poem"></label>
+      <label class="tiny">Page or link (optional)<input type="text" id="q-ref"></label>
+      <div class="btn-row"><button class="btn" id="q-add">Add quotation</button></div>
+    </div>`;
+  const save = async (l) => { await store.kvSet('my-quotes', l); S.almanac.setMyQuotes(l); renderMyQuotes(el); };
+  el.querySelectorAll('[data-qid]').forEach((row) => row.querySelector('[data-qdel]').addEventListener('click', async () => {
+    if (!confirm('Remove this quotation? Days that already showed it keep it.')) return;
+    save(all.map((q) => (q.id === row.dataset.qid ? { ...q, removed: today() } : q)));
+  }));
+  el.querySelector('#q-add').addEventListener('click', async () => {
+    const text = el.querySelector('#q-text').value.trim().replace(/\r?\n/g, ' / ');
+    const by = el.querySelector('#q-by').value.trim();
+    if (!text || !by) { alert('Add the quotation and its author.'); return; }
+    const ref = el.querySelector('#q-ref').value.trim();
+    const q = { id: `mine-${Date.now().toString(36)}`, text, by, source: el.querySelector('#q-src').value.trim(), added: today() };
+    if (/^https:\/\//.test(ref)) q.url = ref; else if (ref) q.ref = ref;
+    await save([...all, q]);
+    toast('Quotation added');
+  });
 }
 
 // ---------- router ----------
@@ -1054,6 +1107,7 @@ async function boot() {
   await migrate().catch((e) => console.warn('migrate', e));
   const localYears = (await store.kvPrefix('year:')).map((r) => r.v);
   S.almanac = await new Almanac((url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); })).init(localYears);
+  S.almanac.setMyQuotes(await store.kvGet('my-quotes', []));
   S.feelings = await Mood.loadFeelings().catch((e) => { console.warn(e); return null; });
   window.addEventListener('hashchange', route);
   // If the app stays open past midnight, or reopens on a new day, show the new day.

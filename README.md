@@ -16,8 +16,8 @@ It is a static Progressive Web App: plain HTML, CSS and JavaScript, no build ste
 ## Using it
 
 - **Today**: the daily page, kept reflective. The day's ledger holds bleeding Y/N, a photo, **Mood** check-ins (tap *+ Check in* as often as you like; each is timed, and can be edited or deleted) and **Gratitude** (up to three short notes). Feelings live in `content/mood/feelings.json`.
-- **Almanac → Week** (the Month | Week switch at the top of Almanac; the tab remembers which you used last): log each day in your shorthand, `2000. 2 climb, handstands [5] -8-` (calories. training [miles walked] -hours worked-; activities are comma-separated, with or without hours), or in boxes (Settings → The tracker). Then the sums, calories against the weekly goal, **Trends** (one metric at a time, daily / weekly / monthly; unrecorded days are never counted as zero), and how the week felt.
-- **Journal**: Reflections (export/import, the year flow, lunar intentions, days with words, feelings or photos) and **Goals & Intentions**, with six views: Yearly (yearly intentions, goals by category and subcategory, their steps and practices), Monthly, Weekly, a Goal Calendar kept apart from the Almanac, a Timeline, and the Life Wheel. Goals hold micro-goals: unscheduled steps, one-time steps, deadlines, and daily, weekly or monthly practices. Each session of a practice is marked on its own (done, skipped, or moved), schedule and status changes apply from the day they are made so past weeks keep the plan they had, and nothing is scored, ranked or streaked. Today's practices and the year's intentions appear in the day's ledger, folded and without numbers.
+- **Almanac → Week** (the Month | Week switch at the top of Almanac; the tab remembers which you used last): log each day in your shorthand, `2000. 2 climb, handstands [5] -8-` (calories. training [miles walked] -hours worked-; activities are comma-separated, with or without hours), or in boxes (Settings → The tracker). Each day also has Morning and Evening stretch checkboxes with optional stretching hours, kept apart from training hours. Then the sums, the projected weekly calories (recorded days plus each unrecorded day at the weekly reference divided by seven) and its signed difference from the weekly reference, **Trends** (one metric at a time, daily / weekly / monthly; unrecorded days are never counted as zero), and how the week felt.
+- **Journal**: Reflections (export/import, the year flow, lunar intentions, days with words, feelings or photos) and **Goals & Intentions**, with these views: **Day** (up to three intentional actions you write yourself, and that day's planned practices grouped by category, their contents folded until tapped), **Weekly** (weekly goals, and a Monday-to-Sunday plan: place practices from your library on any days, move them, remove them from a day, or start from last week's plan; each practice with a weekly frequency shows how many are planned beside it, as guidance only), **Practices** (your own library of named sets of activities, each with a category, optional description, items with notes, weekly frequency, usual length and the goals it supports; create, edit, duplicate, archive or delete; editing a practice changes its future days while past and completed days keep what they held), Monthly, Yearly (yearly intentions, goals by category and subcategory, their milestones and recurring steps), a Goal Calendar kept apart from the Almanac, a Timeline, and the Life Wheel. Nothing is scored, ranked or streaked, nothing fills itself in, and goals stay out of the day's ledger (only the year's intentions appear there, folded).
 - **Almanac → Month**: month calendar with moon phases, quarters, eclipses, festivals, your birthday, and dots for bleeding, photos and writing.
 - **Breath**: the Breath Center, a breathing timer with gentle cues at each phase change and background music. See below.
 - **Sky**: your natal chart and wheel, aspects, and upcoming personal transits, once birth data is entered in Settings.
@@ -83,7 +83,7 @@ Add new files to the `PRECACHE` list in `sw.js` and bump `VERSION`. Extending th
 
 ## Content rules
 
-- **Quotes are never invented.** Each quote is either public domain with a named source, a short quotation from a published work with its source, or an original line marked "Internal Tides". Translations made for the app are marked as such.
+- **Quotes are never invented.** Only quotations checked against a source are shown, each with its author and work; lines written for the app and the app's own translations stay in the file but are never shown as quotes. A quotation does not come back within about 60 days. You can add your own in Settings → Your quotations; they stay on your device.
 - **Cat-safe rituals.** No essential oils, toxic plants (lilies, eucalyptus and others), unattended or open flames, smoke, incense, or sharp objects. Candles are flameless or battery.
 - **Eclipses:** never look at the Sun without certified ISO 12312-2 eclipse glasses or a pinhole projector. Lunar eclipses are safe to watch.
 - No streaks, scores or gamification. The daily log is plain data you asked for, with no judgment attached.
@@ -109,10 +109,11 @@ js/app.js                                 screens and routing
 js/breath.js, js/breath-engine.js         Breath Center page, and its timer and sounds
 js/mood.js                                mood check-ins (feelings wheel) and gratitude in the day's ledger
 js/trends.js                              Trends charts on the Week page
-js/goals.js                               Journal → Goals & Intentions (views, sheets, Today's practices)
+js/goals.js                               Journal → Goals & Intentions (views, sheets, practices, weekly plan)
 js/goal-model.js                          Goals data: records, schedules, occurrences, migration, progress
 js/goal-viz.js                            Life Wheel and timeline drawing
 tools/test-goals.mjs                      Checks the Goals model with made-up records
+tools/test-tracker.mjs                    Checks weekly calorie projection and stretching sums
 js/astro.js                               sky calculations
 js/natal.js                               natal chart and transits
 js/content.js                             daily page composer

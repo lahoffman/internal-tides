@@ -752,3 +752,53 @@ details.anatomy[open] > summary::before { content: '– '; }
 .gx-2 > *, .gx-3 > *, .gx-gedit > * { min-width: 0; }
 .gx-gedit input, .gx-gedit select, .gx-gedit textarea, .gx-sheet input:not([type=radio]):not([type=checkbox]), .gx-sheet select { width: 100%; box-sizing: border-box; min-width: 0; }
 .gx-type input[type=number], .gx-type select, .gx-move input { width: auto !important; }
+
+/* ---------- week: stretching and calorie projection ---------- */
+.st-row { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 0 0 4px; }
+.st-c { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sans); font-size: 12px; color: var(--text-2); cursor: pointer; }
+.st-c input { width: 16px; height: 16px; accent-color: var(--gold); margin: 0; }
+.st-h { font-family: var(--sans); font-size: 12px; color: var(--text-3); white-space: nowrap; }
+.week-row .st-h input { width: 3.2em; display: inline-block; font-size: 13px; padding: 2px 2px; text-align: center; border-bottom: 1px solid var(--line-2); }
+.summary .big { color: var(--text); }
+.cal-diff { font-family: var(--serif); font-size: 21px; margin: 2px 0 4px; }
+.bar b { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(90deg, var(--text-3) 0 3px, transparent 3px 6px); opacity: .7; }
+.myq { border-bottom: 1px solid var(--line-2); padding: 6px 0; }
+.myq blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: 18px; }
+.myq-form { display: grid; gap: 8px; margin-top: 10px; }
+.myq-form label { display: grid; gap: 3px; }
+.myq-form textarea { min-height: 0; background-image: none; }
+
+/* ---------- Goals: practices, weekly plan, day ---------- */
+.px-group { margin: 6px 0 10px; }
+.px-gh { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.px-day { padding: 8px 0; border-top: 1px solid var(--line); }
+.px-day.today .gx-day-h { color: var(--text); }
+.px-day-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.px-chips .px-group { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.px-chip { font: inherit; font-size: .85rem; color: var(--text); background: transparent; border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 8px; padding: 4px 10px; max-width: 100%; overflow-wrap: anywhere; text-align: left; cursor: pointer; }
+.px-chip.done { color: var(--text-3); }
+.px-freq { margin-top: 12px; }
+.px-freq-r { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin: 4px 0; }
+.px-picklist { max-height: 45vh; overflow: auto; }
+.px-pick { display: flex; align-items: center; gap: 10px; padding: 6px 0; min-width: 0; }
+.px-pick span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.px-items { margin: 6px 0 6px 1.2em; padding: 0; }
+.px-items li { margin: 3px 0; overflow-wrap: anywhere; }
+.px-items li .tiny { display: block; }
+.px-actions .px-q { font-style: italic; margin: 2px 0 10px; }
+.px-act { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.px-act .px-n { width: 1.4em; color: var(--text-3); text-align: center; font-variant-numeric: tabular-nums; }
+.px-act input { flex: 1; min-width: 0; font-size: 1.05rem; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 6px 2px; color: var(--text); }
+.px-row { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0 6px 10px; border-left: 2px solid var(--c, var(--line)); margin: 4px 0; min-width: 0; }
+.px-row.done .px-name { color: var(--text-3); }
+.px-row > .px-name, .px-det { flex: 1; min-width: 0; padding-top: 2px; }
+.px-det summary { cursor: pointer; overflow-wrap: anywhere; }
+.px-card { border-left: 2px solid var(--c, var(--line)); padding-left: 10px; margin: 6px 0; }
+.px-card.archived { opacity: .75; }
+.px-card .gx-card-t { width: 100%; display: flex; flex-direction: column; }
+.px-card .gx-title { font-size: 18px; }
+.px-body { padding: 4px 0 8px; }
+.px-it { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.px-it input { min-width: 0; width: 100%; }
+.px-it-t { display: flex; gap: 6px; justify-content: flex-end; }
+.px-goals { max-height: 30vh; overflow: auto; }

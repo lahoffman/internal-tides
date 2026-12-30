@@ -3,7 +3,7 @@
 // (stale-while-revalidate), so updates arrive on the next open.
 // Only the app's own public files are cached. Personal data lives in
 // IndexedDB and never passes through here.
-const VERSION = 'internal-tides-v8';
+const VERSION = 'internal-tides-v9';
 const PRECACHE = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/app.js', 'js/breath.js', 'js/breath-engine.js', 'js/mood.js', 'js/trends.js', 'js/goals.js', 'js/goal-model.js', 'js/goal-viz.js', 'js/anatomy.js', 'js/astro.js', 'js/art.js', 'js/content.js', 'js/dates.js', 'js/natal.js', 'js/store.js', 'js/tracker.js', 'js/interpret.js',

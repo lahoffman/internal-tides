@@ -71,3 +71,14 @@ console.log('model tests passed');
 M.setOcc(D, 'm3', '2027-03-05', { state: 'done' }, '2027-03-03');
 assert.deepEqual((({ due, done }) => [due, done])(M.practice(D, '2027-03-01', '2027-03-31', '2027-03-03', (x) => x.id).get('m3')), [3, 1]);
 console.log('done-early counted');
+// practices: edits don't rewrite the past
+const P = { id: 'p1', name: 'Set A', cat: 'c1', items: [{ id: 'x', text: 'one' }], status: 'active' };
+const E = [{ id: 'e1', pid: 'p1', date: '2027-01-04' }, { id: 'e2', pid: 'p1', date: '2027-01-06', done: true }, { id: 'e3', pid: 'p1', date: '2027-01-08' }];
+assert.ok(M.freezeEntries(E, P, '2027-01-07'));
+P.name = 'Set A, revised'; P.items.push({ id: 'y', text: 'two' });
+assert.equal(M.entryView(E[0], [P]).name, 'Set A'); assert.equal(M.entryView(E[0], [P]).items.length, 1);
+assert.equal(M.entryView(E[1], [P]).name, 'Set A');
+assert.equal(M.entryView(E[2], [P]).name, 'Set A, revised');
+const C = M.copyWeek(E, '2027-01-04', '2027-01-11', [P]);
+assert.deepEqual(C.map((e) => e.date), ['2027-01-11', '2027-01-13', '2027-01-15']); assert.ok(C.every((e) => !e.done && !e.snap));
+console.log('practice tests passed');

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { Almanac } from '../js/content.js';
 import { dayInfo, yearEvents, festivalsFor, A } from '../js/astro.js';
-import { addDays, parseKey, DEFAULT_TZ } from '../js/dates.js';
+import { addDays, parseKey, DEFAULT_TZ, diffDays as diffD } from '../js/dates.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, arr) => {
@@ -277,6 +277,21 @@ if (harvest && harvest.moonName !== 'Harvest Moon') err('2027-09-15 should be th
   const an = anatomy(alm.page('2027-06-15', { tz: LA, chart }), { tz: LA, chart });
   const ur = an.longer.find((x) => x.id === 'Uranus-square-Moon');
   if (!ur || !ur.window || !(ur.window.start <= '2027-06-15' && ur.window.end >= '2027-06-15')) err('Anatomy: Uranus square Moon window missing on 2027-06-15');
+}
+
+
+{
+  // Quotes: only checked quotations are shown, and none returns within QUOTE_GAP days.
+  const { QUOTE_GAP } = await import('../js/content.js');
+  const last = new Map();
+  const gap = Math.min(QUOTE_GAP, Math.floor(L.quotes.length * 0.7));
+  for (let k = from; k <= to; k = addDays(k, 1)) {
+    const q = alm.page(k, { tz }).quote;
+    if (!q.by) err(`${k}: the day's quote has no author`);
+    if (q.id && q.kind !== 'quotation') err(`${k}: a reflection is shown as the day's quote`);
+    if (q.id && last.has(q.id) && diffD(last.get(q.id), k) < gap) err(`${k}: quote ${q.id} repeats after ${diffD(last.get(q.id), k)} days`);
+    if (q.id) last.set(q.id, k);
+  }
 }
 
 // ---------- report ----------

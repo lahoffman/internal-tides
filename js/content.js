@@ -30,7 +30,9 @@ const LIB_FILES = ['phases', 'signs', 'seasons', 'themes', 'prompts', 'practices
 //   kind      "quotation" (a real person's words) or "reflection" (written for Internal Tides)
 //   text, by (author; quotations only), source (book or work), url, ref (bibliographic note)
 //   status    public-domain | translation | short-quotation | original
-//   verified  "confirmed" | "original" (reflections); anything else is not shown
+//   verified  "confirmed" for checked quotations ("yours" for ones you add on this device)
+// Only checked quotations are shown as the day's quote. Reflections written for
+// the app stay in the file but are no longer shown as quotes.
 //   themes    plain-word tags; prompt categories (body, nature, self…) help pairing
 //   a         lunar arcs (begin, build, illumine, release); s seasons; phases (phases.json keys)
 // Older entries without id/kind/verified are read as before.
@@ -40,8 +42,16 @@ export function normalizeQuotes(list) {
   return (list || []).map((q) => {
     const kind = q.kind || (q.status === 'original' || !q.by ? 'reflection' : 'quotation');
     return { ...q, id: q.id || quoteSlug(q), kind, verified: q.verified || (kind === 'reflection' ? 'original' : 'legacy') };
-  }).filter((q) => ['confirmed', 'original', 'legacy'].includes(q.verified) && q.text);
+  }).filter((q) => q.kind === 'quotation' && q.by && q.text && ['confirmed', 'yours'].includes(q.verified));
 }
+/** Quotations you add on this device: { id, text, by, source, ref } */
+export function normalizeMine(list) {
+  return (list || []).filter((q) => q && q.text && q.by).map((q) => ({
+    ...q, id: q.id || `mine-${quoteSlug(q)}`, kind: 'quotation', verified: 'yours', status: q.status || 'short-quotation', mine: true,
+  }));
+}
+// A quote is not shown again within this many days (or most of the pool, if smaller).
+export const QUOTE_GAP = 60;
 
 export class Almanac {
   constructor(loadJSON) {
@@ -54,7 +64,8 @@ export class Almanac {
   async init(extraYears = []) {
     const lib = {};
     await Promise.all(LIB_FILES.map(async (f) => { lib[f] = await this.loadJSON(`content/library/${f}.json`); }));
-    lib.quotes = normalizeQuotes(lib.quotes.quotes);
+    this.baseQuotes = normalizeQuotes(lib.quotes.quotes);
+    lib.quotes = this.baseQuotes;
     this.lib = lib;
     let index = { years: [] };
     try { index = await this.loadJSON('content/years/index.json'); } catch { /* none */ }
@@ -63,6 +74,15 @@ export class Almanac {
     }));
     for (const y of extraYears) this.addYear(y, true);
     return this;
+  }
+
+  /** Add your own quotations to the pool (they join from the next unpinned day). */
+  setMyQuotes(list) {
+    const mine = normalizeMine(list);
+    const ids = new Set(this.baseQuotes.map((q) => q.id));
+    this.lib.quotes = [...this.baseQuotes, ...mine.filter((q) => !ids.has(q.id) && !q.removed)];
+    this.pinOnly = mine.filter((q) => q.removed); // still shown on days that already showed them
+    this.plans.clear();
   }
 
   /** Add a year file (e.g. imported locally). Local files merge over bundled ones. */
@@ -88,9 +108,9 @@ export class Almanac {
     if (this.plans.has(pk)) return this.plans.get(pk);
     const { themes, prompts, practices, quotes, affirmations } = this.lib;
     const used = { th: new Map(), pr: new Map(), pa: new Map(), qu: new Map(), af: new Map() };
-    // Remember the quotes from the end of last year, so one doesn't return days after New Year.
+    // Remember the quotes from the end of last year (as last year actually ran), so one doesn't return days after New Year.
     if (carry) {
-      for (const p of this.planYear(year - 1, tz, prefs, false).values()) if (p.i >= 300) used.qu.set(p.qu, p.i - 366);
+      for (const p of this.planYear(year - 1, tz, prefs, year - 1 >= 2026).values()) if (p.i >= 300) used.qu.set(p.qu, p.i - (daysInMonth(year - 1, 2) === 29 ? 366 : 365));
     }
     const plan = new Map();
     const interests = (prefs.interests || []).map((s) => s.toLowerCase());
@@ -129,7 +149,12 @@ export class Almanac {
         return interests.some((t) => tags.some((g) => g.includes(t) || t.includes(g))) ? 35 : 0;
       });
       // Quotes also lean toward the exact phase and the day's prompt category.
-      const qu = best(quotes, used.qu, (q) => (q.phases && q.phases.includes(d.phaseId) ? 30 : 0) + (q.themes && q.themes.includes(prompts[pr].c) ? 20 : 0));
+      const gap = Math.min(QUOTE_GAP, Math.floor(quotes.length * 0.7));
+      const qu = best(quotes, used.qu, (q, j) => {
+        const last = used.qu.get(j);
+        if (last !== undefined && i - last < gap) return -5000;
+        return (q.phases && q.phases.includes(d.phaseId) ? 30 : 0) + (q.themes && q.themes.includes(prompts[pr].c) ? 20 : 0);
+      });
       const af = (h % 5) < 3 ? best(affirmations, used.af) : null;
       plan.set(k, { th, pr, pa, qu, af, i });
       k = addDays(k, 1);
@@ -173,7 +198,7 @@ export class Almanac {
       paragraph: cur.paragraph || `${phaseLine} ${signLine} ${theme.i}`,
       nature: L.seasons.local[`${String(m).padStart(2, '0')}${dom <= 15 ? 'a' : 'b'}`],
       seasonLine: pickSeasonLine(L.seasons.seasons, d.season, key, doy),
-      quote: cur.quote || L.quotes[plan.qu],
+      quote: (cur.quote && cur.quote.by ? cur.quote : null) || L.quotes[plan.qu],
       prompt: normPrompt(cur.prompt || L.prompts[plan.pr]),
       practice: cur.practice || L.practices[plan.pa],
       affirmation: cur.affirmation !== undefined ? cur.affirmation : (plan.af !== null ? L.affirmations[plan.af].t : null),

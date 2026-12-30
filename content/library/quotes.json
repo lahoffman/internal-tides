@@ -1,5 +1,5 @@
 {
- "_about": "Two kinds of entry. kind 'quotation' is someone else's words: 'url' is where the wording was seen, 'ref' says what kind of source that is, and 'checked' is when. kind 'reflection' is a line written for Internal Tides and is never attributed to a person. verified: 'confirmed' or 'original'; do not add a quotation you cannot confirm. status: public-domain, translation (made for Internal Tides from a public-domain original), short-quotation (in copyright; keep it brief and linked), original. themes: plain tags, plus prompt categories. a: lunar arc. s: seasons. phases: keys from phases.json. A slash marks a line break in verse; an ellipsis marks words left out. To add one, copy an entry, give it a new id, and never change an existing id.",
+ "_about": "Two kinds of entry. kind 'quotation' is someone else's words: 'url' is where the wording was seen, 'ref' says what kind of source that is, and 'checked' is when. kind 'reflection' is a line written for Internal Tides and is never attributed to a person. verified: 'confirmed', 'original' (reflections) or 'withdrawn' (kept so its id still resolves, but not shown); do not add a quotation you cannot confirm. status: public-domain, translation (made for Internal Tides from a public-domain original), short-quotation (in copyright; keep it brief and linked), original. themes: plain tags, plus prompt categories. a: lunar arc. s: seasons. phases: keys from phases.json. A slash marks a line break in verse; an ellipsis marks words left out. To add one, copy an entry, give it a new id, and never change an existing id.",
  "quotes": [
   {
    "id": "whyte-alone-we-live-in-our-bodies",
@@ -42,7 +42,8 @@
     "courage",
     "love",
     "belonging",
-    "devotion"
+    "devotion",
+    "living-fully"
    ],
    "a": [
     "build"
@@ -84,7 +85,8 @@
     "emotional-awareness",
     "courage",
     "becoming",
-    "shadow"
+    "shadow",
+    "transformation"
    ],
    "a": [
     "illumine",
@@ -285,7 +287,8 @@
     "becoming",
     "grief",
     "uncertainty",
-    "future"
+    "future",
+    "exploration"
    ],
    "a": [
     "release"
@@ -362,7 +365,8 @@
    "themes": [
     "devotion",
     "intuition",
-    "uncertainty"
+    "uncertainty",
+    "curiosity"
    ],
    "a": [
     "begin",
@@ -407,7 +411,8 @@
    "themes": [
     "wildness",
     "becoming",
-    "future"
+    "future",
+    "living-fully"
    ],
    "a": [
     "begin",
@@ -452,7 +457,8 @@
    "themes": [
     "devotion",
     "love",
-    "joy"
+    "joy",
+    "living-fully"
    ],
    "a": [
     "illumine"
@@ -519,7 +525,9 @@
     "creativity",
     "nature",
     "create",
-    "joy"
+    "joy",
+    "curiosity",
+    "living-fully"
    ],
    "a": [
     "illumine",
@@ -539,7 +547,8 @@
    "checked": "2026-12-25",
    "themes": [
     "nature",
-    "devotion"
+    "devotion",
+    "exploration"
    ],
    "a": [
     "build",
@@ -559,7 +568,8 @@
    "checked": "2026-12-25",
    "themes": [
     "becoming",
-    "self"
+    "self",
+    "exploration"
    ],
    "a": [
     "begin"
@@ -582,7 +592,8 @@
    "checked": "2026-12-25",
    "themes": [
     "devotion",
-    "nature"
+    "nature",
+    "curiosity"
    ],
    "a": [
     "build"
@@ -611,7 +622,7 @@
   {
    "id": "oliver-i-got-saved-by-poetry-and",
    "kind": "quotation",
-   "text": "I got saved by poetry. And I got saved by the beauty of the world.",
+   "text": "…I got saved by poetry. And I got saved by the beauty of the world.",
    "by": "Mary Oliver",
    "source": "On Being with Krista Tippett (interview)",
    "url": "https://dailygood.org/story/994/mary-oliver-listening-to-the-world-on-being",
@@ -641,7 +652,8 @@
    "verified": "confirmed",
    "checked": "2026-12-25",
    "themes": [
-    "uncertainty"
+    "uncertainty",
+    "curiosity"
    ],
    "a": [
     "begin",
@@ -662,7 +674,8 @@
    "themes": [
     "intuition",
     "wildness",
-    "shadow"
+    "shadow",
+    "transformation"
    ],
    "a": [
     "release"
@@ -689,7 +702,8 @@
    "themes": [
     "seasonal-rhythms",
     "grief",
-    "intuition"
+    "intuition",
+    "transformation"
    ],
    "a": [
     "release"
@@ -1672,7 +1686,7 @@
    "url": "https://www.csus.edu/indiv/o/obriene/art206/Readings/rainer-maria-rilke-letters-to-a-young-poet.pdf",
    "ref": "The app’s own translation, compared with a published English translation, not with the German. In the letter of July 16, 1903.",
    "status": "translation",
-   "verified": "confirmed",
+   "verified": "withdrawn",
    "checked": "2026-12-25",
    "themes": [
     "uncertainty"
@@ -1691,7 +1705,7 @@
    "url": "https://www.csus.edu/indiv/o/obriene/art206/Readings/rainer-maria-rilke-letters-to-a-young-poet.pdf",
    "ref": "The app’s own translation, compared with a published English translation, not with the German. In the letter of July 16, 1903.",
    "status": "translation",
-   "verified": "confirmed",
+   "verified": "withdrawn",
    "checked": "2026-12-25",
    "themes": [
     "uncertainty",
@@ -1711,7 +1725,7 @@
    "url": "https://www.csus.edu/indiv/o/obriene/art206/Readings/rainer-maria-rilke-letters-to-a-young-poet.pdf",
    "ref": "The app’s own translation, compared with a published English translation, not with the German. In the letter of February 17, 1903.",
    "status": "translation",
-   "verified": "confirmed",
+   "verified": "withdrawn",
    "checked": "2026-12-25",
    "themes": [
     "solitude",
@@ -1731,7 +1745,7 @@
    "url": "https://projekt-gutenberg.org/authors/rainer-maria-rilke/books/das-stunden-buch/chapter/2",
    "ref": "The app’s own translation, checked against the German: “Laß dir Alles geschehn: Schönheit und Schrecken. Man muß nur gehn: Kein Gefühl ist das fernste.”",
    "status": "translation",
-   "verified": "confirmed",
+   "verified": "withdrawn",
    "checked": "2026-12-25",
    "themes": [
     "courage",
@@ -1746,14 +1760,14 @@
   {
    "id": "tzu-the-highest-good-is-like-water",
    "kind": "quotation",
-   "text": "The highest good is like water.",
+   "text": "The highest excellence is like (that of) water.",
    "by": "Lao Tzu",
-   "source": "Tao Te Ching, ch. 8, translated for Internal Tides",
-   "url": "https://economics.uwo.ca/faculty/zheng/other_writings/bookLaoTzu.pdf",
-   "ref": "The app’s own translation; checked against the Chinese, printed there as 上善如水.",
-   "status": "translation",
+   "source": "Tao Te Ching, ch. 8, tr. James Legge",
+   "url": "https://gutenberg.org/files/216/216-h/216-h.htm",
+   "ref": "The published translation.",
+   "status": "public-domain",
    "verified": "confirmed",
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "themes": [
     "nature",
     "rest"
@@ -1765,14 +1779,14 @@
   {
    "id": "tzu-a-journey-of-a-thousand-miles",
    "kind": "quotation",
-   "text": "A journey of a thousand miles begins beneath one's feet.",
+   "text": "…the journey of a thousand li commenced with a single step.",
    "by": "Lao Tzu",
-   "source": "Tao Te Ching, ch. 64, translated for Internal Tides",
-   "url": "https://taoism.net/tao-te-ching-chapter-64/",
-   "ref": "The app’s own translation; checked against the Chinese: 千里之行，始於足下.",
-   "status": "translation",
+   "source": "Tao Te Ching, ch. 64, tr. James Legge",
+   "url": "https://gutenberg.org/files/216/216-h/216-h.htm",
+   "ref": "The published translation.",
+   "status": "public-domain",
    "verified": "confirmed",
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "themes": [
     "courage",
     "becoming",
@@ -1785,14 +1799,14 @@
   {
    "id": "seneca-everything-lucilius-belongs-to-others-time",
    "kind": "quotation",
-   "text": "Everything, Lucilius, belongs to others; time alone is ours.",
+   "text": "Nothing, Lucilius, is ours, except time.",
    "by": "Seneca",
-   "source": "Letters to Lucilius 1, translated for Internal Tides",
-   "url": "https://www.uvm.edu/~jbailly/commentaries/letters/seneca1.html",
-   "ref": "The app’s own translation; Latin checked at the source.",
-   "status": "translation",
+   "source": "Moral Letters to Lucilius 1, tr. Richard M. Gummere (1917)",
+   "url": "https://extra.shu.ac.uk/emls/iemls/stoics/seneca_epistles_book_1.html",
+   "ref": "The published translation.",
+   "status": "public-domain",
    "verified": "confirmed",
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "themes": [
     "personal-autonomy"
    ],
@@ -1804,14 +1818,14 @@
   {
    "id": "seneca-claim-yourself-for-yourself",
    "kind": "quotation",
-   "text": "Claim yourself for yourself.",
+   "text": "…set yourself free for your own sake…",
    "by": "Seneca",
-   "source": "Letters to Lucilius 1, translated for Internal Tides",
-   "url": "https://www.uvm.edu/~jbailly/commentaries/letters/seneca1.html",
-   "ref": "The app’s own translation; Latin checked at the source: “vindica te tibi.”",
-   "status": "translation",
+   "source": "Moral Letters to Lucilius 1, tr. Richard M. Gummere (1917)",
+   "url": "https://extra.shu.ac.uk/emls/iemls/stoics/seneca_epistles_book_1.html",
+   "ref": "The published translation. Part of a longer sentence.",
+   "status": "public-domain",
    "verified": "confirmed",
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "themes": [
     "personal-autonomy",
     "self"
@@ -1824,14 +1838,14 @@
   {
    "id": "epictetus-some-things-are-within-our-power",
    "kind": "quotation",
-   "text": "Some things are within our power, and some are not.",
+   "text": "Some things are in our control and others not.",
    "by": "Epictetus",
-   "source": "Enchiridion 1, translated for Internal Tides",
+   "source": "Enchiridion 1, tr. Elizabeth Carter",
    "url": "https://classics.mit.edu/Epictetus/epicench.1b.txt",
-   "ref": "The app’s own translation; compared with Elizabeth Carter’s English, not with the Greek.",
-   "status": "translation",
+   "ref": "The published translation.",
+   "status": "public-domain",
    "verified": "confirmed",
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "themes": [
     "personal-autonomy"
    ],
@@ -1848,7 +1862,7 @@
    "url": "https://www.bopsecrets.org/gateway/passages/basho-frog.htm",
    "ref": "The app’s own translation; checked against the Japanese: furu ike ya / kawazu tobikomu / mizu no oto.",
    "status": "translation",
-   "verified": "confirmed",
+   "verified": "withdrawn",
    "checked": "2026-12-25",
    "themes": [
     "nature"
@@ -1867,7 +1881,7 @@
    "url": "https://www2.cs.arizona.edu/~kece/Personal/Poems/issa.html",
    "ref": "The app’s own translation; checked against the Japanese: tsuyu no yo wa / tsuyu no yo nagara / sari nagara.",
    "status": "translation",
-   "verified": "confirmed",
+   "verified": "withdrawn",
    "checked": "2026-12-25",
    "themes": [
     "grief",
@@ -3126,6 +3140,650 @@
    "a": [
     "release",
     "begin"
+   ]
+  },
+  {
+   "id": "whyte-what-you-can-plan-is-too",
+   "kind": "quotation",
+   "text": "What you can plan is too small for you to live.",
+   "by": "David Whyte",
+   "source": "“What to Remember When Waking” (poem)",
+   "url": "https://www.dailygood.org/story/722/what-to-remember-when-waking-david-whyte/",
+   "ref": "Shared with permission by DailyGood.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "uncertainty",
+    "living-fully",
+    "transformation",
+    "future"
+   ],
+   "a": [
+    "begin"
+   ],
+   "phases": [
+    "new",
+    "waxing-crescent"
+   ]
+  },
+  {
+   "id": "whyte-just-beyond-yourself-its-where-you",
+   "kind": "quotation",
+   "text": "Just beyond / yourself. / It’s where / you need / to be.",
+   "by": "David Whyte",
+   "source": "“Just Beyond Yourself,” in The Bell and the Blackbird",
+   "url": "https://davidwhyte.substack.com/p/just-beyond-yourself-c1b",
+   "ref": "Published by the author on his Substack. Slashes mark line breaks.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "exploration",
+    "courage",
+    "transformation",
+    "future"
+   ],
+   "a": [
+    "begin",
+    "build"
+   ]
+  },
+  {
+   "id": "whyte-questions-that-have-no-right-to",
+   "kind": "quotation",
+   "text": "…questions / that have no right / to go away.",
+   "by": "David Whyte",
+   "source": "“Sometimes,” in Everything Is Waiting for You",
+   "url": "https://www.themarginalian.org/2020/08/19/david-whyte-sometimes/",
+   "ref": "Quoted from the book by The Marginalian. The end of a longer sentence. Slashes mark line breaks.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "curiosity",
+    "uncertainty"
+   ],
+   "a": [
+    "illumine",
+    "release"
+   ]
+  },
+  {
+   "id": "whyte-part-of-you-would-still-walk",
+   "kind": "quotation",
+   "text": "…part of you would still walk on, / no matter how, over the waves.",
+   "by": "David Whyte",
+   "source": "“Finisterre,” in Pilgrim",
+   "url": "https://onbeing.org/?p=1351155",
+   "ref": "Published with permission by The On Being Project. The end of a longer sentence. Slash marks a line break.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "exploration",
+    "courage",
+    "transformation",
+    "grief"
+   ],
+   "a": [
+    "release"
+   ],
+   "phases": [
+    "waning-crescent"
+   ]
+  },
+  {
+   "id": "whyte-by-definition-soul-evades-the-cage",
+   "kind": "quotation",
+   "text": "By definition, soul evades the cage of definition.",
+   "by": "David Whyte",
+   "source": "The Heart Aroused",
+   "url": "https://readinggroupguides.com/reviews/the-heart-aroused/excerpt",
+   "ref": "From an excerpt of the book at Reading Group Guides.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "wildness",
+    "intuition",
+    "uncertainty",
+    "self"
+   ],
+   "a": [
+    "illumine"
+   ]
+  },
+  {
+   "id": "whyte-horizons-are-creative-disturbing-invitational-edges",
+   "kind": "quotation",
+   "text": "Horizons are creative, disturbing, invitational edges just by the fact that they exist.",
+   "by": "David Whyte",
+   "source": "“Horizons” (essay)",
+   "url": "https://davidwhyte.substack.com/p/horizons",
+   "ref": "Published by the author on his Substack.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "exploration",
+    "curiosity",
+    "creativity",
+    "create"
+   ],
+   "a": [
+    "begin",
+    "build"
+   ]
+  },
+  {
+   "id": "whyte-there-is-almost-no-path-a",
+   "kind": "quotation",
+   "text": "There is almost no path a human being can follow that does not lead to heartbreak.",
+   "by": "David Whyte",
+   "source": "Consolations, “Heartbreak”",
+   "url": "https://www.themarginalian.org/2015/04/29/david-whyte-consolations-words/",
+   "ref": "Block-quoted from the book by The Marginalian.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "grief",
+    "love",
+    "courage",
+    "shadow"
+   ],
+   "a": [
+    "release"
+   ]
+  },
+  {
+   "id": "whyte-i-think-one-of-the-great",
+   "kind": "quotation",
+   "text": "…I think one of the great disciplines of a human life is to catch up with yourself.",
+   "by": "David Whyte",
+   "source": "The Tim Ferriss Show (interview, 2024)",
+   "url": "https://tim.blog/2024/12/07/david-whyte-transcript/",
+   "ref": "Spoken; the show’s transcript.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "transformation",
+    "becoming",
+    "self"
+   ],
+   "a": [
+    "build"
+   ]
+  },
+  {
+   "id": "oliver-creative-work-needs-solitude",
+   "kind": "quotation",
+   "text": "Creative work needs solitude.",
+   "by": "Mary Oliver",
+   "source": "“Of Power and Time,” in Upstream: Selected Essays (2016)",
+   "url": "https://www.themarginalian.org/2016/10/12/mary-oliver-upstream-creativity-power-time/",
+   "ref": "Block-quoted from the book by The Marginalian.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "creativity",
+    "solitude",
+    "create"
+   ],
+   "a": [
+    "build"
+   ]
+  },
+  {
+   "id": "oliver-the-most-regretful-people-on-earth",
+   "kind": "quotation",
+   "text": "The most regretful people on earth are those who felt the call to creative work, who felt their own creative power restive and uprising, and gave to it neither power nor time.",
+   "by": "Mary Oliver",
+   "source": "“Of Power and Time,” in Upstream: Selected Essays (2016)",
+   "url": "https://www.themarginalian.org/2016/10/12/mary-oliver-upstream-creativity-power-time/",
+   "ref": "Block-quoted from the book by The Marginalian.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "creativity",
+    "courage",
+    "living-fully",
+    "create"
+   ],
+   "a": [
+    "begin",
+    "build"
+   ]
+  },
+  {
+   "id": "oliver-you-must-not-ever-stop-being",
+   "kind": "quotation",
+   "text": "You must not ever stop being whimsical. And you must not, ever, give anyone else the responsibility for your life.",
+   "by": "Mary Oliver",
+   "source": "“Staying Alive,” in Upstream: Selected Essays (2016)",
+   "url": "https://www.themarginalian.org/2016/11/02/mary-oliver-upstream-staying-alive-reading/",
+   "ref": "Block-quoted from the book by The Marginalian.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "personal-autonomy",
+    "living-fully",
+    "joy",
+    "self"
+   ],
+   "a": [
+    "build",
+    "begin"
+   ]
+  },
+  {
+   "id": "oliver-our-battles-with-our-habits-speak",
+   "kind": "quotation",
+   "text": "Our battles with our habits speak of dreams yet to become real.",
+   "by": "Mary Oliver",
+   "source": "Long Life: Essays and Other Writings",
+   "url": "https://www.themarginalian.org/2015/02/20/mary-oliver-long-life-habit/",
+   "ref": "Block-quoted from the book by The Marginalian.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "transformation",
+    "becoming",
+    "future"
+   ],
+   "a": [
+    "build"
+   ]
+  },
+  {
+   "id": "oliver-i-made-no-struggle-toward-it",
+   "kind": "quotation",
+   "text": "I made no struggle toward it; it was given.",
+   "by": "Mary Oliver",
+   "source": "Long Life: Essays and Other Writings",
+   "url": "https://www.themarginalian.org/2015/03/27/mary-oliver-happiness/",
+   "ref": "Block-quoted from the book by The Marginalian. Said of a sudden moment of happiness.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "living-fully",
+    "nature",
+    "joy"
+   ],
+   "a": [
+    "illumine",
+    "release"
+   ],
+   "phases": [
+    "full"
+   ]
+  },
+  {
+   "id": "oliver-i-know-you-never-intended-to",
+   "kind": "quotation",
+   "text": "I know, you never intended to be in this world. / But you’re in it all the same.",
+   "by": "Mary Oliver",
+   "source": "“The Fourth Sign of the Zodiac,” in Blue Horses (2014)",
+   "url": "https://www.themarginalian.org/2015/02/09/mary-oliver-blue-horses-fourth-sign-of-the-zodiac/",
+   "ref": "Quoted from the book by The Marginalian. Slash marks a line break.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "living-fully",
+    "courage"
+   ],
+   "a": [
+    "begin"
+   ]
+  },
+  {
+   "id": "oliver-and-never-hurry-through-the-world",
+   "kind": "quotation",
+   "text": "…and never hurry through the world / but walk slowly, and bow often.",
+   "by": "Mary Oliver",
+   "source": "“When I Am Among the Trees,” in Devotions",
+   "url": "https://www.themarginalian.org/2019/09/23/amanda-palmer-mary-oliver-when-i-am-among-the-trees/",
+   "ref": "Quoted from the book by The Marginalian. Slash marks a line break.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "nature",
+    "rest",
+    "devotion"
+   ],
+   "a": [
+    "release",
+    "build"
+   ]
+  },
+  {
+   "id": "oliver-and-the-sea-says-in-its",
+   "kind": "quotation",
+   "text": "And the sea says / in its lovely voice: / Excuse me, I have work to do.",
+   "by": "Mary Oliver",
+   "source": "“I Go Down to the Shore,” in A Thousand Mornings (2012)",
+   "url": "https://www.themarginalian.org/2020/09/18/i-go-down-to-the-shore-mary-oliver/",
+   "ref": "Quoted from the book by The Marginalian. Slashes mark line breaks.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "nature",
+    "emotional-awareness"
+   ],
+   "a": [
+    "release",
+    "build"
+   ]
+  },
+  {
+   "id": "oliver-attention-without-feeling-i-began-to",
+   "kind": "quotation",
+   "text": "Attention without feeling, I began to learn, is only a report.",
+   "by": "Mary Oliver",
+   "source": "Our World",
+   "url": "https://www.themarginalian.org/2015/01/20/mary-oliver-molly-malone-cook-our-world/",
+   "ref": "Block-quoted from the book by The Marginalian.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "curiosity",
+    "emotional-awareness",
+    "love"
+   ],
+   "a": [
+    "illumine"
+   ]
+  },
+  {
+   "id": "oliver-and-i-learned-to-consider-my",
+   "kind": "quotation",
+   "text": "And I learned to consider my life an amazing gift.",
+   "by": "Mary Oliver",
+   "source": "Interview with Maria Shriver, O, The Oprah Magazine (April 2011)",
+   "url": "https://www.oprah.com/entertainment/maria-shriver-interviews-poet-mary-oliver/all",
+   "ref": "Spoken; the magazine’s site.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "living-fully",
+    "transformation",
+    "joy"
+   ],
+   "a": [
+    "illumine"
+   ]
+  },
+  {
+   "id": "oliver-its-a-mystery-and-mysteries-dont",
+   "kind": "quotation",
+   "text": "It’s a mystery, and mysteries don’t compromise themselves—we’re never gonna know.",
+   "by": "Mary Oliver",
+   "source": "Interview with Maria Shriver, O, The Oprah Magazine (April 2011)",
+   "url": "https://www.oprah.com/entertainment/maria-shriver-interviews-poet-mary-oliver/all",
+   "ref": "Spoken; the magazine’s site.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "uncertainty",
+    "curiosity"
+   ],
+   "a": [
+    "release"
+   ],
+   "phases": [
+    "new",
+    "waning-crescent"
+   ]
+  },
+  {
+   "id": "oliver-the-world-did-not-have-to",
+   "kind": "quotation",
+   "text": "The world did not have to be beautiful to work, but it is.",
+   "by": "Mary Oliver",
+   "source": "NPR Weekend Edition (interview, 2012)",
+   "url": "https://www.npr.org/transcripts/162785079",
+   "ref": "Spoken; NPR transcript.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "nature",
+    "curiosity",
+    "joy"
+   ],
+   "a": [
+    "illumine"
+   ]
+  },
+  {
+   "id": "estes-if-you-have-a-deep-scar",
+   "kind": "quotation",
+   "text": "If you have a deep scar, that is a door…",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, Introduction",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample. The sentence continues.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "transformation",
+    "grief",
+    "shadow"
+   ],
+   "a": [
+    "release",
+    "begin"
+   ]
+  },
+  {
+   "id": "estes-if-you-yearn-for-a-deeper",
+   "kind": "quotation",
+   "text": "If you yearn for a deeper life, a full life, a sane life, that is a door.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, Introduction",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "living-fully",
+    "transformation",
+    "intuition",
+    "future"
+   ],
+   "a": [
+    "begin"
+   ]
+  },
+  {
+   "id": "estes-the-teller-never-knows-how-it",
+   "kind": "quotation",
+   "text": "The teller never knows how it will all come out, and that is at least half of the moist magic of story.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, Introduction",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "creativity",
+    "uncertainty",
+    "curiosity",
+    "create"
+   ],
+   "a": [
+    "build"
+   ]
+  },
+  {
+   "id": "estes-art-is-not-just-for-oneself",
+   "kind": "quotation",
+   "text": "Art is not just for oneself, not just a marker of one’s own understanding. It is also a map for those who follow after us.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, Introduction",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "creativity",
+    "belonging",
+    "create"
+   ],
+   "a": [
+    "build",
+    "illumine"
+   ]
+  },
+  {
+   "id": "estes-life-in-the-desert-is-small",
+   "kind": "quotation",
+   "text": "Life in the desert is small but brilliant and most of what occurs goes on underground.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, ch. 1, “The Howl”",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "nature",
+    "solitude",
+    "uncertainty"
+   ],
+   "a": [
+    "begin",
+    "release"
+   ],
+   "phases": [
+    "new",
+    "waxing-crescent"
+   ]
+  },
+  {
+   "id": "estes-sift-the-desert-and-see-what",
+   "kind": "quotation",
+   "text": "Sift the desert and see what you find.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, ch. 1, “The Howl”",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "exploration",
+    "curiosity"
+   ],
+   "a": [
+    "begin"
+   ]
+  },
+  {
+   "id": "estes-go-up-and-knock-on-the",
+   "kind": "quotation",
+   "text": "Go up and knock on the old weathered door.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, ch. 1, “The Howl”",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "exploration",
+    "courage",
+    "intuition"
+   ],
+   "a": [
+    "begin",
+    "build"
+   ]
+  },
+  {
+   "id": "estes-there-is-an-old-woman-who",
+   "kind": "quotation",
+   "text": "There is an old woman who lives in a hidden place that everyone knows in their souls but few have ever seen.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "Women Who Run with the Wolves, ch. 1, “The Howl”",
+   "url": "https://cdn.penguin.co.uk/dam-assets/books/9781846047008/9781846047008-sample.pdf",
+   "ref": "Read in the publisher’s sample.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "intuition",
+    "wildness",
+    "solitude"
+   ],
+   "a": [
+    "release"
+   ],
+   "s": [
+    "winter"
+   ],
+   "phases": [
+    "waning-crescent",
+    "new"
+   ]
+  },
+  {
+   "id": "estes-one-of-the-most-calming-and",
+   "kind": "quotation",
+   "text": "One of the most calming and powerful actions you can do to intervene in a stormy world is to stand up and show your soul.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "“Letter to a Young Activist During Troubled Times” (2001)",
+   "url": "https://www.dailygood.org/story/1538/do-not-lose-heart-we-were-made-for-these-times/",
+   "ref": "Republished with the author’s copyright line by DailyGood.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "courage",
+    "living-fully"
+   ],
+   "a": [
+    "build",
+    "illumine"
+   ]
+  },
+  {
+   "id": "estes-when-a-great-ship-is-in",
+   "kind": "quotation",
+   "text": "When a great ship is in harbor and moored, it is safe, there can be no doubt. But … that is not what great ships are built for.",
+   "by": "Clarissa Pinkola Estés",
+   "source": "“Letter to a Young Activist During Troubled Times” (2001)",
+   "url": "https://www.dailygood.org/story/1538/do-not-lose-heart-we-were-made-for-these-times/",
+   "ref": "Republished with the author’s copyright line by DailyGood. The ellipsis is the author’s.",
+   "status": "short-quotation",
+   "verified": "confirmed",
+   "checked": "2026-12-30",
+   "themes": [
+    "courage",
+    "exploration",
+    "living-fully",
+    "future"
+   ],
+   "a": [
+    "begin",
+    "build"
    ]
   }
  ]

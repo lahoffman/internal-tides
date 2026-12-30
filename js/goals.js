@@ -1,5 +1,6 @@
-// Journal → Goals: intentions, goals, micro-goals and practices, seen six ways
-// (Yearly, Monthly, Weekly, Calendar, Timeline, Life Wheel). Every view reads
+// Journal → Goals: intentions, goals, milestones, your practice library and a
+// flexible weekly plan, seen several ways (Day, Weekly, Practices, Monthly,
+// Yearly, Calendar, Timeline, Life Wheel). Every view reads
 // and writes the same records (goal-model.js), so a change anywhere shows
 // everywhere. Nothing here is a score: the wheel shows where your time went.
 import * as store from './store.js';
@@ -12,7 +13,7 @@ const debounce = (fn, ms = 400) => { let t; return (...a) => { clearTimeout(t); 
 const kv = { get: store.kvGet, set: store.kvSet, prefix: store.kvPrefix };
 export const DEFAULT_CATEGORIES = M.DEFAULT_CATEGORIES;
 
-export const TABS = [['yearly', 'Yearly'], ['monthly', 'Monthly'], ['weekly', 'Weekly'], ['calendar', 'Calendar'], ['timeline', 'Timeline'], ['wheel', 'Life Wheel']];
+export const TABS = [['day', 'Day'], ['weekly', 'Weekly'], ['practices', 'Practices'], ['monthly', 'Monthly'], ['yearly', 'Yearly'], ['calendar', 'Calendar'], ['timeline', 'Timeline'], ['wheel', 'Life Wheel']];
 const WD_SHORT = ['M', 'T', 'W', 'R', 'F', 'S', 'S'];
 const WD_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const ymOf = (k) => k.slice(0, 7);
@@ -21,7 +22,7 @@ const monthName = (ym) => { const [y, m] = ym.split('-').map(Number); return `${
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 const V = {
-  tab: 'yearly', year: null, month: null, week: null,
+  tab: 'day', year: null, month: null, week: null, day: null, pxOpen: new Set(), archOpenPx: false,
   f: { cat: '', sub: '', goal: '', state: 'all' },
   open: new Set(), editGoal: null, catsOpen: false, openItem: null,
   cal: { mode: 'month', month: null, week: null, day: null },
@@ -61,13 +62,13 @@ export async function view(root, topbar, todayKey, tab) {
   CTX = { root, topbar, today: todayKey };
   const t = parseKey(todayKey);
   if (tab && TABS.some(([id]) => id === tab)) V.tab = tab;
-  V.year ??= t.y; V.month ??= ymOf(todayKey); V.week ??= mondayOf(todayKey);
+  V.year ??= t.y; V.month ??= ymOf(todayKey); V.week ??= mondayOf(todayKey); V.day ??= todayKey;
   V.cal.month ??= ymOf(todayKey); V.cal.week ??= mondayOf(todayKey); V.cal.day ??= todayKey;
   V.tl.year ??= t.y; V.tl.month ??= ymOf(todayKey);
   V.wh.month ??= ymOf(todayKey); V.wh.year ??= t.y;
   const D = await loadAll();
   if (V.f.cat && !catById(D, V.f.cat)) V.f.cat = V.f.sub = '';
-  const body = await ({ yearly, monthly, weekly, calendar, timeline, wheel }[V.tab])(D, todayKey);
+  const body = await ({ day, practices: practicesTab, yearly, monthly, weekly, calendar, timeline, wheel }[V.tab])(D, todayKey);
   root.innerHTML = `${topbar}
     <h1 class="title">Goals <em>& Intentions</em></h1>
     <nav class="seg almanac-switch" aria-label="Journal view"><a href="#/journal">Reflections</a><a href="#/goals" class="on" aria-current="page">Goals & Intentions</a></nav>
@@ -75,7 +76,7 @@ export async function view(root, topbar, todayKey, tab) {
     ${filterBar(D)}
     <div class="gx-body">${body}</div>`;
   wireCommon(D, todayKey);
-  const w = { yearly: wireYearly, monthly: wireMonthly, weekly: wireWeekly, calendar: wireCalendar, timeline: wireTimeline, wheel: wireWheel }[V.tab];
+  const w = { day: wireDayTab, practices: wirePractices, yearly: wireYearly, monthly: wireMonthly, weekly: wireWeekly, calendar: wireCalendar, timeline: wireTimeline, wheel: wireWheel }[V.tab];
   if (w) w(D, todayKey);
   wireRows(D, todayKey);
   const cur = root.querySelector('.gx-tabs .on');
@@ -423,27 +424,66 @@ async function monthly(D, today) {
 }
 function wireMonthly() { wireHandItems(`intentions:${V.month}`); }
 
-// ---------- Weekly ----------
+// ---------- practice library and weekly plan: storage ----------
+const planKey = (monday) => `gx:plan:${monday}`;
+const getPlan = (monday) => store.kvGet(planKey(monday), []);
+const savePlan = (monday, l) => store.kvSet(planKey(monday), l);
+const getPractices = () => store.kvGet('gx:practices', []);
+const savePractices = (l) => store.kvSet('gx:practices', l);
+const catColorOrNone = (D, cat) => (catById(D, cat) ? colorOf(D, cat) : '#8a8478');
+
+/** Before a practice changes, keep past and completed plan entries as they were. */
+async function freezeAll(practice, today) {
+  for (const { k, v } of await store.kvPrefix('gx:plan:')) {
+    if (Array.isArray(v) && M.freezeEntries(v, practice, today)) await store.kvSet(k, v);
+  }
+}
+
+/** Items grouped under your categories, in your order. items: [{ cat, html }] */
+function byCategory(D, items, { heads = true } = {}) {
+  const groups = [...D.cats.map((c) => ({ c, l: items.filter((x) => x.cat === c.id) })), { c: null, l: items.filter((x) => !catById(D, x.cat)) }];
+  return groups.filter((g) => g.l.length).map((g) => `<div class="px-group" style="--c:${g.c ? M.CAT_COLORS[g.c.color % M.CAT_COLORS.length] : '#8a8478'}">
+    ${heads ? `<p class="px-gh">${dot(g.c ? M.CAT_COLORS[g.c.color % M.CAT_COLORS.length] : '#8a8478')}${esc(g.c ? g.c.name : 'Other')}</p>` : ''}${g.l.map((x) => x.html).join('')}</div>`).join('');
+}
+
+const minutesText = (m) => (m ? (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`) : '');
+
+// ---------- Weekly: goals, the plan, milestones ----------
 async function weekly(D, today) {
   const wk = V.week;
   const [from, to] = M.weekRange(wk);
   const hand = await store.kvGet(`focus:${wk}`, []);
-  const occ = M.occurrences(D, from, to, microPasses(D));
+  const plan = await getPlan(wk);
+  const lib = await getPractices();
+  const prevPlan = await getPlan(addDays(wk, -7));
+  const filtOk = (cat) => !V.f.cat || cat === V.f.cat;
+  const once = M.occurrences(D, from, to, (m) => !M.isRecurring(m) && passes(D, parentOf(D, m)));
   const assigned = D.micro.filter((m) => m.week === wk && !M.isRecurring(m) && passes(D, parentOf(D, m)));
   const assignable = D.micro.filter((m) => !M.isRecurring(m) && ['none', 'deadline'].includes(M.currentSchedule(m).type) && m.week !== wk && !M.microDone(D, m) && m.status === 'active' && passes(D, parentOf(D, m)));
   const dls = M.deadlines(D, from, addDays(to, 14), (m, g) => passes(D, g)).filter((d) => !d.done);
   const days = [];
   for (let i = 0; i < 7; i++) {
     const k = addDays(wk, i);
-    const list = occ.filter((o) => o.date === k);
-    days.push(`<div class="gx-day ${k === today ? 'today' : ''}"><p class="gx-day-h">${WD_NAMES[i]} <span class="tiny">${esc(shortDate(k))}${k === today ? ' · today' : ''}</span></p>${list.map((o) => occRow(D, o, today)).join('') || '<p class="tiny gx-empty">—</p>'}</div>`);
+    const entries = plan.filter((e) => e.date === k).map((e) => ({ e, v: M.entryView(e, lib) })).filter((x) => x.v && filtOk(x.v.cat));
+    const chips = entries.map(({ e, v }) => ({ cat: v.cat, html: `<button class="px-chip ${e.done ? 'done' : ''}" data-entry="${esc(e.id)}" style="--c:${catColorOrNone(D, v.cat)}" aria-label="${esc(v.name)}${e.done ? ', done' : ''}: move, remove or mark">${e.done ? '✓ ' : ''}${esc(v.name)}</button>` }));
+    days.push(`<div class="px-day ${k === today ? 'today' : ''}">
+      <div class="px-day-h"><span class="gx-day-h">${WD_NAMES[i]} <span class="tiny">${esc(shortDate(k))}${k === today ? ' · today' : ''}</span></span><button class="b-link" data-addday="${k}" aria-label="Add practices to ${WD_NAMES[i]}">+ Add</button></div>
+      ${chips.length ? `<div class="px-chips">${byCategory(D, chips, { heads: false })}</div>` : ''}
+    </div>`);
   }
+  const withFreq = lib.filter((p) => p.status !== 'archived' && p.freq && filtOk(p.cat));
   return `${navHead('week', 'The week of', `${shortDate(wk)} – ${shortDate(to)}`)}
     <section class="section"><p class="label">Weekly goals</p>
       <div class="g-list">${handItems(D, hand, 'focus') || '<p class="muted small">A few things you want to give attention to this week.</p>'}</div>
       <div class="g-add"><input type="text" id="addHand" placeholder="Add a weekly goal…" aria-label="New weekly goal"><button class="btn quiet" id="addHandBtn">Add</button></div>
     </section>
-    <section class="section"><p class="label">Scheduled this week</p>${occ.length ? days.join('') : '<p class="muted small">No practices or steps are scheduled this week.</p>'}</section>
+    <section class="section"><p class="label">This week's plan</p>
+      ${!lib.some((p) => p.status !== 'archived') ? '<p class="small muted">Your practice library is empty. Create practices under <a href="#/goals/practices">Practices</a>, then place them on the days that suit this week.</p>' : ''}
+      ${!plan.length && prevPlan.length ? '<div class="btn-row"><button class="btn quiet" id="copyPrev">Start from last week’s plan</button></div><p class="tiny">Or start blank: add practices to any day below.</p>' : ''}
+      ${days.join('')}
+      ${withFreq.length ? `<div class="px-freq"><p class="tiny">Planned this week, next to how often you'd like each one:</p>${withFreq.map((p) => { const n = plan.filter((e) => e.pid === p.id).length; return `<p class="px-freq-r">${dot(catColorOrNone(D, p.cat))}<span>${esc(p.name)}</span><span class="tiny">${n} planned · about ${p.freq} a week</span></p>`; }).join('')}</div>` : ''}
+    </section>
+    ${once.length ? `<section class="section"><p class="label">Milestones this week</p>${once.map((o) => occRow(D, o, today, { showDate: true })).join('')}</section>` : ''}
     <section class="section"><p class="label">Steps for this week</p>
       ${assigned.map((m) => microRow(D, m, today)).join('') || '<p class="tiny">Unscheduled steps you choose for this week appear here.</p>'}
       ${assignable.length ? `<div class="g-add"><select id="assignStep" aria-label="Choose a step for this week"><option value="">Choose a step for this week…</option>${assignable.map((m) => `<option value="${esc(m.id)}">${esc(m.title)}${parentOf(D, m) ? ` (${esc(parentOf(D, m).title)})` : ''}</option>`).join('')}</select><button class="btn quiet" id="assignBtn">Add</button></div>` : ''}
@@ -451,13 +491,219 @@ async function weekly(D, today) {
     ${dls.length ? `<section class="section"><p class="label">Coming deadlines</p>${dls.map((d) => deadlineRow(D, d)).join('')}</section>` : ''}`;
 }
 function wireWeekly(D, today) {
+  const root = CTX.root;
   wireHandItems(`focus:${V.week}`);
-  CTX.root.querySelector('#assignBtn')?.addEventListener('click', () => {
-    const id = CTX.root.querySelector('#assignStep').value; if (!id) return;
+  root.querySelector('#assignBtn')?.addEventListener('click', () => {
+    const id = root.querySelector('#assignStep').value; if (!id) return;
     mutate((D2) => { const m = D2.micro.find((x) => x.id === id); if (m) m.week = V.week; }, ['micro']);
+  });
+  root.querySelector('#copyPrev')?.addEventListener('click', async () => {
+    const prev = await getPlan(addDays(V.week, -7));
+    await savePlan(V.week, M.copyWeek(prev, addDays(V.week, -7), V.week, await getPractices()));
+    redraw();
+  });
+  root.querySelectorAll('[data-addday]').forEach((b) => b.addEventListener('click', () => openPicker(D, V.week, b.dataset.addday)));
+  root.querySelectorAll('[data-entry]').forEach((b) => b.addEventListener('click', () => openEntrySheet(D, V.week, b.dataset.entry, today)));
+}
+
+/** Choose practices from the library and the days to place them on. */
+async function openPicker(D, monday, dayKey) {
+  const lib = (await getPractices()).filter((p) => p.status !== 'archived');
+  if (!lib.length) { location.hash = '#/goals/practices'; return; }
+  const rows = lib.map((p) => ({ cat: p.cat, html: `<label class="px-pick"><input type="checkbox" value="${esc(p.id)}"><span>${esc(p.name)}</span>${p.minutes ? `<span class="tiny">${esc(minutesText(p.minutes))}</span>` : ''}</label>` }));
+  const { el, close } = sheet('Add to the plan', `
+    <div class="px-picklist">${byCategory(D, rows)}</div>
+    <p class="label" style="margin-top:12px">On</p>
+    <div class="gx-wds" role="group" aria-label="Days">${WD_NAMES.map((n, i) => { const k = addDays(monday, i); return `<label class="gx-wd-t"><input type="checkbox" value="${k}" ${k === dayKey ? 'checked' : ''}><span title="${n}">${n.slice(0, 3)}</span></label>`; }).join('')}</div>
+    <div class="m-actions"><span></span><button class="btn solid" id="px-add">Add</button></div>`);
+  el.querySelector('#px-add').addEventListener('click', async () => {
+    const pids = [...el.querySelectorAll('.px-picklist input:checked')].map((i) => i.value);
+    const dayKeys = [...el.querySelectorAll('.gx-wds input:checked')].map((i) => i.value);
+    if (!pids.length || !dayKeys.length) { alert('Choose at least one practice and one day.'); return; }
+    const plan = await getPlan(monday);
+    for (const k of dayKeys) for (const pid of pids) plan.push({ id: M.newId(), pid, date: k });
+    await savePlan(monday, plan); close(); redraw();
   });
 }
 
+/** One planned practice: move it, remove it from the day, mark it done. */
+async function openEntrySheet(D, monday, eid, today) {
+  const plan = await getPlan(monday);
+  const lib = await getPractices();
+  const e = plan.find((x) => x.id === eid); if (!e) return;
+  const v = M.entryView(e, lib) || { name: 'A practice no longer in the library', items: [] };
+  const { el, close } = sheet(v.name, `
+    <p class="tiny">${esc(longDate(e.date))}${v.minutes ? ` · ${esc(minutesText(v.minutes))}` : ''}${v.frozen ? ' · as it was that day' : ''}</p>
+    ${v.desc ? `<p class="small">${esc(v.desc)}</p>` : ''}
+    ${v.items.length ? `<ol class="px-items">${v.items.map((x) => `<li>${esc(x.text)}${x.note ? `<span class="tiny">${esc(x.note)}</span>` : ''}</li>`).join('')}</ol>` : ''}
+    <div class="btn-row gx-sheet-acts"><button class="btn ${e.done ? 'quiet' : 'solid'}" data-a="done">${e.done ? 'Undo done' : 'Mark done'}</button><button class="btn quiet" data-a="rm">Remove from this day</button></div>
+    <label class="tiny gx-move">Move to <select data-a="move">${WD_NAMES.map((n, i) => { const k = addDays(monday, i); return `<option value="${k}" ${k === e.date ? 'selected' : ''}>${n}</option>`; }).join('')}</select></label>
+    <p class="tiny">Removing it here leaves it in your library.</p>`);
+  const apply = async (fn) => { const l = await getPlan(monday); const x = l.find((y) => y.id === eid); if (x) fn(l, x); await savePlan(monday, l); close(); await redraw(); };
+  el.querySelector('[data-a="done"]').addEventListener('click', () => apply((l, x) => {
+    x.done = !x.done;
+    if (x.done && !x.snap) { const p = lib.find((y) => y.id === x.pid); if (p) x.snap = M.snapOf(p); }
+    if (!x.done && x.date >= today) delete x.snap;
+  }));
+  el.querySelector('[data-a="rm"]').addEventListener('click', () => apply((l, x) => { l.splice(l.indexOf(x), 1); }));
+  el.querySelector('[data-a="move"]').addEventListener('change', (ev) => apply((l, x) => { x.date = ev.target.value; }));
+}
+
+// ---------- Day ----------
+async function day(D, today) {
+  const k = V.day;
+  const monday = mondayOf(k);
+  const plan = (await getPlan(monday)).filter((e) => e.date === k);
+  const lib = await getPractices();
+  const actions = await store.kvGet(`gx:actions:${k}`, []);
+  const filtOk = (cat) => !V.f.cat || cat === V.f.cat;
+  const occ = M.occurrences(D, k, k, microPasses(D));
+  const items = [];
+  for (const e of plan) {
+    const v = M.entryView(e, lib); if (!v || !filtOk(v.cat)) continue;
+    items.push({ cat: v.cat, html: `<div class="px-row ${e.done ? 'done' : ''}" data-dentry="${esc(e.id)}">
+      <button class="g-check small" data-edone aria-pressed="${!!e.done}" aria-label="${e.done ? 'Undo done' : 'Mark done'}: ${esc(v.name)}">${e.done ? '✓' : ''}</button>
+      ${v.items.length || v.desc ? `<details class="px-det"><summary><span class="px-name">${esc(v.name)}</span>${v.minutes ? `<span class="tiny"> · ${esc(minutesText(v.minutes))}</span>` : ''}</summary>
+        ${v.desc ? `<p class="small muted">${esc(v.desc)}</p>` : ''}<ol class="px-items">${v.items.map((x) => `<li>${esc(x.text)}${x.note ? `<span class="tiny">${esc(x.note)}</span>` : ''}</li>`).join('')}</ol></details>`
+        : `<span class="px-name">${esc(v.name)}</span>`}
+    </div>` });
+  }
+  for (const o of occ.filter((x) => M.isRecurring(x.m))) {
+    const g = parentOf(D, o.m);
+    items.push({ cat: (g && g.cat) || '', html: occRow(D, o, today) });
+  }
+  const steps = occ.filter((x) => !M.isRecurring(x.m));
+  const dls = M.deadlines(D, k, k, (m, g) => passes(D, g));
+  const slots = [0, 1, 2].map((i) => actions[i] || { id: '', text: '' });
+  return `${navHead('day', k === today ? 'Today' : WEEKDAYS[new Date(`${k}T12:00:00Z`).getUTCDay()], longDate(k).split(', ').slice(1).join(', '))}
+    <section class="section px-actions">
+      <p class="label">Three intentional actions</p>
+      <p class="px-q">What three meaningful actions do I want to take ${k === today ? 'today' : 'on this day'}?</p>
+      ${slots.map((a, i) => `<div class="px-act"><span class="px-n">${i + 1}</span><input type="text" data-act="${i}" value="${esc(a.text)}" aria-label="Intentional action ${i + 1}"></div>`).join('')}
+    </section>
+    <section class="section"><p class="label">${k === today ? "Today's" : 'The day’s'} practices</p>
+      ${items.length ? byCategory(D, items) : `<p class="small muted">Nothing planned. ${plan.length ? '' : `Place practices on days in <a href="#/goals/weekly" data-goweek>Weekly</a>.`}</p>`}
+    </section>
+    ${steps.length || dls.length ? `<section class="section"><p class="label">Milestones and deadlines</p>${dls.map((d) => deadlineRow(D, d)).join('')}${steps.map((o) => occRow(D, o, today)).join('')}</section>` : ''}`;
+}
+function wireDayTab(D, today) {
+  const root = CTX.root, k = V.day;
+  const saveActs = debounce(async () => {
+    const vals = [...root.querySelectorAll('[data-act]')].map((i) => i.value.trim());
+    const prev = await store.kvGet(`gx:actions:${k}`, []);
+    const list = vals.map((t, i) => ({ id: (prev[i] && prev[i].id) || M.newId(), text: t })).filter((x, i, a) => a.slice(i).some((y) => y.text));
+    if (list.some((x) => x.text)) await store.kvSet(`gx:actions:${k}`, list); else await store.kvDelete(`gx:actions:${k}`);
+  });
+  root.querySelectorAll('[data-act]').forEach((i) => i.addEventListener('input', saveActs));
+  root.querySelector('[data-goweek]')?.addEventListener('click', () => { V.week = mondayOf(k); });
+  root.querySelectorAll('[data-dentry]').forEach((row) => row.querySelector('[data-edone]').addEventListener('click', async () => {
+    const monday = mondayOf(k);
+    const l = await getPlan(monday); const lib = await getPractices();
+    const x = l.find((y) => y.id === row.dataset.dentry); if (!x) return;
+    x.done = !x.done;
+    if (x.done && !x.snap) { const p = lib.find((y) => y.id === x.pid); if (p) x.snap = M.snapOf(p); }
+    if (!x.done && x.date >= today) delete x.snap;
+    await savePlan(monday, l); redraw();
+  }));
+}
+
+// ---------- Practices: your library ----------
+async function practicesTab(D, today) {
+  const lib = await getPractices();
+  const active = lib.filter((p) => p.status !== 'archived' && (!V.f.cat || p.cat === V.f.cat));
+  const arch = lib.filter((p) => p.status === 'archived');
+  const card = (p) => {
+    const open = V.pxOpen.has(p.id);
+    const goals = (p.goals || []).map((id) => D.goals.find((g) => g.id === id)).filter(Boolean);
+    const meta = [p.freq ? `about ${p.freq} a week` : '', p.minutes ? minutesText(p.minutes) : '', p.items.length ? plural(p.items.length, 'item') : ''].filter(Boolean).join(' · ');
+    return { cat: p.cat, html: `<div class="px-card ${p.status}" data-pid="${esc(p.id)}">
+      <button class="gx-card-t" data-ptoggle aria-expanded="${open}"><span class="gx-title">${esc(p.name)}</span>${meta ? `<span class="gx-sub">${esc(meta)}</span>` : ''}</button>
+      ${open ? `<div class="px-body">
+        ${p.desc ? `<p class="small">${esc(p.desc)}</p>` : ''}
+        ${p.items.length ? `<ol class="px-items">${p.items.map((x) => `<li>${esc(x.text)}${x.note ? `<span class="tiny">${esc(x.note)}</span>` : ''}</li>`).join('')}</ol>` : ''}
+        ${goals.length ? `<p class="tiny">Supports: ${goals.map((g) => esc(g.title)).join(', ')}</p>` : ''}
+        <div class="g-tools"><button class="b-link" data-pedit>Edit</button><button class="b-link" data-pdup>Duplicate</button><button class="b-link" data-parch>${p.status === 'archived' ? 'Restore' : 'Archive'}</button><button class="b-link" data-pdel>Delete</button></div>
+      </div>` : ''}</div>` };
+  };
+  return `<section class="section"><p class="label">Your practices</p>
+      <p class="tiny">Named sets of activities you return to. Place them on days in Weekly. Editing a practice changes its future days; days already past keep what they held.</p>
+      ${active.length ? byCategory(D, active.map(card)) : '<p class="small muted">No practices yet. Create the first one when you are ready.</p>'}
+      <div class="btn-row"><button class="btn" id="px-new">New practice</button></div>
+    </section>
+    ${arch.length ? `<details class="more gx-shelf" ${V.archOpenPx ? 'open' : ''} data-remember="archOpenPx"><summary>Archived (${arch.length})</summary>${arch.map((p) => card(p).html).join('')}</details>` : ''}`;
+}
+function wirePractices(D, today) {
+  const root = CTX.root;
+  root.querySelector('#px-new').addEventListener('click', () => openPracticeEditor(D, null, today));
+  root.querySelectorAll('details[data-remember]').forEach((d) => d.addEventListener('toggle', () => { V[d.dataset.remember] = d.open; }));
+  root.querySelectorAll('[data-pid]').forEach((c) => {
+    const id = c.dataset.pid;
+    c.querySelector('[data-ptoggle]').addEventListener('click', () => { if (V.pxOpen.has(id)) V.pxOpen.delete(id); else V.pxOpen.add(id); redraw(); });
+    c.querySelector('[data-pedit]')?.addEventListener('click', async () => openPracticeEditor(D, (await getPractices()).find((p) => p.id === id), today));
+    c.querySelector('[data-pdup]')?.addEventListener('click', async () => {
+      const l = await getPractices(); const p = l.find((x) => x.id === id);
+      const copy = { ...structuredClone(p), id: M.newId(), name: `${p.name} (copy)`, status: 'active', created: today, updated: today };
+      copy.items = copy.items.map((x) => ({ ...x, id: M.newId() }));
+      l.splice(l.indexOf(p) + 1, 0, copy); await savePractices(l); V.pxOpen.add(copy.id); redraw();
+    });
+    c.querySelector('[data-parch]')?.addEventListener('click', async () => {
+      const l = await getPractices(); const p = l.find((x) => x.id === id);
+      p.status = p.status === 'archived' ? 'active' : 'archived'; p.updated = today; await savePractices(l); redraw();
+    });
+    c.querySelector('[data-pdel]')?.addEventListener('click', async () => {
+      if (!confirm('Delete this practice? Days already past keep a copy of it; it is removed from today and future days. Archiving keeps it instead.')) return;
+      const l = await getPractices(); const p = l.find((x) => x.id === id);
+      await freezeAll(p, today);
+      for (const { k, v } of await store.kvPrefix('gx:plan:')) {
+        const keep = v.filter((e) => !(e.pid === id && !e.snap));
+        if (keep.length !== v.length) await store.kvSet(k, keep);
+      }
+      await savePractices(l.filter((x) => x.id !== id)); redraw();
+    });
+  });
+}
+
+async function openPracticeEditor(D, p, today) {
+  const fresh = !p;
+  p = p ? structuredClone(p) : { id: M.newId(), name: '', cat: V.f.cat || '', desc: '', items: [], freq: null, minutes: null, goals: [], status: 'active', created: today };
+  const goals = D.goals.filter((g) => g.status !== 'archived' || (p.goals || []).includes(g.id));
+  const itemRow = (x) => `<div class="px-it" data-iid="${esc(x.id)}"><input type="text" data-it="text" value="${esc(x.text)}" placeholder="Exercise, activity or action" aria-label="Item"><input type="text" data-it="note" value="${esc(x.note || '')}" placeholder="Note (optional)" aria-label="Note"><div class="px-it-t"><button class="b-mini" data-imove="-1" aria-label="Move up">↑</button><button class="b-mini" data-imove="1" aria-label="Move down">↓</button><button class="b-mini" data-idel aria-label="Remove item">×</button></div></div>`;
+  const { el, close } = sheet(fresh ? 'New practice' : 'Edit practice', `
+    <label class="tiny">Name<input type="text" id="px-name" value="${esc(p.name)}"></label>
+    <div class="gx-2">
+      <label class="tiny">Category<select id="px-cat"><option value="">No category</option>${D.cats.map((c) => `<option value="${esc(c.id)}" ${c.id === p.cat ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+      <label class="tiny">Usual length, minutes (optional)<input type="number" id="px-min" min="0" inputmode="numeric" value="${p.minutes ?? ''}"></label>
+    </div>
+    <label class="tiny">Description (optional)<textarea id="px-desc" rows="2">${esc(p.desc || '')}</textarea></label>
+    <p class="label" style="margin-top:10px">What it holds</p>
+    <div class="px-its">${p.items.map(itemRow).join('')}</div>
+    <div class="g-add"><input type="text" id="px-additem" placeholder="Add an item…" aria-label="New item"><button class="btn quiet" id="px-additembtn">Add</button></div>
+    <label class="tiny">About how many times a week (optional)<input type="number" id="px-freq" min="0" max="21" inputmode="numeric" value="${p.freq ?? ''}"></label>
+    ${goals.length ? `<p class="label" style="margin-top:10px">Supports these goals (optional)</p><div class="px-goals">${goals.map((g) => `<label class="px-pick"><input type="checkbox" value="${esc(g.id)}" ${(p.goals || []).includes(g.id) ? 'checked' : ''}><span>${esc(g.title || 'Untitled goal')}</span></label>`).join('')}</div>` : ''}
+    <div class="m-actions"><span></span><button class="btn solid" id="px-save">Save</button></div>`);
+  const its = el.querySelector('.px-its');
+  const readItems = () => [...its.querySelectorAll('.px-it')].map((r) => ({ id: r.dataset.iid, text: r.querySelector('[data-it="text"]').value.trim(), note: r.querySelector('[data-it="note"]').value.trim() }));
+  const drawItems = (list) => { its.innerHTML = list.map(itemRow).join(''); wireItems(); };
+  const wireItems = () => its.querySelectorAll('.px-it').forEach((r) => {
+    r.querySelector('[data-idel]').addEventListener('click', () => drawItems(readItems().filter((x) => x.id !== r.dataset.iid)));
+    r.querySelectorAll('[data-imove]').forEach((b) => b.addEventListener('click', () => { const l = readItems(); const i = l.findIndex((x) => x.id === r.dataset.iid), j = i + +b.dataset.imove; if (l[j]) [l[i], l[j]] = [l[j], l[i]]; drawItems(l); }));
+  });
+  wireItems();
+  const addItem = () => { const inp = el.querySelector('#px-additem'); const t = inp.value.trim(); if (!t) return; drawItems([...readItems(), { id: M.newId(), text: t, note: '' }]); inp.value = ''; inp.focus(); };
+  el.querySelector('#px-additembtn').addEventListener('click', addItem);
+  el.querySelector('#px-additem').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addItem(); } });
+  el.querySelector('#px-save').addEventListener('click', async () => {
+    const name = el.querySelector('#px-name').value.trim();
+    if (!name) { alert('Give the practice a name.'); return; }
+    const num = (id) => { const v = el.querySelector(id).value.trim(); return v === '' ? null : Math.max(0, +v || 0) || null; };
+    const l = await getPractices();
+    const old = l.find((x) => x.id === p.id);
+    if (old) await freezeAll(old, today);
+    const next = { ...p, name, cat: el.querySelector('#px-cat').value, desc: el.querySelector('#px-desc').value.trim(), items: readItems().filter((x) => x.text), freq: num('#px-freq'), minutes: num('#px-min'), goals: [...el.querySelectorAll('.px-goals input:checked')].map((i) => i.value), updated: today };
+    if (old) l[l.indexOf(old)] = next; else l.push(next);
+    await savePractices(l); V.pxOpen.add(next.id); close(); redraw();
+  });
+}
 // ---------- Calendar ----------
 function calEntries(D, from, to, today) {
   const f = V.f;
@@ -701,6 +947,7 @@ function wireCommon(D, today) {
     if (k === 'year') V.year += n;
     if (k === 'month') V.month = addMonths(V.month, n);
     if (k === 'week') V.week = addDays(V.week, 7 * n);
+    if (k === 'day') V.day = addDays(V.day, n);
     if (k === 'calmonth') V.cal.month = addMonths(V.cal.month, n);
     if (k === 'calweek') { V.cal.week = addDays(V.cal.week, 7 * n); V.cal.day = V.cal.week; }
     if (k === 'tlyear') V.tl.year += n;
@@ -933,18 +1180,13 @@ async function openMicroSheet(mid, { fresh = false, after = redraw } = {}) {
 }
 
 // ---------- Today page ----------
-/** The ledger's two small sections. No numbers, nothing to score. */
+/** The ledger keeps only the year's intentions. Goal planning lives in Goals. */
 export async function todayHTML(key) {
-  const D = await loadAll();
-  const occ = M.occurrences(D, key, key);
   const ints = (await store.kvGet(`gx:intent:${parseKey(key).y}`, [])).filter((x) => (x.text || '').trim());
-  const openP = await store.kvGet('ui:ledger-practices', true);
   const openI = await store.kvGet('ui:ledger-intents', false);
-  const practices = occ.length ? `<details class="ledger-sec" data-ledger="ui:ledger-practices" ${openP ? 'open' : ''}><summary>Today's practices</summary>
-    <div class="gx-today">${occ.map((o) => occRow(D, o, key, { compact: false })).join('')}</div></details>` : '';
   const intents = ints.length ? `<details class="ledger-sec" data-ledger="ui:ledger-intents" ${openI ? 'open' : ''}><summary>Intentions for ${parseKey(key).y}</summary>
     ${ints.map((it) => `<p class="gx-intent-t">${esc(it.text).replace(/\n/g, '<br>')}</p>`).join('')}<a class="tiny" href="#/goals/yearly" style="color:var(--gold)">Goals →</a></details>` : '';
-  return `${practices}${intents}`;
+  return intents;
 }
 export function wireToday(root, key, rerender, realToday) {
   TODAY = { rerender, today: realToday };
